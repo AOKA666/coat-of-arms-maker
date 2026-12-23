@@ -12,13 +12,118 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  skipToContent: "Skip to content",
+
+  // Chrome
+  navContact: "Contact",
+  footerRights: "© {year} Coat of Arms Maker. All rights reserved.",
+  footerCredit: "Made with ShipSite",
+
+  // The crest studio — section and fields
+  toolSectionLabel: "Coat of arms designer",
+  crestPreviewLabel: "Preview of your coat of arms",
+  defaultBadge: "Default design",
+  yourDesignBadge: "Your design",
+  fieldBearer: "Shield shape",
+  fieldPartition: "Divide the field",
+  fieldTincture: "Field tincture",
+  fieldCounter: "Second tincture",
+  fieldCharge: "Main charge",
+  fieldMotto: "Motto",
+  mottoPlaceholder: "e.g. FORTIS ET FIDELIS",
+  moreOptions: "More options",
+  optChargeSize: "Charge size",
+  optOrnament: "Ornament",
+  optHelm: "Helmet & mantling",
+  optSupporters: "Supporters",
+  optPngSize: "PNG size",
+  optTransparent: "Transparent PNG background",
+
+  // Choice labels
+  shapeHeater: "Heater shield",
+  shapeFrench: "French (square) shield",
+  shapeRound: "Round shield",
+  shapeLozenge: "Lozenge shield",
+  partitionNone: "Plain",
+  partitionPerPale: "Per pale",
+  partitionPerFess: "Per fess",
+  partitionQuarterly: "Quarterly",
+  chargeNone: "None",
+  chargeLion: "Lion rampant",
+  chargeCross: "Cross",
+  chargeMullet: "Star (mullet)",
+  chargeCrescent: "Crescent",
+  chargeTower: "Tower",
+  sizeSmall: "Small",
+  sizeMedium: "Medium",
+  sizeLarge: "Large",
+  ornamentNone: "None",
+  ornamentCrown: "Crown",
+  ornamentLaurel: "Laurel wreath",
+  helmNone: "None",
+  helmSteel: "Steel helm with mantling",
+  suppNone: "None",
+  suppLions: "Two lion supporters",
+
+  // Actions
+  randomize: "Randomize design",
+  seedLabel: "Seed",
+  copySeed: "Copy seed",
+  replaySeed: "Replay",
+  copied: "Copied",
+  copyBlazon: "Copy blazon",
+  glossaryTitle: "What the words mean",
+  presetsTitle: "Start from a preset",
+  presetLoad: "Load preset: {name}",
+  guidedSetup: "Guided setup",
+  guidedExit: "Edit all fields",
+  guidedNext: "Next question",
+  guidedBack: "Back",
+  guidedFinish: "Finish",
+  guidedStep: "Question {n} of {total}",
+
+  // Result states
+  blazonLabel: "Blazon",
+  statusPass: "Passes the rule of tincture — drawn in your browser, nothing uploaded.",
+  statusFail: "Breaks the rule of tincture: {reason}",
+  fixIt: "Fix it",
+  dlPng: "Download PNG",
+  dlJpg: "Download JPG",
+  dlSvg: "Download SVG",
+  dlHint: "Change any choice to unlock downloads.",
+  share: "Copy share link",
+  shareCopied: "Share link copied",
+  exportError: "The download failed. Your design is kept — please try again.",
+
+  fieldChargeTincture: "Charge tincture",
+  pngSize1200: "1200 px",
+  pngSize2400: "2400 px",
+  navLabel: "Site navigation",
+  fileMeta: "Original design created with Coat of Arms Maker, the free in-browser heraldry tool.",
+
+  // Contact form
+  formEmail: "Your email",
+  formEmailPlaceholder: "you@example.com",
+  formMessage: "Your message",
+  formMessagePlaceholder: "What can we help you with?",
+  formSend: "Send message",
+  formSending: "Sending…",
+  formStored: "Your message was stored. We reply to your email.",
+  formError: "That did not go through ({reason}). Your message is still in the form — please try again.",
+  formRateLimited: "You have sent several messages recently. Please try again in ten minutes.",
+  formInvalidEmail: "Please enter a valid email address so we can reply.",
+  formEmptyMessage: "Please write a short message first.",
+
+  // Way back to the tool (legal pages' closing aside)
+  backToTool: "Open the coat of arms maker",
+  docAsideLead: "Ready to design yours?",
+  docAsideTail: " — it is free, needs no sign-up, and everything runs in your browser.",
+
+  // Errors
+  genericError: "Something went wrong. Please try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

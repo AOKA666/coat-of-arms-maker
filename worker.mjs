@@ -196,12 +196,102 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// --- site APIs: contact form + aggregate events (D1 bound as DB) -----------
+
+function json(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(digest)).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Only the Worker's own code writes these names into shipsite_events; a
+// browser event with one of these names is refused, not silently stored.
+const SERVER_ONLY_EVENTS = new Set([
+  "purchase",
+  "refund",
+  "paid_task",
+  "checkout_started",
+  "checkout_completed",
+  "checkout_expired",
+  "payment_failed",
+]);
+
+async function handleContact(request, env) {
+  if (request.method !== "POST") return json({ ok: false, reason: "method_not_allowed" }, 405);
+  if (!env.DB) return json({ ok: false, reason: "storage_unavailable" }, 503);
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false, reason: "invalid_body" }, 400); }
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return json({ ok: false, reason: "invalid_email" }, 400);
+  if (!message) return json({ ok: false, reason: "empty_message" }, 400);
+  if (message.length > 5000) return json({ ok: false, reason: "message_too_long" }, 400);
+  try {
+    const ip = request.headers.get("cf-connecting-ip") ?? "";
+    const ipHash = ip ? await sha256Hex(`coat-of-arms-maker:${ip}`) : "";
+    if (ipHash) {
+      const row = await env.DB
+        .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip_hash = ?1 AND created_at > ?2")
+        .bind(ipHash, new Date(Date.now() - 10 * 60 * 1000).toISOString())
+        .first();
+      if ((row?.n ?? 0) >= 5) return json({ ok: false, reason: "rate_limited" }, 429);
+    }
+    const id = `msg_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, path, payload, ip_hash, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(
+        id,
+        String(body?.path ?? "/contact/").slice(0, 300),
+        JSON.stringify({ name: String(body?.name ?? "").slice(0, 200), email, message: message.slice(0, 5000) }),
+        ipHash,
+        new Date().toISOString(),
+      )
+      .run();
+    return json({ ok: true });
+  } catch {
+    return json({ ok: false, reason: "storage_failed" }, 500);
+  }
+}
+
+async function handleEvent(request, env) {
+  if (request.method !== "POST") return json({ ok: false, reason: "method_not_allowed" }, 405);
+  let body;
+  try { body = await request.json(); } catch { return json({ ok: false, reason: "invalid_body" }, 400); }
+  const name = String(body?.name ?? "").trim();
+  if (!name) return json({ ok: false, reason: "missing_name" }, 400);
+  if (SERVER_ONLY_EVENTS.has(name)) return json({ ok: false, reason: "server_only_event" }, 400);
+  // Aggregate mode (no D1 yet): answer so the page never breaks, store nothing.
+  if (!env.DB) return new Response(null, { status: 204 });
+  const id = `evs_${crypto.randomUUID().replaceAll("-", "").slice(0, 16)}`;
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
+    .bind(
+      id,
+      name.slice(0, 64),
+      String(body?.path ?? "/").slice(0, 300),
+      JSON.stringify(body?.props ?? {}),
+      body?.sid ? String(body.sid).slice(0, 64) : "",
+      new Date().toISOString(),
+    )
+    .run();
+  return new Response(null, { status: 204 });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    const apiPath = new URL(request.url).pathname;
+    if (apiPath === "/api/_site/contact") return handleContact(request, env);
+    if (apiPath === "/api/_site/events") return handleEvent(request, env);
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
