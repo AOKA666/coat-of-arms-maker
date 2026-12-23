@@ -1,0 +1,200 @@
+{
+  "title": "Coat of Arms Maker – Design Your Coat of Arms Online",
+  "description": "Design a coat of arms in your browser with guided steps and rule-of-tincture checks, then download it as PNG, JPG or SVG. Free, no account needed.",
+  "h1": "Coat of Arms Maker — Design Yours Online",
+  "heroText": "Pick whom the arms represent, choose a shield shape and colors, add your charges and motto, and download the finished image. This free coat of arms maker runs entirely in your browser: nothing is uploaded, and no account is needed to export your design.",
+  "ctas": [
+    {
+      "label": "Start designing",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Read how it works",
+      "href": "#how-it-works",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Four guided steps take you from a blank page to a finished coat of arms. Each step asks one plain question, so you never need to learn heraldic software or read a manual first.",
+      "steps": [
+        {
+          "title": "1. Decide whom the arms represent",
+          "body": "A person, a family, a club, a business or an imaginary kingdom. This choice shapes everything after it, above all what belongs around the shield."
+        },
+        {
+          "title": "2. Choose the shield and its colors",
+          "body": "Pick a shield shape, divide the field, and set the heraldic tinctures. A rule-of-tincture check flags any color-on-color or metal-on-metal pair before it reaches your finished image."
+        },
+        {
+          "title": "3. Add heraldic charges, ornaments and a motto",
+          "body": "Place a principal charge such as a lion or a tower, then add a helmet, mantling and crest, supporters for grander arms, and a motto scroll below the shield."
+        },
+        {
+          "title": "4. Export your finished image",
+          "body": "Download the rendered design as a PNG for sharing, a JPG for documents, or an SVG that scales cleanly for print. The download needs no account."
+        }
+      ]
+    },
+    {
+      "id": "shield-shapes",
+      "title": "Shield shapes and the field",
+      "body": "The shield is the heart of the arms; everything around it is ornament. The maker offers several classic shield shapes, from the medieval heater to the lozenge traditionally used for a woman's arms, and you can change the shape without rebuilding your design.",
+      "items": [
+        {
+          "title": "Divide the field",
+          "body": "Split the background with classic divisions such as the pale, fess and chief. These simple splits, called ordinaries, are what make a shield readable at a glance."
+        },
+        {
+          "title": "Keep it legible",
+          "body": "Good arms read from across a room. One bold figure on a cleanly divided field says more than five small ones crowded together."
+        }
+      ]
+    },
+    {
+      "id": "heraldic-tinctures",
+      "title": "Heraldic tinctures",
+      "body": "Heraldry uses two metals and five colors, and eight centuries of practice agree on why: a shield must stay readable. The metals are Or (gold) and Argent (silver); the colors are Gules (red), Azure (blue), Vert (green), Sable (black) and Purpure (purple).",
+      "items": [
+        {
+          "title": "The rule of tincture",
+          "body": "Metal goes on color and color on metal, never color on color or metal on metal. As you choose colors, the tool checks this rule and tells you when a pair breaks it."
+        }
+      ]
+    },
+    {
+      "id": "charges-and-supporters",
+      "title": "Charges, supporters and the motto",
+      "body": "A charge is any figure placed on the shield: animals, objects or plain geometric shapes. Around the shield, the full picture is called the achievement, and its parts follow old conventions.",
+      "items": [
+        {
+          "title": "One principal charge",
+          "body": "Give the shield a single main figure so it reads at a glance. Secondary charges fill the space around it without competing."
+        },
+        {
+          "title": "Helmet, mantling and crest",
+          "body": "For a person or a family, a helmet sits above the shield with flowing mantling behind it and a crest on top."
+        },
+        {
+          "title": "Supporters",
+          "body": "Figures standing on either side of the shield, holding it up, are the mark of grander arms — a house, a city or a kingdom."
+        },
+        {
+          "title": "The motto scroll",
+          "body": "A ribbon below the shield carries your motto, a short phrase that states the family's or group's guiding idea."
+        }
+      ]
+    },
+    {
+      "id": "blazon",
+      "title": "You don't need to learn blazon",
+      "body": "Blazon is the formal language heralds use to describe a coat of arms in words, so any herald can redraw the shield exactly. It is precise but takes time to learn — [a grammar of blazonry kept by the Society for Creative Anachronism](http://heraldry.sca.org/armory/bruce.html) runs to many pages. This maker works the other way around: your guided choices build the design, and you can simply enjoy the result. If blazon does interest you, [DrawShield's heraldry resources](https://drawshield.net) are a good place to read more."
+    },
+    {
+      "id": "faq",
+      "title": "Questions people ask",
+      "body": "The questions visitors ask most, answered briefly just below. For anything they do not cover, write to us through the contact page."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is this coat of arms maker really free?",
+      "answer": "Yes. Every step, including the final download, is free and needs no account. The tool runs in your browser, so there is no usage quota to watch and nothing to sign up for."
+    },
+    {
+      "question": "Can I use it to make a family crest?",
+      "answer": "Yes. Many visitors design arms for a family reunion, a wedding or a genealogy project. What you make here is your own original design — it is not research into whether your ancestors were granted arms."
+    },
+    {
+      "question": "Is my design an official coat of arms?",
+      "answer": "No. Arms designed here are original artwork for personal and creative use. In many countries the granting of arms is restricted to an official heraldic authority, a point [DrawShield also makes plainly](https://drawshield.net). Nothing here implies registration or heraldic recognition."
+    },
+    {
+      "question": "What formats can I download?",
+      "answer": "PNG and JPG for everyday sharing and documents, and SVG when you need a vector file that stays sharp at any size, for printing or further editing in design software."
+    },
+    {
+      "question": "Where are my designs stored?",
+      "answer": "Your design lives in your own browser while you work on it. Nothing is uploaded to a server. If you leave the page without saving, your work is gone, so export a file when you are happy with it. The [privacy policy](/privacy/) explains this in full."
+    },
+    {
+      "question": "Can I use my design commercially?",
+      "answer": "The design is yours to use. Two limits apply: don't present it as an official grant from a heraldic authority, and follow the ground rules in the [terms of use](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Coat of Arms Maker",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Web browser",
+        "description": "Design a coat of arms in your browser from guided choices, with rule-of-tincture checks, and export it as PNG, JPG or SVG without an account.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is this coat of arms maker really free?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Every step, including the final download, is free and needs no account. The tool runs in your browser, so there is no usage quota to watch and nothing to sign up for."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it to make a family crest?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Many visitors design arms for a family reunion, a wedding or a genealogy project. What you make here is your own original design — it is not research into whether your ancestors were granted arms."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is my design an official coat of arms?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Arms designed here are original artwork for personal and creative use. In many countries the granting of arms is restricted to an official heraldic authority. Nothing here implies registration or heraldic recognition."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What formats can I download?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "PNG and JPG for everyday sharing and documents, and SVG when you need a vector file that stays sharp at any size."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Where are my designs stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your design lives in your own browser while you work on it. Nothing is uploaded to a server. If you leave the page without saving, your work is gone."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use my design commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The design is yours to use. Two limits apply: don't present it as an official grant from a heraldic authority, and follow the ground rules in the terms of use."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

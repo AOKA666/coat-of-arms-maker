@@ -1,0 +1,33 @@
+{
+  "title": "Privacy Policy – Coat of Arms Maker",
+  "description": "How Coat of Arms Maker handles what you make: everything runs in your browser, nothing is uploaded, and no tracking cookies are used.",
+  "h1": "Privacy Policy",
+  "heroText": "This site keeps things simple: your coat of arms designs are made and kept in your own browser, and the site collects nothing it does not need.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-the-site-handles",
+      "title": "What the site handles",
+      "body": "The only data the tool touches is what you enter to build your design: your chosen shield shape, colors, charges, ornaments and motto. These choices are processed in your browser to render the image. Your design is not uploaded to a server and is not stored after you leave the page, unless your browser itself keeps local settings."
+    },
+    {
+      "id": "cookies-and-tracking",
+      "title": "Cookies and tracking",
+      "body": "The site uses no advertising or tracking cookies. Only what the page needs in order to work is kept, and you can clear it at any time in your browser settings. The [cookie notice](/cookies/) lists what that is."
+    },
+    {
+      "id": "your-rights",
+      "title": "Your rights and how to reach us",
+      "body": "Because designs are not stored on a server, there is usually no data of yours for us to delete. If you believe we hold something about you, or you have a privacy question, write through the form on the [contact page](/contact/) and we will answer. Use of the site is also covered by the [terms of service](/terms/)."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy Policy – Coat of Arms Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Coat of Arms Maker"
+    }
+  }
+}

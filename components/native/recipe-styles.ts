@@ -1,0 +1,6 @@
+// The site's own visual recipe, written by the design stage and owned by the
+// site's engineer from then on. PageRenderer links it in every page's <head>.
+// The page's geometry is the platform's layout kit (app/frame.css); the site's
+// look is this recipe and the styles its engineer writes. Rules that fetch,
+// execute or cover the page are not allowed in it.
+export const recipeStyles: string = ":root{\n  --background:#16305e;\n  --surface:#f5f1e4;\n  --surface-alt:#e9e2cc;\n  --text:#1e2340;\n  --text-on-dark:#f3efdd;\n  --accent:#d9a441;\n  --on-accent:#241703;\n  --secondary:#a63d33;\n  --line:#c9bfa2;\n  --radius:14px;\n}\nbody{background:var(--background);color:var(--text-on-dark);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;}\nh1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}\n.ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);}\n.ss-primary{background:var(--accent);color:var(--on-accent);}\n.ss-primary:hover{background:#c4902f;}\n.ss-primary:active{background:#b2812a;}\n.ss-primary[aria-disabled=\"true\"]{background:#8a7a4e;color:#3a2f10;}\n@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}";

@@ -1,0 +1,57 @@
+{
+  "title": "Contact – Coat of Arms Maker",
+  "description": "Write to the maker of Coat of Arms Maker about a design result, a missing feature, an export problem or a privacy request.",
+  "h1": "Contact",
+  "heroText": "Coat of Arms Maker is an independent site run by its owner. Write through the form on this page and you will reach them directly.",
+  "ctas": [
+    {
+      "label": "Back to the coat of arms maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What to write about",
+      "body": "Use the form on this page for anything about the tool or your data. To make a message actionable, include what you were doing and what you expected.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "If a rule of tincture warning, a charge or an ordinary renders in a way that seems wrong, name the choices you made and describe what you saw versus what you expected."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Ask for a shield shape, a charge, an ornament or a motto scroll option the tool does not offer yet. Requests with the most detail get built first."
+        },
+        {
+          "title": "An export problem",
+          "body": "Say which format you tried (PNG, JPG or SVG) and what happened instead of a download."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Describe what you want removed or explained. The tool runs in your browser and no account stores your designs, so most questions are answered by the [Privacy Policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "The site cannot register arms, grant heraldic rights, or look up the historical arms of a particular surname. We also do not design arms for you by hand; the tool on the [home page](/) is how designs get made. Questions about a crest you saw elsewhere belong with the site that published it."
+    },
+    {
+      "id": "what-to-expect",
+      "title": "What to expect",
+      "body": "Messages are read by the owner. Most get a reply within a few days; complex requests can take longer. Include a return address only if you want an answer by email — otherwise no reply is sent."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Contact – Coat of Arms Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Coat of Arms Maker"
+    }
+  }
+}

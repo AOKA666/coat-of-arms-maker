@@ -1,0 +1,39 @@
+{
+  "title": "Cookie Notice – Coat of Arms Maker",
+  "description": "How Coat of Arms Maker uses browser storage: no tracking cookies, no advertising, and what the tool keeps on your device.",
+  "h1": "Cookie Notice",
+  "heroText": "This site sets no tracking or advertising cookies. This page explains what the tool keeps on your device and why.",
+  "ctas": [
+    {
+      "label": "Read the Privacy Policy",
+      "href": "/privacy/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-we-store",
+      "title": "What is stored",
+      "body": "The tool runs in your browser and saves your current design choices locally so a reload does not lose your work. This storage stays on your device and is never sent to us."
+    },
+    {
+      "id": "no-tracking",
+      "title": "No tracking",
+      "body": "We set no advertising cookies and run no cross-site trackers. If site analytics are added later, this page will name them here first, before they run."
+    },
+    {
+      "id": "clearing-storage",
+      "title": "Clearing it",
+      "body": "Clearing your browser's site data removes everything the tool has saved, including an unfinished coat of arms. The [Terms of Service](/terms/) cover the rest of how the site may be used."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie Notice – Coat of Arms Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Coat of Arms Maker"
+    }
+  }
+}
