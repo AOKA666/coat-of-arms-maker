@@ -254,20 +254,30 @@ body {
 /* ---------------- Content below the tool ---------------- */
 
 .page-main { min-height: 40vh; }
+/* One reading measure across the home page: every paragraph and lead sits in
+   the same column, and the two-column cards are sized so the text inside them
+   measures exactly the same as the prose around them. Headings keep their own
+   wider measure, so a section title never breaks mid-phrase. */
+:root {
+  --band: 1160px;
+  --measure: calc((var(--band) - 18px) / 2 - 44px);
+  --heading-measure: 760px;
+}
 .content-band { background: var(--parchment); color: var(--ink); margin-top: 64px; padding: 56px 24px 64px; }
 .content-inner { max-width: 1160px; margin: 0 auto; }
 .content-section { margin: 0 0 56px; scroll-margin-top: 24px; }
 .content-section:last-child { margin-bottom: 0; }
-.content-section h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 14px; color: var(--ink); }
-.content-section .lede { font-size: 1.05rem; color: var(--ink-soft); max-width: 68ch; margin: 0 0 22px; }
-.content-section p { max-width: 68ch; }
+.content-section h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 14px; color: var(--ink); max-width: var(--heading-measure); text-wrap: balance; }
+.content-section .lede { font-size: 1.05rem; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 22px; text-wrap: pretty; }
+.content-section p { max-width: var(--measure); text-wrap: pretty; }
+.content-section h3 { max-width: var(--measure); text-wrap: balance; }
 .content-section a { color: var(--gold-deep); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .content-section a:hover { color: var(--edge-strong); }
 
 .steps-list { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .steps-list li { background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
-.steps-list li h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); }
-.steps-list li p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+.steps-list li h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); max-width: var(--measure); text-wrap: balance; }
+.steps-list li p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); max-width: var(--measure); }
 @media (max-width: 720px) { .steps-list { grid-template-columns: 1fr; } }
 
 .tincture-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 18px 0 8px; }
@@ -276,10 +286,49 @@ body {
 .tincture-tile figcaption { padding: 8px 10px; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
 .tincture-tile figcaption small { display: block; font-weight: 400; color: var(--ink-soft); }
 
+/* Code-drawn figures: the division diagram and the achievement diagram.
+   Both are drawn from the tool's own data so the section that explains a
+   thing shows that thing. */
+.partition-figure { margin: 20px 0 6px; }
+.partition-row { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 0; padding: 0; }
+.partition-row li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.partition-shield { width: 100%; max-width: 140px; height: auto; color: var(--edge-strong); }
+.partition-row li span { font-size: 0.9rem; font-weight: 600; color: var(--ink); text-align: center; }
+
+/* The journey diagram: the four guided steps, drawn as a numbered path so
+   the section that explains the process shows its shape. */
+.journey-figure { margin: 20px 0 6px; }
+.journey-steps { list-style: none; counter-reset: journey; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; }
+.journey-steps li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;
+  background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.journey-num {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 1rem;
+}
+.journey-text { display: grid; gap: 3px; }
+.journey-text strong { font-size: 1rem; color: var(--ink); line-height: 1.25; }
+.journey-text small { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.35; }
+.journey-figure figcaption { margin-top: 12px; font-size: 0.9rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .journey-steps { grid-template-columns: 1fr; } }
+
+.achievement-figure { margin: 22px 0 6px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.achievement-drawing { background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.achievement-drawing svg { width: 100%; height: auto; display: block; }
+.achievement-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: part; }
+.achievement-legend li { counter-increment: part; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px 10px; align-items: baseline; }
+.achievement-legend li::before { content: counter(part); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 0.8rem; font-weight: 700; }
+.achievement-legend strong { font-size: 0.98rem; color: var(--ink); }
+.achievement-legend span { grid-column: 2; font-size: 0.92rem; color: var(--ink-soft); }
+@media (max-width: 720px) { .achievement-figure { grid-template-columns: 1fr; } }
+
 .points-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 .points-grid > * { margin: 0; }
-.points-grid h3 { font-size: 1.02rem; margin: 0 0 6px; }
-.points-grid p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); }
+.points-grid h3 { font-size: 1.02rem; margin: 0 0 6px; max-width: var(--measure); text-wrap: balance; }
+.points-grid p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); max-width: var(--measure); }
 @media (max-width: 720px) { .points-grid { grid-template-columns: 1fr; } }
 
 .faq-list { display: grid; gap: 12px; margin-top: 18px; }

@@ -396,7 +396,7 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
               data-jtbd-action="download-png"
               data-tool-download="png"
               aria-busy={exporting}
-              aria-disabled={!touched || exporting}
+              aria-disabled={exporting}
               onClick={() => doExport("png")}
             >
               {strings.dlPng}
@@ -406,7 +406,7 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
               className="btn btn-secondary"
               data-tool-download="jpg"
               aria-busy={exporting}
-              aria-disabled={!touched || exporting}
+              aria-disabled={exporting}
               onClick={() => doExport("jpg")}
             >
               {strings.dlJpg}
@@ -416,12 +416,11 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
               className="btn btn-secondary"
               data-tool-download="svg"
               aria-busy={exporting}
-              aria-disabled={!touched || exporting}
+              aria-disabled={exporting}
               onClick={() => doExport("svg")}
             >
               {strings.dlSvg}
             </button>
-            {!touched ? <p className="dl-hint">{strings.dlHint}</p> : null}
           </div>
           {exportError ? (
             <p className="crest-status fail" role="alert">{exportError}</p>

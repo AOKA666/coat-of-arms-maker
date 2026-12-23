@@ -93,7 +93,6 @@ const primary = {
   dlPng: "Download PNG",
   dlJpg: "Download JPG",
   dlSvg: "Download SVG",
-  dlHint: "Change any choice to unlock downloads.",
   share: "Copy share link",
   shareCopied: "Share link copied",
   exportError: "The download failed. Your design is kept — please try again.",
