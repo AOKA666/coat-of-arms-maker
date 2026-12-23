@@ -70,7 +70,7 @@ function ContentSection({ section, content }: { section: PageSection; content: P
           {section.steps.map((step) => (
             <li key={step.title}>
               <h3>{step.title}</h3>
-              <p>{step.body}</p>
+              <p>{renderCopy(step.body)}</p>
             </li>
           ))}
         </ul>
@@ -80,7 +80,7 @@ function ContentSection({ section, content }: { section: PageSection; content: P
           {section.items.map((item) => (
             <div key={item.title}>
               <h3>{item.title}</h3>
-              <p>{item.body}</p>
+              <p>{renderCopy(item.body)}</p>
             </div>
           ))}
         </div>
@@ -117,7 +117,7 @@ export default function HomePage({ route, content, config }: { route: Route; con
             <CrestStudio strings={strings} />
           </div>
           <div className="hero-intro">
-            <p>{content.heroText}</p>
+            <p>{renderCopy(content.heroText)}</p>
             <div className="hero-ctas">
               {content.ctas.map((cta, i) => (
                 <a key={`${cta.href}-${i}`} className={"btn " + (cta === primary ? "btn-primary" : "btn-secondary")} href={cta.href}>
@@ -143,4 +143,22 @@ export default function HomePage({ route, content, config }: { route: Route; con
       <SiteFooter config={config} strings={strings} />
     </div>
   );
+}
+
+
+function renderCopy(value: string) {
+  const text = String(value ?? "");
+  const chunks = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g);
+  return chunks.map((chunk, index) => {
+    const bold = /^\*\*([^*]+)\*\*$/.exec(chunk);
+    if (bold) return <strong key={index}>{bold[1]}</strong>;
+    const link = /^\[([^\]]+)\]\(([^)\s]+)\)$/.exec(chunk);
+    if (!link) return chunk;
+    const label = link[1];
+    const href = link[2];
+    if (href.startsWith("https://")) {
+      return <a key={index} href={href} data-prose-link="" rel="nofollow noopener" target="_blank">{label}</a>;
+    }
+    return <a key={index} href={href} data-prose-link="">{label}</a>;
+  });
 }

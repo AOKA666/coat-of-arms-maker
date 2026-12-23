@@ -18,11 +18,16 @@
   --edge: #7d6c3f; /* control edges on parchment: >= 3:1 */
   --edge-strong: #655631;
   --gold: #d9a441;
-  --gold-deep: #b9862c;
+  --gold-deep: #7d5512; /* link ink and focus rings: >= 4.5:1 on every parchment ground */
+  --gold-edge: #7d6c3f; /* the primary button's own edge around the gold fill */
+  --gold-press: #b9871f; /* pressed gold: deeper than the rest fill, still gold */
   --on-gold: #241703;
+  /* Two grounds, two inks. --text is the ink on the parchment grounds (the
+     token the platform kit's AccountArea and Paywall read); --text-on-dark is
+     the ink on the heraldic blue. --ink and --ink-soft are the parchment
+     reading inks, mixed from --text so they follow it. */
   --ink: #1e2340;
-  --ink-soft: #4d4a63;
-  --ok: #276a43;
+  --ink-soft: #4a4d68;  --ok: #276a43;
   --bad: #a02c22;
   --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -37,9 +42,13 @@ html { scroll-behavior: smooth; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }
 
+/* The ground is the recipe's parchment (--background / --surface) with the
+   recipe's ink (--text). The heraldic blue paints the header and footer bands
+   only, so one ink serves the whole page and --text never lands on a light
+   ground as a light value. */
 body {
-  background: var(--blue);
-  color: var(--parchment);
+  background: var(--background);
+  color: var(--text);
   font-family: var(--sans);
   font-size: 17px;
   line-height: 1.55;
@@ -47,17 +56,26 @@ body {
 }
 
 .ss-skip-link {
-  position: absolute; left: -9999px; top: 0; z-index: 200;
+  position: absolute; left: 0; top: 0; z-index: 200;
+  width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
   background: var(--gold); color: var(--on-gold);
-  padding: 10px 18px; border-radius: 0 0 10px 0; font-weight: 700; text-decoration: none;
+  border-radius: 0 0 10px 0; font-weight: 700; text-decoration: none;
 }
-.ss-skip-link:focus { left: 0; }
+.ss-skip-link:focus {
+  width: auto; height: auto; margin: 0; padding: 10px 18px;
+  clip: auto; clip-path: none; overflow: visible;
+}
 
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
 
 /* ---------------- Header ---------------- */
 
+/* The header and the hero band sit on the heraldic blue, so their light text
+   (parchment on --blue) clears AA. Without this band the light ink lands on
+   the parchment ground and drops to 1.15:1. */
 .site-header {
+  background: var(--blue);
   display: flex; align-items: center; justify-content: space-between; gap: 16px;
   max-width: 1160px; margin: 0 auto; padding: 18px 24px 10px;
 }
@@ -97,7 +115,11 @@ body {
   border-radius: 20px; max-width: 1160px; margin: 0 auto;
   padding: 22px 26px 26px;
 }
-.crest-layout { display: grid; grid-template-columns: minmax(320px, 5fr) minmax(360px, 6fr); gap: 28px; }
+/* The crest leads: the result is the tool's protagonist, so the picture
+   column comes first on every width and the controls follow it. */
+.crest-layout { display: grid; grid-template-columns: minmax(300px, 4fr) minmax(340px, 5fr); gap: 28px; align-items: start; }
+.crest-layout > .crest-result { order: 1; }
+.crest-layout > .crest-panel { order: 2; }
 @media (max-width: 960px) { .crest-layout { grid-template-columns: 1fr; } }
 
 .crest-fields-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
@@ -145,9 +167,9 @@ body {
   border: 2px solid transparent; transition: background-color var(--speed), border-color var(--speed), color var(--speed), transform 0.06s ease, opacity var(--speed);
 }
 .btn:active { transform: translateY(1px); }
-.btn-primary { background: var(--gold); color: var(--on-gold); border-color: var(--gold-deep); }
+.btn-primary { background: var(--gold); color: var(--on-gold); border-color: var(--gold-edge); }
 .btn-primary:hover { background: #e3b055; }
-.btn-primary:active { background: var(--gold-deep); }
+.btn-primary:active { background: var(--gold-press); }
 .btn-secondary { background: var(--parchment-raised); color: var(--ink); border-color: var(--edge); }
 .btn-secondary:hover { background: var(--parchment-alt); border-color: var(--edge-strong); }
 .btn-secondary:active { background: #eadfc4; }
@@ -163,7 +185,10 @@ body {
 
 .crest-result { display: grid; gap: 14px; align-content: start; min-width: 0; }
 .crest-stage { position: relative; }
-.crest-stage svg.ss-crest { display: block; width: 100%; max-width: 420px; height: auto; margin: 0 auto; }
+/* The crest is sized so the whole result — picture, blazon, status and the
+   downloads — fits the first screen on a 1440x900 desktop without scrolling. */
+.crest-stage svg.ss-crest { display: block; width: 100%; max-width: 330px; max-height: 300px; height: auto; margin: 0 auto; }
+@media (max-width: 960px) { .crest-stage svg.ss-crest { max-width: 260px; max-height: 240px; } }
 .crest-stage.violation .ss-crest { outline: 3px dashed var(--bad); outline-offset: 6px; border-radius: 8px; }
 .crest-badge {
   position: absolute; top: 0; left: 0;
@@ -209,6 +234,9 @@ body {
 /* Downloads */
 .crest-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
 .crest-downloads .dl-hint { flex-basis: 100%; font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+/* The downloads are the tool's own action; they sit directly under the crest
+   result and are never pushed off the first screen. */
+.crest-result .crest-downloads .btn { min-height: 44px; }
 .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.88rem; color: var(--ink-soft); }
 
 @media (max-width: 720px) {
@@ -227,7 +255,7 @@ body {
 
 .page-main { min-height: 40vh; }
 .content-band { background: var(--parchment); color: var(--ink); margin-top: 64px; padding: 56px 24px 64px; }
-.content-inner { max-width: 1080px; margin: 0 auto; }
+.content-inner { max-width: 1160px; margin: 0 auto; }
 .content-section { margin: 0 0 56px; scroll-margin-top: 24px; }
 .content-section:last-child { margin-bottom: 0; }
 .content-section h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 14px; color: var(--ink); }

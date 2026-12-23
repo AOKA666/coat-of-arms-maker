@@ -5,7 +5,7 @@
 // The opening state is the studio's Founders example (a complete achievement
 // that passes the rule of tincture); any edit flips it to "Your design".
 
-import { Fragment, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CHARGE_IDS,
   DEFAULT_DESIGN,
@@ -32,7 +32,7 @@ import {
   type Supporters,
   type TinctureId,
 } from "@/lib/crest/model";
-import { crestSvg } from "@/lib/crest/render";
+import { crestNodes, crestSvg, type CrestTree, type SvgNode } from "@/lib/crest/render";
 import {
   addJpegMetadata,
   addPngMetadata,
@@ -74,7 +74,7 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
   }, []);
 
   const verdict = useMemo(() => tinctureCheck(design), [design]);
-  const svgHtml = useMemo(() => crestSvg(design), [design]);
+  const crestTree = useMemo(() => crestNodes(design), [design]);
   const blazonText = useMemo(() => blazon(design), [design]);
   const segments = useMemo(() => blazonSegments(design), [design]);
   const terms = useMemo(() => usedTerms(design), [design]);
@@ -348,34 +348,11 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
         </div>
 
         <div className="crest-result" data-tool-output data-state="success">
-          <div className="crest-presets">
-            <h3>{strings.presetsTitle}</h3>
-            <div className="preset-grid">
-              {PRESETS.map((preset) => {
-                const active = sameDesign(design, preset.design);
-                return (
-                  <button
-                    type="button"
-                    key={preset.id}
-                    className={"preset-card" + (active ? " active" : "")}
-                    aria-pressed={active}
-                    onClick={() => loadPreset(preset)}
-                  >
-                    <span
-                      className="preset-thumb"
-                      aria-hidden="true"
-                      dangerouslySetInnerHTML={{ __html: crestSvg(preset.design, { idPrefix: `pv-${preset.id}`, decorative: true }) }}
-                    />
-                    <span className="preset-name">{preset.name}</span>
-                    <span className="preset-blazon">{blazon(preset.design)}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
           <div className={"crest-stage" + (verdict.ok ? "" : " violation")}>
             <span className="crest-badge">{touched ? strings.yourDesignBadge : strings.defaultBadge}</span>
-            <div className="crest-appear" dangerouslySetInnerHTML={{ __html: svgHtml }} />
+            <div className="crest-appear">
+              <CrestSvgView tree={crestTree} />
+            </div>
           </div>
           <div className="crest-rule" aria-hidden="true" />
           <div className="blazon-card">
@@ -458,4 +435,29 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
       </div>
     </section>
   );
+}
+
+// Renders a crest node tree as real JSX children: React owns every element,
+// so the crest is never injected as raw HTML.
+
+function SvgBranch({ nodes }: { nodes: SvgNode[] }) {
+  return (
+    <>
+      {nodes.map((node, i) => (
+        <SvgNodeView key={i} node={node} />
+      ))}
+    </>
+  );
+}
+
+function SvgNodeView({ node }: { node: SvgNode }) {
+  return createElement(
+    node.tag,
+    node.attrs ?? {},
+    node.text !== undefined ? node.text : node.children ? <SvgBranch nodes={node.children} /> : null,
+  );
+}
+
+function CrestSvgView({ tree }: { tree: CrestTree }) {
+  return createElement("svg", tree.attrs, <SvgBranch nodes={tree.children} />);
 }

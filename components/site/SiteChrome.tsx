@@ -1,3 +1,5 @@
+"use client";
+
 // The site's chrome: the bar at the top of every page and the footer under
 // every page. The platform paints nothing here — this file is the site's own
 // voice, so every word comes from lib/ui-strings.ts and every link from
@@ -7,6 +9,7 @@
 // from config.brandLogo, config.nav links with aria-current, the footer
 // groups, and a short single row on a phone.
 
+import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -27,10 +30,14 @@ export interface ChromeConfig {
 export interface SiteChromeProps {
   config: ChromeConfig;
   strings: UiStrings;
+  /** Optional explicit active route (a page may pass it); usePathname wins when known. */
   current?: string;
+  currentPath?: string;
 }
 
-export function SiteHeader({ config, strings, current = "/" }: SiteChromeProps) {
+export function SiteHeader({ config, strings, current, currentPath }: SiteChromeProps) {
+  const pathname = usePathname();
+  const active = pathname ?? current ?? currentPath ?? "/";
   // The nav entry that only names the site itself (href "/", label = brand
   // name) is the brand link: it carries the aria-current instead of printing
   // the wordmark twice.
@@ -38,7 +45,7 @@ export function SiteHeader({ config, strings, current = "/" }: SiteChromeProps) 
   return (
     <header className="site-header">
       <a className="ss-skip-link" href="#main">{strings.skipToContent}</a>
-      <a className="brand" href="/" aria-current={current === "/" ? "page" : undefined}>
+      <a className="brand" href="/" aria-current={active === "/" ? "page" : undefined}>
         {config.brandLogo ? (
           <img src={config.brandLogo} alt="" width={40} height={40} />
         ) : null}
@@ -46,11 +53,11 @@ export function SiteHeader({ config, strings, current = "/" }: SiteChromeProps) 
       </a>
       <nav className="site-nav" aria-label={strings.navLabel}>
         {links.map((l) => (
-          <a key={l.href} href={l.href} aria-current={l.href === current ? "page" : undefined}>
+          <a key={l.href} href={l.href} aria-current={l.href === active ? "page" : undefined}>
             {l.label}
           </a>
         ))}
-        <a href="/contact/" aria-current={current === "/contact/" ? "page" : undefined}>
+        <a href="/contact/" aria-current={active === "/contact/" ? "page" : undefined}>
           {strings.navContact}
         </a>
       </nav>
