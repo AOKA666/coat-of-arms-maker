@@ -137,194 +137,454 @@ function sectionPieces(d: Design): FieldPiece[] {
 
 /* ---------------- Charges (drawn in a local box around 0,0) ---------------- */
 
-/** A stylised lion rampant, built from constructive shapes so it stays crisp
- * at every export size. Local box is roughly x -60..60, y -62..64. */
+/** A lion rampant, drawn with an explicit mane outline, an open jaw with
+ * teeth, four clawed paws and a tufted tail. Everything sits in the local box
+ * x -70..70, y -70..70 so the charge keeps its share of the shield. */
 function lionNodes(): SvgNode[] {
-  const cap = (x1: number, y1: number, x2: number, y2: number, w: number): SvgNode =>
-    el("line", { x1: `${x1}`, y1: `${y1}`, x2: `${x2}`, y2: `${y2}`, "stroke-width": `${w}`, "stroke-linecap": "round" });
-  const paws = (x: number, y: number): SvgNode[] => [
-    el("circle", { cx: `${x}`, cy: `${y}`, r: "7" }),
-    el("path", { d: `M${x - 8},${y - 6} l-6,-9 M${x - 2},${y - 8} l-3,-10 M${x + 4},${y - 7} l0,-10`, fill: "none", "stroke-width": "2.6" }),
-  ];
-  const head: SvgNode[] = [
-    // mane
-    el("circle", { cx: "-46", cy: "-40", r: "7" }),
-    el("circle", { cx: "-45", cy: "-52", r: "7" }),
-    el("circle", { cx: "-37", cy: "-60", r: "7" }),
-    el("circle", { cx: "-26", cy: "-60", r: "7" }),
-    el("circle", { cx: "-17", cy: "-53", r: "7" }),
-    // head, ear, muzzle with open jaw
-    el("circle", { cx: "-33", cy: "-45", r: "11.5" }),
-    el("path", { d: "M-27,-55 l4,-8 l5,6 Z" }),
-    el("path", { d: "M-43,-49 L-57,-52 L-43,-45 Z" }),
-    el("path", { d: "M-43,-43 L-56,-37 L-42,-39 Z" }),
-    el("path", { d: "M-45,-45 L-52,-45", fill: "none", "stroke-width": "2.2" }),
-    el("circle", { cx: "-31", cy: "-49", r: "1.9", fill: INK, stroke: "none" }),
-  ];
-  const body: SvgNode[] = [
-    // tail sweeping up over the back
-    el("path", { d: "M30,40 C52,36 58,20 50,4 C45,-8 50,-20 62,-26", fill: "none", "stroke-width": "6.5" }),
-    el("circle", { cx: "64", cy: "-28", r: "6" }),
-    // hind legs and haunch
-    cap(18, 28, -2, 56, 14), el("ellipse", { cx: "-4", cy: "58", rx: "10", ry: "5.5" }),
-    el("ellipse", { cx: "26", cy: "26", rx: "20", ry: "16" }),
-    cap(30, 34, 8, 58, 13), el("ellipse", { cx: "6", cy: "60", rx: "10", ry: "5.5" }),
-    // body and chest
-    el("ellipse", { cx: "2", cy: "4", rx: "30", ry: "16", transform: "rotate(-38 2 4)" }),
-    el("circle", { cx: "-24", cy: "-14", r: "13" }),
-    // forelegs raised, one above the other
-    cap(-22, -10, -38, -30, 11), ...paws(-40, -33),
-    cap(-14, -2, -28, -20, 12), ...paws(-30, -23),
-    // neck
-    cap(-26, -16, -32, -32, 13),
-  ];
-  return [...body, ...head];
-}
+  const shadow = "rgba(30,35,64,0.18)";
+  const light = "rgba(255,255,255,0.22)";
+  const detail = (d: string, w = 2.2): SvgNode =>
+    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
+  const fill = (d: string): SvgNode => el("path", { d });
 
-/** A stylised eagle displayed, wings spread, built from constructive shapes. */
-function eagleNodes(): SvgNode[] {
-  const cap = (x1: number, y1: number, x2: number, y2: number, w: number): SvgNode =>
-    el("line", { x1: `${x1}`, y1: `${y1}`, x2: `${x2}`, y2: `${y2}`, "stroke-width": `${w}`, "stroke-linecap": "round" });
-  const feather = (x: number, y: number, a: number): SvgNode =>
-    el("ellipse", { cx: `${x}`, cy: `${y}`, rx: "11", ry: "4.6", transform: `rotate(${a} ${x} ${y})` });
-  const wing = (side: number): SvgNode[] => {
+  /* The tail: a tapering ribbon that leaves the rump, sweeps up behind the
+   * hindquarters and curls forward over the back, ending in a tuft. */
+  const tail: SvgNode[] = [
+    fill(
+      "M30,20 C44,16 54,2 52,-12 C51,-22 56,-30 64,-35 C56,-30 50,-23 49,-13 " +
+        "C47,1 39,12 28,14 Z",
+    ),
+    fill("M63,-35 C70,-40 78,-38 80,-31 C74,-34 68,-33 64,-30 Z"),
+    fill("M65,-36 C67,-45 74,-49 81,-48 C75,-43 72,-39 70,-32 Z"),
+    el("path", {
+      d: "M31,18 C43,13 51,1 49,-12 C48,-20 51,-27 56,-31 C52,-22 54,-8 51,2 C48,13 39,20 30,22 Z",
+      fill: shadow,
+      stroke: "none",
+    }),
+  ];
+
+  /* The mane: a serrated outline of locks radiating from the head. */
+  const mane =
+    "M-26,-34 C-33,-37 -37,-45 -33,-51 C-37,-56 -33,-64 -26,-65 C-27,-72 -18,-76 -12,-72 " +
+    "C-9,-79 1,-80 6,-75 C11,-80 20,-78 23,-72 C30,-74 36,-68 34,-61 C41,-58 41,-49 35,-45 " +
+    "C39,-38 35,-30 28,-28 C30,-21 24,-14 17,-14 C14,-7 5,-6 0,-11 C-6,-5 -15,-8 -17,-14 " +
+    "C-24,-12 -30,-19 -28,-25 C-33,-27 -32,-32 -26,-34 Z";
+  const head: SvgNode[] = [
+    fill(mane),
+    // the locks, read as three overlapping tiers
+    detail(
+      "M-22,-36 C-27,-43 -25,-50 -19,-53 C-14,-58 -6,-59 0,-56 C7,-57 14,-53 16,-47 " +
+        "C22,-46 26,-39 22,-33 C26,-27 23,-19 17,-17 C19,-11 13,-5 6,-6 C3,-2 -4,-2 -8,-7 " +
+        "C-13,-5 -19,-9 -18,-14 C-24,-15 -28,-21 -25,-26 C-29,-29 -27,-33 -22,-36 Z",
+      1.8,
+    ),
+    // the ear, pricked
+    fill("M-18,-52 C-22,-62 -14,-67 -8,-60 C-13,-58 -16,-55 -18,-52 Z"),
+    // the face
+    fill("M-19,-44 C-12,-50 -2,-50 4,-45 C10,-40 10,-31 4,-27 C-2,-23 -11,-25 -16,-31 C-20,-36 -22,-40 -19,-44 Z"),
+    // the muzzle
+    fill("M-20,-34 C-27,-33 -30,-27 -25,-23 C-21,-19 -14,-21 -11,-25 L-12,-34 Z"),
+    // the open jaw, dropped
+    fill("M-22,-24 C-29,-20 -27,-12 -20,-10 C-14,-9 -9,-14 -9,-20 L-11,-26 Z"),
+    // the eye and the brow
+    el("circle", { cx: "-8", cy: "-39", r: "2.2", fill: INK, stroke: "none" }),
+    detail("M-13,-43 C-9,-47 -3,-47 1,-44", 2),
+    // the teeth
+    detail("M-21,-24 L-19,-18 M-15,-25 L-13,-19 M-10,-25 L-9,-20", 2),
+    // the nostril
+    el("circle", { cx: "-23", cy: "-30", r: "1.5", fill: INK, stroke: "none" }),
+    el("path", { d: "M-18,-26 C-11,-22 -3,-23 3,-28 C0,-22 -7,-18 -15,-20 Z", fill: shadow, stroke: "none" }),
+  ];
+
+  /* The body: an S from the shoulders (upper left) through the waist to the
+   * haunch (lower right), so the lion twists as it rears. */
+  const body: SvgNode[] = [
+    // the torso
+    fill(
+      "M-18,-14 C-26,-6 -27,8 -21,19 C-15,31 0,37 15,35 C30,33 41,22 41,8 " +
+        "C41,-4 34,-13 23,-17 C12,-21 -2,-23 -11,-20 C-15,-19 -17,-17 -18,-14 Z",
+    ),
+    // the shoulder and the neck, rising into the mane
+    fill("M-14,-10 C-22,-16 -28,-26 -27,-38 L-12,-40 C-10,-29 -7,-19 -2,-13 Z"),
+    // the raised forelegs, two tapering limbs reaching up and to the dexter
+    fill("M-22,-4 C-30,-9 -37,-17 -42,-27 C-44,-32 -40,-37 -35,-34 C-29,-30 -24,-21 -18,-13 Z"),
+    fill("M-11,0 C-19,-6 -26,-14 -31,-24 C-33,-29 -29,-33 -24,-30 C-19,-26 -14,-18 -8,-10 Z"),
+    // the haunch: the great thigh muscle
+    fill("M16,8 C28,2 41,7 45,19 C49,30 43,41 32,43 C20,45 9,37 7,26 C6,18 10,11 16,8 Z"),
+    // the hind legs, planted
+    fill("M24,36 C20,43 17,50 15,57 C14,61 18,63 21,61 C23,53 27,46 31,41 Z"),
+    fill("M36,34 C35,42 34,50 34,57 C34,61 38,62 40,59 C41,51 41,43 40,36 Z"),
+    // the belly line, separating the near leg from the far one
+    detail("M6,26 C10,30 14,33 18,34", 1.8),
+  ];
+
+  /* A paw: the pad and the separated claws. */
+  const paw = (x: number, y: number, rot: number, s = 1): SvgNode[] => {
+    const a = (rot * Math.PI) / 180;
     const out: SvgNode[] = [
-      // upper edge of the wing
-      el("path", {
-        d: side < 0
-          ? "M-8,-14 C-26,-34 -46,-44 -60,-40 C-54,-28 -44,-16 -30,-6 Z"
-          : "M8,-14 C26,-34 46,-44 60,-40 C54,-28 44,-16 30,-6 Z",
-      }),
-      // flight feathers along the lower edge
-      feather(side * 46, -32, side * -34),
-      feather(side * 38, -26, side * -40),
-      feather(side * 30, -20, side * -46),
-      feather(side * 22, -14, side * -52),
-      feather(side * 15, -8, side * -58),
+      el("ellipse", { cx: `${n(x)}`, cy: `${n(y)}`, rx: `${n(7 * s)}`, ry: `${n(5.6 * s)}`, transform: `rotate(${rot} ${n(x)} ${n(y)})` }),
     ];
+    const toes = [-8, -2.6, 2.8, 7.6];
+    const d = toes
+      .map((t, i) => {
+        const len = (9.4 - Math.abs(i - 1.3) * 1.4) * s;
+        const tx = x + t * Math.cos(a);
+        const ty = y + t * Math.sin(a);
+        const nx = tx - Math.sin(a) * len;
+        const ny = ty + Math.cos(a) * len;
+        return `M${n(tx)},${n(ty)} L${n(nx)},${n(ny)}`;
+      })
+      .join(" ");
+    out.push(el("path", { d, fill: "none", "stroke-width": `${n(2.4 * s)}`, "stroke-linecap": "round" }));
     return out;
   };
+
+  return [
+    ...tail,
+    ...body,
+    ...head,
+    ...paw(-42, -31, -38),
+    ...paw(-31, -26, -38),
+    ...paw(16, 60, 0),
+    ...paw(35, 59, 0),
+    // the light on the chest
+    el("path", { d: "M-20,-2 C-24,8 -21,20 -13,27 C-16,17 -17,7 -16,-3 Z", fill: light, stroke: "none" }),
+    // the light on the thigh
+    el("path", { d: "M20,12 C28,9 37,12 40,21 C34,15 26,14 20,17 Z", fill: light, stroke: "none" }),
+    // the muscle of the thigh
+    detail("M17,14 C23,23 23,33 18,39", 1.8),
+  ];
+}
+
+/** An eagle displayed: two spread wings of layered flight feathers, a fan of
+ * tail feathers, a hooked beak with a crest and grasping talons. */
+function eagleNodes(): SvgNode[] {
+  const shadow = "rgba(30,35,64,0.18)";
+  const light = "rgba(255,255,255,0.22)";
+  const detail = (d: string, w = 2.2): SvgNode =>
+    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
+
+  /** One wing: a closed arm-and-feather silhouette with primaries and coverts. */
+  const wing = (side: number): SvgNode[] => {
+    const s = side;
+    const out: SvgNode[] = [];
+    // the upper edge of the wing, shoulder to wrist
+    const shoulder = `M${s * 6},-14 C${s * 20},-32 ${s * 40},-46 ${s * 58},-46`;
+    // the primaries, each a tapering feather with a notched tip
+    const primaries: Array<[number, number, number, number]> = [
+      [56, -44, 70, -22],
+      [48, -40, 64, -6],
+      [40, -34, 56, 8],
+      [31, -26, 45, 20],
+      [22, -17, 32, 29],
+    ];
+    // the lower edge of the wing, built back from the shortest primary
+    let lower = "";
+    for (let i = primaries.length - 1; i >= 0; i--) {
+      const [bx, by, tx, ty] = primaries[i];
+      const notch = `L${s * (tx - 6)},${ty - 3} L${s * tx},${ty}`;
+      lower += ` ${notch} C${s * (tx - 5)},${ty - 12} ${s * (bx + 3)},${by - 2} ${s * bx},${by}`;
+    }
+    out.push(
+      el("path", {
+        d: `${shoulder} ${lower} C${s * 14},-24 ${s * 8},-18 ${s * 6},-14 Z`,
+      }),
+    );
+    // the shafts of the primaries
+    for (const [bx, by, tx, ty] of primaries) {
+      out.push(
+        el("path", {
+          d: `M${s * bx},${by - 1} C${s * (bx + 3)},${by + 1} ${s * (tx - 4)},${ty - 7} ${s * (tx - 1)},${ty - 3}`,
+          fill: "none",
+          "stroke-width": "1.8",
+        }),
+      );
+    }
+    // the coverts: a row of overlapping scales along the arm
+    for (let i = 0; i < 5; i++) {
+      const x = s * (13 + i * 8);
+      const y = -16 - i * 2.6;
+      out.push(
+        el("path", {
+          d: `M${n(x)},${n(y)} C${n(x + s * 5)},${n(y - 4)} ${n(x + s * 9)},${n(y + 1)} ${n(x + s * 4)},${n(y + 5)} C${n(x + s * 1)},${n(y + 6)} ${n(x - s * 1)},${n(y + 2)} ${n(x)},${n(y)} Z`,
+        }),
+      );
+    }
+    // a shadow under the arm, so the wing has depth
+    out.push(
+      el("path", {
+        d: `M${s * 8},-12 C${s * 20},-28 ${s * 38},-40 ${s * 54},-42 C${s * 38},-34 ${s * 22},-22 ${s * 12},-10 Z`,
+        fill: shadow,
+        stroke: "none",
+      }),
+    );
+    return out;
+  };
+
   return [
     ...wing(-1),
     ...wing(1),
-    // body
-    el("ellipse", { cx: "0", cy: "8", rx: "13", ry: "24" }),
-    // tail
-    el("path", { d: "M-12,28 L-9,46 L0,40 L9,46 L12,28 Z" }),
-    // head and beak
-    el("circle", { cx: "0", cy: "-20", r: "9" }),
-    el("path", { d: "M-4,-22 L-14,-17 L-4,-14 Z" }),
-    el("circle", { cx: "-3", cy: "-23", r: "1.6", fill: INK, stroke: "none" }),
-    // legs with talons
-    cap(-5, 30, -8, 44, 4), cap(5, 30, 8, 44, 4),
-    el("path", { d: "M-8,44 l-6,7 M-8,44 l0,8 M-8,44 l6,7", fill: "none", "stroke-width": "2.4" }),
-    el("path", { d: "M8,44 l-6,7 M8,44 l0,8 M8,44 l6,7", fill: "none", "stroke-width": "2.4" }),
+    // the body: a vertical pear shape, narrow at the shoulders
+    el("path", { d: "M0,-18 C10,-16 16,-4 16,10 C16,24 9,34 0,38 C-9,34 -16,24 -16,10 C-16,-4 -10,-16 0,-18 Z" }),
+    // the tail: a fan of five separate feathers, each notched at its tip
+    el("path", { d: "M-12,30 C-16,42 -17,52 -15,58 C-13,54 -12,50 -11,47 C-10,52 -9,55 -8,58 C-6,52 -5,47 -3,44 C-1,51 1,56 2,60 C4,55 5,49 6,44 C8,49 10,54 11,58 C13,53 14,48 14,45 C15,49 16,54 16,58 C18,52 17,41 13,30 Z" }),
+    // the shafts of the tail feathers
+    detail("M-6,32 C-7,42 -8,50 -9,56", 1.7),
+    detail("M-2,32 C-2,42 -1,50 1,56", 1.7),
+    detail("M2,32 C3,42 5,50 7,56", 1.7),
+    detail("M7,32 C9,41 11,49 12,55", 1.7),
+    // the notches between the feathers
+    detail("M-11,47 L-8,44 M-3,44 L0,41 M6,44 L9,41", 1.5),
+    // the legs, scaly shanks
+    detail("M-6,30 L-9,42", 4.4),
+    detail("M6,30 L9,42", 4.4),
+    detail("M-11,36 L-7,36 M-11,40 L-7,40", 1.8),
+    detail("M7,36 L11,36 M7,40 L11,40", 1.8),
+    // the talons: three toes of each foot curling round
+    detail("M-9,42 C-14,44 -17,48 -16,52 M-9,42 C-10,47 -9,51 -6,53 M-9,42 C-4,44 -3,48 -4,52", 2.4),
+    detail("M9,42 C4,44 1,48 2,52 M9,42 C8,47 9,51 12,53 M9,42 C14,44 15,48 14,52", 2.4),
+    // the head: small and round, with a crest of three feathers
+    el("path", { d: "M-8,-26 C-8,-34 -4,-40 2,-40 C8,-40 11,-34 11,-27 C11,-20 7,-16 1,-16 C-5,-16 -8,-20 -8,-26 Z" }),
+    // the crest
+    el("path", { d: "M-4,-38 C-7,-48 -1,-52 3,-49 C0,-45 -1,-42 0,-38 Z" }),
+    el("path", { d: "M3,-38 C6,-47 13,-49 15,-44 C11,-42 8,-39 7,-36 Z" }),
+    // the hooked beak
+    el("path", { d: "M9,-27 C18,-28 25,-25 24,-20 C23,-15 16,-13 10,-15 Z" }),
+    el("path", { d: "M24,-20 C24,-15 19,-11 13,-12 L12,-18 Z" }),
+    // the eye and its brow
+    el("circle", { cx: "3", cy: "-28", r: "2.1", fill: INK, stroke: "none" }),
+    detail("M0,-32 C4,-33 7,-32 9,-30", 2),
+    // a highlight down the breast
+    el("path", { d: "M-5,-8 C-8,4 -6,18 0,28 C-4,18 -11,4 -9,-8 Z", fill: light, stroke: "none" }),
+    // a shadow under the tail
+    el("path", { d: "M-12,30 C-8,38 8,38 12,30 C8,34 -8,34 -12,30 Z", fill: shadow, stroke: "none" }),
   ];
 }
 
-/** A stag rampant, built from constructive shapes. */
+/** A stag rampant: slender legs, a forked antler on each side, a long neck and
+ * a short tail, with both forelegs raised. */
 function stagNodes(): SvgNode[] {
-  const cap = (x1: number, y1: number, x2: number, y2: number, w: number): SvgNode =>
-    el("line", { x1: `${x1}`, y1: `${y1}`, x2: `${x2}`, y2: `${y2}`, "stroke-width": `${w}`, "stroke-linecap": "round" });
+  const shadow = "rgba(30,35,64,0.18)";
+  const light = "rgba(255,255,255,0.22)";
+  const detail = (d: string, w = 2.2): SvgNode =>
+    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
+
+  /** One antler: a main beam with three tines, each forking. */
   const antler = (side: number): SvgNode[] => {
     const s = side;
-    return [
-      // main beam
-      el("path", { d: `M${s * 5},-44 C${s * 12},-58 ${s * 22},-66 ${s * 30},-72`, fill: "none", "stroke-width": "4.6", "stroke-linecap": "round" }),
-      // tines
-      el("path", { d: `M${s * 14},-56 l${s * 8},-6`, fill: "none", "stroke-width": "3.4", "stroke-linecap": "round" }),
-      el("path", { d: `M${s * 23},-65 l${s * 9},-3`, fill: "none", "stroke-width": "3.4", "stroke-linecap": "round" }),
-      el("path", { d: `M${s * 20},-63 l${s * 2},-10`, fill: "none", "stroke-width": "3", "stroke-linecap": "round" }),
+    const out: SvgNode[] = [];
+    const tines: Array<[number, number, number, number]> = [
+      [10, -50, 21, -59],
+      [18, -60, 30, -65],
+      [26, -69, 37, -72],
     ];
+    // the beam, rising and curving outward
+    out.push(
+      el("path", {
+        d: `M${s * 3},-40 C${s * 9},-53 ${s * 16},-62 ${s * 23},-68 C${s * 28},-72 ${s * 34},-73 ${s * 38},-70`,
+        fill: "none",
+        "stroke-width": "4.6",
+        "stroke-linecap": "round",
+      }),
+    );
+    for (const [bx, by, tx, ty] of tines) {
+      out.push(
+        el("path", {
+          d: `M${s * bx},${by} C${s * (bx + 4)},${by - 2} ${s * (tx - 4)},${ty + 2} ${s * tx},${ty}`,
+          fill: "none",
+          "stroke-width": "3.2",
+          "stroke-linecap": "round",
+        }),
+      );
+      // the fork at the tine's tip
+      out.push(
+        el("path", {
+          d: `M${s * (tx - 2)},${ty + 1} C${s * (tx + 1)},${ty - 1} ${s * (tx + 3)},${ty - 4} ${s * (tx + 5)},${ty - 8}`,
+          fill: "none",
+          "stroke-width": "2.2",
+          "stroke-linecap": "round",
+        }),
+      );
+    }
+    return out;
   };
+
   return [
     ...antler(-1),
     ...antler(1),
-    // head and muzzle
-    el("circle", { cx: "0", cy: "-34", r: "9" }),
-    el("path", { d: "M-4,-30 L-10,-25 L-4,-22 Z" }),
-    el("circle", { cx: "-3", cy: "-37", r: "1.6", fill: INK, stroke: "none" }),
-    // neck
-    cap(-4, -26, -10, -8, 12),
-    // body and haunch
-    el("ellipse", { cx: "6", cy: "4", rx: "24", ry: "16", transform: "rotate(-20 6 4)" }),
-    el("ellipse", { cx: "22", cy: "18", rx: "16", ry: "13" }),
-    // raised forelegs
-    cap(-6, -8, -24, -24, 9),
-    cap(-2, -4, -16, -22, 9),
-    // hind legs
-    cap(20, 26, 6, 52, 11), cap(26, 24, 22, 52, 10),
-    // tail
-    el("path", { d: "M28,0 C42,-2 46,-10 42,-18", fill: "none", "stroke-width": "5" }),
+    // the head: a long, narrow muzzle with a rounded skull
+    el("path", { d: "M-6,-40 C-11,-36 -15,-29 -14,-22 C-13,-15 -7,-11 0,-11 C7,-11 12,-15 12,-22 C12,-30 6,-38 0,-40 C-2,-41 -4,-41 -6,-40 Z" }),
+    // the muzzle's darker nose
+    el("path", { d: "M-13,-25 C-18,-22 -19,-16 -15,-13 C-12,-11 -9,-12 -8,-13 L-10,-24 Z" }),
+    // the eye and the brow
+    el("circle", { cx: "-4", cy: "-32", r: "2", fill: INK, stroke: "none" }),
+    detail("M-8,-35 C-5,-38 0,-38 3,-35", 2),
+    // the ears, laid back
+    el("path", { d: "M-7,-36 C-17,-41 -24,-36 -23,-29 C-19,-28 -12,-31 -7,-32 Z" }),
+    el("path", { d: "M7,-36 C17,-41 24,-36 23,-29 C19,-28 12,-31 7,-32 Z" }),
+    // the long neck
+    el("path", { d: "M-8,-14 C-15,-8 -18,2 -14,11 C-11,19 -2,21 5,16 C11,11 12,1 9,-7 C7,-12 1,-16 -2,-16 C-4,-16 -6,-15 -8,-14 Z" }),
+    // the body
+    el("path", { d: "M-6,2 C4,-8 26,-10 36,2 C43,10 42,23 35,29 C24,37 5,33 -3,22 C-7,16 -9,8 -6,2 Z" }),
+    // the raised forelegs, slender, with a split hoof
+    el("path", { d: "M-2,4 C-8,-2 -16,-9 -24,-17 C-27,-20 -24,-25 -21,-23 C-14,-17 -7,-9 1,-2 Z" }),
+    detail("M-24,-18 L-30,-22 M-24,-18 L-24,-24", 2.2),
+    el("path", { d: "M4,8 C-2,2 -9,-5 -16,-12 C-19,-15 -16,-20 -13,-18 C-7,-12 -1,-5 6,2 Z" }),
+    detail("M-16,-13 L-22,-17 M-16,-13 L-16,-19", 2.2),
+    // the slender hind legs
+    el("path", { d: "M24,24 C20,34 14,44 11,52 C10,56 13,57 15,55 C18,47 24,37 28,30 Z" }),
+    detail("M12,53 L7,57 M12,53 L16,57", 2.2),
+    el("path", { d: "M33,20 C34,31 34,42 34,52 C34,56 38,57 39,54 C40,43 40,32 38,23 Z" }),
+    detail("M35,54 L31,58 M35,54 L38,58", 2.2),
+    // the short tail
+    el("path", { d: "M37,2 C45,0 49,-6 47,-13 C42,-8 39,-4 35,-2 Z" }),
+    // a highlight along the neck and shoulder
+    el("path", { d: "M-9,-8 C-13,0 -12,10 -5,15 C-8,6 -8,-2 -6,-9 Z", fill: light, stroke: "none" }),
+    // a shadow under the belly
+    el("path", { d: "M0,20 C10,28 28,30 38,22 C30,26 12,24 0,17 Z", fill: shadow, stroke: "none" }),
   ];
 }
 
-/** A dragon rampant, built from constructive shapes. */
+/** A dragon rampant: a long serpentine body, membranous wings on bony frames,
+ * clawed limbs, a horned and maned head, a spined back and an arrow tail. */
 function dragonNodes(): SvgNode[] {
-  const cap = (x1: number, y1: number, x2: number, y2: number, w: number): SvgNode =>
-    el("line", { x1: `${x1}`, y1: `${y1}`, x2: `${x2}`, y2: `${y2}`, "stroke-width": `${w}`, "stroke-linecap": "round" });
-  const wing = (side: number): SvgNode => {
+  const shadow = "rgba(30,35,64,0.18)";
+  const light = "rgba(255,255,255,0.22)";
+  const detail = (d: string, w = 2.2): SvgNode =>
+    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
+
+  /** One wing: a membrane on three bony fingers. */
+  const wing = (side: number): SvgNode[] => {
     const s = side;
-    return el("path", {
-      d: `M${s * 10},-16 C${s * 24},-40 ${s * 40},-46 ${s * 50},-38 C${s * 44},-26 ${s * 34},-16 ${s * 22},-6 Z`,
-      fill: "none",
-      "stroke-width": "3.4",
-    });
+    return [
+      // the membrane
+      el("path", {
+        d: `M${s * 8},-16 C${s * 20},-42 ${s * 36},-52 ${s * 52},-48 C${s * 50},-40 ${s * 46},-34 ${s * 41},-29 ` +
+          `C${s * 45},-22 ${s * 45},-14 ${s * 42},-6 C${s * 33},-14 ${s * 24},-19 ${s * 17},-16 ` +
+          `C${s * 15},-10 ${s * 11},-10 ${s * 8},-16 Z`,
+      }),
+      // the wing bones
+      el("path", { d: `M${s * 9},-15 C${s * 22},-38 ${s * 36},-49 ${s * 51},-47`, fill: "none", "stroke-width": "3" }),
+      el("path", { d: `M${s * 9},-15 C${s * 24},-24 ${s * 33},-31 ${s * 40},-28`, fill: "none", "stroke-width": "2.4" }),
+      el("path", { d: `M${s * 9},-15 C${s * 17},-17 ${s * 25},-19 ${s * 31},-16`, fill: "none", "stroke-width": "2.4" }),
+      // the claw at the wrist
+      el("path", { d: `M${s * 51},-47 L${s * 59},-52 M${s * 51},-47 L${s * 56},-57`, fill: "none", "stroke-width": "2.2", "stroke-linecap": "round" }),
+      // a shadow across the membrane
+      el("path", {
+        d: `M${s * 9},-15 C${s * 22},-36 ${s * 35},-47 ${s * 49},-46 C${s * 36},-40 ${s * 24},-26 ${s * 13},-12 Z`,
+        fill: shadow,
+        stroke: "none",
+      }),
+    ];
   };
+
   return [
-    wing(-1), wing(1),
-    // body
-    el("ellipse", { cx: "4", cy: "6", rx: "24", ry: "17", transform: "rotate(-24 4 6)" }),
-    // neck and head
-    cap(-8, -6, -20, -26, 12),
-    el("ellipse", { cx: "-24", cy: "-30", rx: "10", ry: "7", transform: "rotate(-24 -24 -30)" }),
-    el("path", { d: "M-32,-32 L-42,-27 L-31,-24 Z" }),
-    el("circle", { cx: "-26", cy: "-32", r: "1.5", fill: INK, stroke: "none" }),
-    // horns
-    el("path", { d: "M-22,-36 l-4,-9 M-17,-35 l-1,-9", fill: "none", "stroke-width": "2.4" }),
-    // raised forelegs with claws
-    cap(-10, -2, -30, -18, 8),
-    el("path", { d: "M-30,-18 l-6,-4 M-30,-18 l-4,-7", fill: "none", "stroke-width": "2.2" }),
-    cap(-6, 0, -22, -14, 8),
-    el("path", { d: "M-22,-14 l-6,-4 M-22,-14 l-4,-7", fill: "none", "stroke-width": "2.2" }),
-    // hind legs and a spined tail
-    cap(20, 20, 8, 46, 10), cap(26, 18, 24, 46, 9),
-    el("path", { d: "M28,4 C46,10 52,26 46,40 C42,50 30,52 24,46", fill: "none", "stroke-width": "5" }),
-    el("path", { d: "M36,14 l5,-4 M42,26 l6,-1 M44,38 l5,3", fill: "none", "stroke-width": "2.4" }),
+    ...wing(-1),
+    ...wing(1),
+    // the body: a long curve from the neck down through the haunch to the tail
+    el("path", {
+      d: "M-14,-16 C-3,-22 13,-20 24,-9 C34,2 36,18 27,28 C18,38 3,40 -7,34 C-16,28 -20,18 -19,7 C-18,-2 -17,-12 -14,-16 Z",
+    }),
+    // the spined ridge along the back
+    el("path", { d: "M-13,-17 l5,-8 l5,7 l6,-9 l5,8 l6,-8 l5,7", fill: "none", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
+    // the long neck curving up to the head
+    el("path", { d: "M-11,-14 C-22,-19 -31,-28 -33,-40 C-34,-49 -28,-55 -21,-55 C-14,-55 -10,-48 -12,-41 C-14,-30 -8,-21 1,-18 Z" }),
+    // the head: a horned, maned dragon's head
+    el("path", { d: "M-14,-50 C-16,-59 -11,-65 -3,-65 C5,-65 10,-60 11,-53 C12,-46 7,-42 0,-42 C-8,-42 -13,-45 -14,-50 Z" }),
+    // the mane along the neck
+    el("path", { d: "M-17,-44 l-7,-3 l5,-6 l-8,-2 l6,-6 l-7,-3", fill: "none", "stroke-width": "2.6", "stroke-linecap": "round", "stroke-linejoin": "round" }),
+    // the horns
+    el("path", { d: "M-9,-62 C-16,-69 -23,-69 -26,-64 C-19,-66 -13,-62 -11,-58 Z" }),
+    el("path", { d: "M-3,-63 C-5,-71 0,-76 6,-75 C1,-71 -2,-66 -2,-61 Z" }),
+    // the open jaw with teeth
+    el("path", { d: "M-14,-50 C-23,-51 -29,-48 -29,-43 C-29,-38 -22,-36 -16,-38 Z" }),
+    el("path", { d: "M-17,-38 C-24,-38 -29,-42 -29,-46 L-16,-43 Z" }),
+    detail("M-25,-41 L-25,-46 M-19,-39 L-19,-44", 1.9),
+    // the eye
+    el("circle", { cx: "-8", cy: "-54", r: "2", fill: INK, stroke: "none" }),
+    // the raised forelegs with clawed feet
+    el("path", { d: "M-10,-10 C-18,-13 -26,-19 -32,-26 C-35,-29 -32,-34 -28,-32 C-21,-26 -15,-20 -8,-15 Z" }),
+    detail("M-31,-27 L-40,-30 M-31,-27 L-36,-36 M-31,-27 L-29,-35", 2.3),
+    el("path", { d: "M-2,-4 C-10,-8 -18,-14 -24,-21 C-27,-24 -24,-29 -20,-27 C-13,-21 -7,-15 0,-9 Z" }),
+    detail("M-23,-22 L-32,-25 M-23,-22 L-28,-31 M-23,-22 L-21,-30", 2.3),
+    // the hind legs
+    el("path", { d: "M18,28 C15,36 11,44 8,50 C7,54 11,55 13,52 C16,45 20,38 23,33 Z" }),
+    detail("M8,51 L1,55 M8,51 L13,56 M8,51 L7,58", 2.3),
+    el("path", { d: "M27,22 C28,33 27,44 26,51 C26,55 30,56 31,53 C33,44 33,33 31,25 Z" }),
+    detail("M26,52 L20,56 M26,52 L31,57 M26,52 L25,59", 2.3),
+    // the tail: a long curl ending in an arrow head
+    el("path", { d: "M30,16 C48,18 57,33 52,49 C49,60 39,64 32,59 C39,55 41,46 36,37 C31,28 24,26 17,28", fill: "none", "stroke-width": "5", "stroke-linecap": "round" }),
+    el("path", { d: "M31,59 L45,66 L36,51 Z" }),
+    // a barb on the tail
+    el("path", { d: "M48,27 L57,23 L52,34 Z" }),
+    // a highlight along the neck and belly
+    el("path", { d: "M-16,-20 C-26,-30 -30,-40 -29,-48 C-33,-38 -28,-26 -20,-18 Z", fill: light, stroke: "none" }),
+    el("path", { d: "M-14,4 C-8,14 0,20 10,22 C0,18 -8,10 -13,1 Z", fill: shadow, stroke: "none" }),
   ];
 }
 
-/** An anchor, built from constructive shapes. */
+/** An anchor, with a ring at the head, a stock, a shank and curved flukes
+ * with clear hooks. */
 function anchorNodes(): SvgNode[] {
-  const cap = (x1: number, y1: number, x2: number, y2: number, w: number): SvgNode =>
-    el("line", { x1: `${x1}`, y1: `${y1}`, x2: `${x2}`, y2: `${y2}`, "stroke-width": `${w}`, "stroke-linecap": "round" });
+  const shadow = "rgba(30,35,64,0.18)";
+  const light = "rgba(255,255,255,0.22)";
+  const detail = (d: string, w = 2.2): SvgNode =>
+    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
   return [
-    // shank
-    cap(0, -48, 0, 46, 8),
-    // stock
-    cap(-18, -34, 18, -34, 6),
-    // ring
-    el("circle", { cx: "0", cy: "-52", r: "8", fill: "none", "stroke-width": "5" }),
-    // arms and flukes
-    el("path", { d: "M-30,26 C-30,46 -14,56 0,56 C14,56 30,46 30,26", fill: "none", "stroke-width": "7" }),
-    el("path", { d: "M-30,26 l-12,-12 l14,4 Z" }),
-    el("path", { d: "M30,26 l12,-12 l-14,4 Z" }),
+    // the ring at the head, with a collar and a shackle
+    el("circle", { cx: "0", cy: "-58", r: "7.5" }),
+    el("circle", { cx: "0", cy: "-58", r: "3.6", fill: "none", "stroke-width": "2" }),
+    detail("M-6,-50 C-5,-46 5,-46 6,-50", 2.6),
+    // the shank, tapering down to the arms
+    el("path", { d: "M-3.6,-47 L-3.6,26 C-3.6,36 3.6,36 3.6,26 L3.6,-47" }),
+    detail("M0,-46 L0,26", 1.8),
+    // the stock, a cross bar near the head
+    el("path", { d: "M-23,-36 C-13,-43 13,-43 23,-36 C15,-30 -15,-30 -23,-36 Z" }),
+    detail("M-23,-36 C-13,-43 13,-43 23,-36", 2.4),
+    // the arms, sweeping up into hooks
+    el("path", { d: "M-3.6,30 C-21,30 -35,41 -35,53 C-35,62 -27,66 -20,61 C-15,57 -16,49 -23,50" }),
+    el("path", { d: "M3.6,30 C21,30 35,41 35,53 C35,62 27,66 20,61 C15,57 16,49 23,50" }),
+    // the barbs on the hooks
+    detail("M-23,50 L-28,43 M23,50 L28,43", 2.2),
+    // the flukes: broad triangular blades
+    el("path", { d: "M-20,61 C-29,65 -35,61 -35,53 C-31,50 -24,52 -20,57 Z" }),
+    el("path", { d: "M20,61 C29,65 35,61 35,53 C31,50 24,52 20,57 Z" }),
+    // a highlight down the shank and along the stock
+    el("path", { d: "M-2.6,-45 L-2.6,26 C-2.6,30 -1,32 0,32 C-1,30 -1.4,26 -1.4,-45 Z", fill: light, stroke: "none" }),
+    el("path", { d: "M-22,-36 C-12,-42 12,-42 22,-36 C12,-34 -12,-34 -22,-36 Z", fill: light, stroke: "none" }),
+    // a shadow along the inner side of the arms
+    el("path", { d: "M3.6,31 C18,31 30,40 32,50 C27,42 16,35 3.6,34 Z", fill: shadow, stroke: "none" }),
   ];
 }
 
-/** A sword palewise, point downward, built from constructive shapes. */
+/** A sword palewise: a blade with a central fuller and a highlight, a shaped
+ * guard, a wrapped grip and a pommel with a stone. */
 function swordNodes(): SvgNode[] {
+  const shadow = "rgba(30,35,64,0.18)";
+  const light = "rgba(255,255,255,0.22)";
+  const detail = (d: string, w = 2.2): SvgNode =>
+    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
   return [
-    // blade
-    el("path", { d: "M-9,-46 H9 V26 L0,50 L-9,26 Z" }),
-    // fuller line
-    el("path", { d: "M0,-40 V22", fill: "none", "stroke-width": "2.2", "stroke-opacity": "0.45" }),
-    // crossguard
-    el("rect", { x: "-30", y: "26", width: "60", height: "9", rx: "3" }),
-    // grip
-    el("rect", { x: "-6", y: "35", width: "12", height: "22", rx: "3" }),
-    // pommel
-    el("circle", { cx: "0", cy: "60", r: "7" }),
+    // the blade
+    el("path", { d: "M-6,-52 L6,-52 L7.5,-8 L0,2 L-7.5,-8 Z" }),
+    // the fuller down the middle of the blade
+    detail("M-1.8,-48 L-1.8,-9 L0,-2 L1.8,-9 L1.8,-48", 2),
+    // a soft highlight along the blade
+    el("path", { d: "M-5,-48 L-6,-10 L-2,-3 L-3.2,-48 Z", fill: light, stroke: "none" }),
+    // a shadow on the shadowed half of the blade
+    el("path", { d: "M5,-48 L6.6,-9 L1,-2 L3.2,-48 Z", fill: shadow, stroke: "none" }),
+    // the guard: a shaped cross bar with quillon knobs
+    el("path", { d: "M-21,-2 C-15,-9 15,-9 21,-2 C15,3 -15,3 -21,-2 Z" }),
+    el("circle", { cx: "-21", cy: "-2", r: "3.6" }),
+    el("circle", { cx: "21", cy: "-2", r: "3.6" }),
+    // the grip, wound with a spiral binding
+    el("path", { d: "M-4.2,2 L-4.2,26 L4.2,26 L4.2,2 Z" }),
+    detail("M-4.2,6 L4.2,10 M-4.2,12 L4.2,16 M-4.2,18 L4.2,22 M4.2,6 L-4.2,10 M4.2,12 L-4.2,16 M4.2,18 L-4.2,22", 1.8),
+    // the pommel and its stone
+    el("path", { d: "M-6.5,26 L6.5,26 L8.5,34 C8.5,38 4,40 0,40 C-4,40 -8.5,38 -8.5,34 Z" }),
+    el("circle", { cx: "0", cy: "32", r: "3.8", fill: "rgba(30,35,64,0.18)", stroke: INK, "stroke-width": "2.2" }),
+    // a highlight on the pommel
+    el("path", { d: "M-6.5,26 L-4,26 L-4.5,36 C-6.5,36 -7.5,34 -7.5,32 Z", fill: light, stroke: "none" }),
   ];
 }
 
