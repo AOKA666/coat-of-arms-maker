@@ -1,0 +1,414 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Coat of Arms Maker — the site's own design system.
+   Ground: deep heraldic blue. Cards and reading bands: parchment.
+   One accent: the gold of Or. Control edges on parchment: #7d6c3f (3:1+).
+   ============================================================ */
+
+:root {
+  --blue: #16305e;
+  --blue-deep: #0d1d3a;
+  --parchment: #f5f1e4;
+  --parchment-alt: #e9e2cc;
+  --parchment-raised: #fffdf6;
+  --line: #c9bfa2;
+  --edge: #7d6c3f; /* control edges on parchment: >= 3:1 */
+  --edge-strong: #655631;
+  --gold: #d9a441;
+  --gold-deep: #7d5512; /* link ink and focus rings: >= 4.5:1 on every parchment ground */
+  --gold-edge: #7d6c3f; /* the primary button's own edge around the gold fill */
+  --gold-press: #b9871f; /* pressed gold: deeper than the rest fill, still gold */
+  --on-gold: #241703;
+  /* Two grounds, two inks. --text is the ink on the parchment grounds (the
+     token the platform kit's AccountArea and Paywall read); --text-on-dark is
+     the ink on the heraldic blue. --ink and --ink-soft are the parchment
+     reading inks, mixed from --text so they follow it. */
+  --ink: #1e2340;
+  --ink-soft: #4a4d68;  --ok: #276a43;
+  --bad: #a02c22;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+  --radius-pill: 999px;
+  --speed: 0.15s;
+}
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* The ground is the recipe's parchment (--background / --surface) with the
+   recipe's ink (--text). The heraldic blue paints the header and footer bands
+   only, so one ink serves the whole page and --text never lands on a light
+   ground as a light value. */
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ss-skip-link {
+  position: absolute; left: 0; top: 0; z-index: 200;
+  width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  background: var(--gold); color: var(--on-gold);
+  border-radius: 0 0 10px 0; font-weight: 700; text-decoration: none;
+}
+.ss-skip-link:focus {
+  width: auto; height: auto; margin: 0; padding: 10px 18px;
+  clip: auto; clip-path: none; overflow: visible;
+}
+
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; border-radius: 4px; }
+
+/* ---------------- Header ---------------- */
+
+/* The header and the hero band sit on the heraldic blue, so their light text
+   (parchment on --blue) clears AA. Without this band the light ink lands on
+   the parchment ground and drops to 1.15:1. */
+.site-header {
+  background: var(--blue);
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  max-width: 1160px; margin: 0 auto; padding: 18px 24px 10px;
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; color: var(--parchment); text-decoration: none; }
+.brand img, .brand svg { width: 40px; height: 40px; display: block; }
+.brand-name { font-family: var(--serif); font-weight: 700; font-size: 1.35rem; letter-spacing: 0.01em; }
+.site-nav { display: flex; align-items: center; gap: 26px; }
+.site-nav a {
+  color: var(--parchment); text-decoration: none; font-weight: 600; font-size: 0.95rem;
+  padding: 8px 2px; border-bottom: 2px solid transparent; transition: color var(--speed), border-color var(--speed);
+}
+.site-nav a:hover { color: var(--gold); }
+.site-nav a[aria-current="page"] { border-bottom-color: var(--gold); color: var(--gold); }
+@media (max-width: 470px) { .brand-name { font-size: 1.05rem; } .site-header { padding: 14px 16px 8px; } .site-nav { gap: 16px; } }
+
+/* ---------------- Footer ---------------- */
+
+.site-footer { background: var(--blue-deep); color: var(--parchment); margin-top: 72px; }
+.site-footer-inner { max-width: 1160px; margin: 0 auto; padding: 44px 24px 28px; }
+.footer-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+.footer-group h3 { font-family: var(--serif); font-size: 1.15rem; margin: 0 0 12px; color: var(--gold); font-weight: 700; }
+.footer-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.footer-group a { color: var(--parchment); text-decoration: none; opacity: 0.92; padding: 4px 0; display: inline-block; }
+.footer-group a:hover { color: var(--gold); opacity: 1; text-decoration: underline; }
+.footer-note { margin: 32px 0 0; max-width: 760px; color: #cfd6e6; font-size: 0.88rem; line-height: 1.5; }
+.footer-legal { display: flex; flex-wrap: wrap; gap: 18px; align-items: center; margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(245, 241, 228, 0.18); font-size: 0.85rem; color: #cfd6e6; }
+.footer-legal a { color: #cfd6e6; }
+.footer-legal a:hover { color: var(--gold); }
+@media (max-width: 720px) { .footer-groups { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .footer-groups { grid-template-columns: 1fr; } }
+
+/* ---------------- The tool card ---------------- */
+
+.tool-band { padding: 8px 24px 0; }
+.ss-tool {
+  background: var(--parchment); color: var(--ink);
+  border-radius: 20px; max-width: 1160px; margin: 0 auto;
+  padding: 22px 26px 26px;
+}
+/* The crest leads: the result is the tool's protagonist, so the picture
+   column comes first on every width and the controls follow it. */
+.crest-layout { display: grid; grid-template-columns: minmax(300px, 4fr) minmax(340px, 5fr); gap: 28px; align-items: start; }
+.crest-layout > .crest-result { order: 1; }
+.crest-layout > .crest-panel { order: 2; }
+@media (max-width: 960px) { .crest-layout { grid-template-columns: 1fr; } }
+
+.crest-fields-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.crest-fields-head h2 { font-family: var(--serif); font-size: 1.5rem; margin: 0; color: var(--ink); }
+.crest-fields-head .ss-count { font-size: 0.82rem; color: var(--ink-soft); }
+
+.crest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; }
+.crest-field { display: grid; gap: 6px; min-width: 0; }
+.crest-field.wide { grid-column: 1 / -1; }
+.crest-field > label { font-weight: 700; font-size: 0.92rem; color: var(--ink); }
+.crest-hint { font-size: 0.8rem; color: var(--ink-soft); margin: 2px 0 0; }
+
+.crest-grid select, .crest-grid input[type="text"] {
+  appearance: none; width: 100%; min-height: 44px;
+  background: var(--parchment-raised); color: var(--ink);
+  border: 2px solid var(--edge); border-radius: 10px;
+  padding: 9px 34px 9px 12px; font: inherit; font-size: 0.95rem;
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+.crest-grid select { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23655631' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
+.crest-grid input[type="text"] { padding-right: 12px; }
+.crest-grid select:hover, .crest-grid input[type="text"]:hover { border-color: var(--edge-strong); }
+.crest-grid select:focus-visible, .crest-grid input[type="text"]:focus-visible { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.45); outline: none; }
+
+.crest-counter { display: grid; gap: 6px; animation: crest-appear 0.18s ease-out; }
+
+.ss-tool-more { margin-top: 16px; border: 2px solid var(--line); border-radius: 12px; background: var(--parchment-alt); }
+.ss-tool-more summary {
+  cursor: pointer; padding: 11px 14px; font-weight: 700; font-size: 0.92rem; color: var(--ink);
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+}
+.ss-tool-more summary::-webkit-details-marker { display: none; }
+.ss-tool-more summary::after { content: ""; width: 10px; height: 10px; border-right: 2px solid var(--edge-strong); border-bottom: 2px solid var(--edge-strong); transform: rotate(45deg); transition: transform var(--speed); }
+.ss-tool-more[open] summary::after { transform: rotate(225deg); }
+.ss-tool-more .more-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 14px; padding: 4px 14px 14px; }
+.ss-tool-more .check-row { display: flex; align-items: center; gap: 9px; min-height: 44px; font-size: 0.92rem; font-weight: 600; }
+.ss-tool-more input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--gold-deep); }
+.ss-tool-more .more-note { grid-column: 1 / -1; font-size: 0.8rem; color: var(--ink-soft); margin: 0; }
+
+.crest-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 16px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 10px 20px; border-radius: var(--radius-pill);
+  font: inherit; font-weight: 700; font-size: 0.95rem; text-decoration: none; cursor: pointer;
+  border: 2px solid transparent; transition: background-color var(--speed), border-color var(--speed), color var(--speed), transform 0.06s ease, opacity var(--speed);
+}
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--gold); color: var(--on-gold); border-color: var(--gold-edge); }
+.btn-primary:hover { background: #e3b055; }
+.btn-primary:active { background: var(--gold-press); }
+.btn-secondary { background: var(--parchment-raised); color: var(--ink); border-color: var(--edge); }
+.btn-secondary:hover { background: var(--parchment-alt); border-color: var(--edge-strong); }
+.btn-secondary:active { background: #eadfc4; }
+.btn[aria-disabled="true"], .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn[aria-disabled="true"]:hover { background: var(--gold); }
+.btn-link { background: none; border: none; padding: 8px 2px; min-height: 44px; color: var(--ink); font-weight: 700; font-size: 0.9rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.btn-link:hover { color: var(--gold-deep); }
+
+.seed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 10px; font-size: 0.85rem; color: var(--ink-soft); min-height: 0; }
+.seed-row .seed-value { font-family: ui-monospace, monospace; background: var(--parchment-alt); border-radius: 6px; padding: 2px 8px; color: var(--ink); }
+
+/* ---------------- Result column ---------------- */
+
+.crest-result { display: grid; gap: 14px; align-content: start; min-width: 0; }
+.crest-stage { position: relative; }
+/* The crest is sized so the whole result — picture, blazon, status and the
+   downloads — fits the first screen on a 1440x900 desktop without scrolling. */
+.crest-stage svg.ss-crest { display: block; width: 100%; max-width: 330px; max-height: 300px; height: auto; margin: 0 auto; }
+@media (max-width: 960px) { .crest-stage svg.ss-crest { max-width: 260px; max-height: 240px; } }
+.crest-stage.violation .ss-crest { outline: 3px dashed var(--bad); outline-offset: 6px; border-radius: 8px; }
+.crest-badge {
+  position: absolute; top: 0; left: 0;
+  background: var(--parchment-alt); color: var(--ink-soft); border: 1.5px solid var(--line);
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 4px 10px; border-radius: var(--radius-pill);
+}
+.crest-stage.violation .violating { opacity: 0.45; }
+
+.blazon-card { background: var(--parchment-alt); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
+.blazon-card .blazon-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.blazon-card .blazon-head strong { font-family: var(--serif); font-size: 1.15rem; }
+.blazon-text { font-family: var(--serif); font-style: italic; font-size: 1.12rem; line-height: 1.45; color: var(--ink); margin: 0; overflow-wrap: anywhere; }
+.blazon-text .term { border-bottom: 2px dotted var(--edge); cursor: help; }
+
+.crest-status { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 0.92rem; font-weight: 600; min-height: 32px; margin: 0; }
+.crest-status.ok { color: var(--ok); }
+.crest-status.fail { color: var(--bad); }
+.fix-btn { border: 2px solid var(--bad); color: var(--bad); background: none; border-radius: var(--radius-pill); padding: 5px 14px; min-height: 36px; font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: background-color var(--speed), color var(--speed); }
+.fix-btn:hover { background: var(--bad); color: var(--parchment); }
+
+.glossary { font-size: 0.88rem; color: var(--ink-soft); }
+.glossary summary { cursor: pointer; font-weight: 700; color: var(--ink); font-size: 0.88rem; }
+.glossary dl { margin: 10px 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 6px 14px; }
+.glossary dt { font-weight: 700; color: var(--ink); font-family: var(--serif); font-style: italic; font-size: 1rem; }
+.glossary dd { margin: 0; }
+
+/* Presets */
+.crest-presets h3 { font-family: var(--serif); font-size: 1.25rem; margin: 2px 0 10px; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.preset-card {
+  text-align: left; background: var(--parchment-raised); border: 2px solid var(--line); border-radius: 12px;
+  padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink);
+  transition: border-color var(--speed), transform var(--speed);
+  display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; align-items: center;
+}
+.preset-card:hover { border-color: var(--gold-deep); transform: translateY(-2px); }
+.preset-card.active { border-color: var(--gold-deep); box-shadow: inset 0 0 0 1px var(--gold-deep); }
+.preset-card svg { width: 56px; height: 66px; }
+.preset-card .preset-name { font-weight: 700; font-size: 0.88rem; grid-column: 2; }
+.preset-card .preset-blazon { grid-column: 2; font-size: 0.76rem; color: var(--ink-soft); line-height: 1.35; margin: 0; }
+
+/* Downloads */
+.crest-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }
+.crest-downloads .dl-hint { flex-basis: 100%; font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
+/* The downloads are the tool's own action; they sit directly under the crest
+   result and are never pushed off the first screen. */
+.crest-result .crest-downloads .btn { min-height: 44px; }
+.share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.88rem; color: var(--ink-soft); }
+
+@media (max-width: 720px) {
+  .ss-tool { padding: 18px 16px 20px; }
+  .crest-grid, .ss-tool-more .more-grid { grid-template-columns: 1fr; }
+  .crest-downloads { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+    background: var(--parchment); border-top: 2px solid var(--edge);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); margin: 0;
+    box-shadow: 0 -8px 24px rgba(6, 14, 30, 0.25); }
+  .crest-downloads .btn { flex: 1 1 auto; }
+  .crest-downloads .dl-hint { flex-basis: auto; font-size: 0.75rem; }
+  .page-body { padding-bottom: 96px; }
+}
+
+/* ---------------- Content below the tool ---------------- */
+
+.page-main { min-height: 40vh; }
+/* One reading measure across the home page: every paragraph and lead sits in
+   the same column, and the two-column cards are sized so the text inside them
+   measures exactly the same as the prose around them. Headings keep their own
+   wider measure, so a section title never breaks mid-phrase. */
+:root {
+  --band: 1160px;
+  --measure: calc((var(--band) - 18px) / 2 - 44px);
+  --heading-measure: 760px;
+}
+.content-band { background: var(--parchment); color: var(--ink); margin-top: 64px; padding: 56px 24px 64px; }
+.content-inner { max-width: 1160px; margin: 0 auto; }
+.content-section { margin: 0 0 56px; scroll-margin-top: 24px; }
+.content-section:last-child { margin-bottom: 0; }
+.content-section h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 14px; color: var(--ink); max-width: var(--heading-measure); text-wrap: balance; }
+.content-section .lede { font-size: 1.05rem; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 22px; text-wrap: pretty; }
+.content-section p { max-width: var(--measure); text-wrap: pretty; }
+.content-section h3 { max-width: var(--measure); text-wrap: balance; }
+.content-section a { color: var(--gold-deep); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+.content-section a:hover { color: var(--edge-strong); }
+
+.steps-list { list-style: none; counter-reset: step; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.steps-list li { background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+.steps-list li h3 { margin: 0 0 8px; font-size: 1.05rem; color: var(--ink); max-width: var(--measure); text-wrap: balance; }
+.steps-list li p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); max-width: var(--measure); }
+@media (max-width: 720px) { .steps-list { grid-template-columns: 1fr; } }
+
+.tincture-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.tincture-tile { border-radius: 10px; border: 2px solid var(--edge); overflow: hidden; background: var(--parchment-raised); }
+.tincture-tile .swatch { height: 56px; border-bottom: 2px solid var(--edge); }
+.tincture-tile figcaption { padding: 8px 10px; font-size: 0.85rem; font-weight: 600; color: var(--ink); }
+.tincture-tile figcaption small { display: block; font-weight: 400; color: var(--ink-soft); }
+
+/* Code-drawn figures: the division diagram and the achievement diagram.
+   Both are drawn from the tool's own data so the section that explains a
+   thing shows that thing. */
+.partition-figure { margin: 20px 0 6px; }
+.partition-row { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 0; padding: 0; }
+.partition-row li { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.partition-shield { width: 100%; max-width: 140px; height: auto; color: var(--edge-strong); }
+.partition-row li span { font-size: 0.9rem; font-weight: 600; color: var(--ink); text-align: center; }
+
+/* The journey diagram: the four guided steps, drawn as a numbered path so
+   the section that explains the process shows its shape. */
+.journey-figure { margin: 20px 0 6px; }
+.journey-steps { list-style: none; counter-reset: journey; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; padding: 0; }
+.journey-steps li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 10px; align-items: start;
+  background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px;
+}
+.journey-num {
+  display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%;
+  background: var(--gold); color: var(--on-gold); font-weight: 700; font-size: 1rem;
+}
+.journey-text { display: grid; gap: 3px; }
+.journey-text strong { font-size: 1rem; color: var(--ink); line-height: 1.25; }
+.journey-text small { font-size: 0.88rem; color: var(--ink-soft); line-height: 1.35; }
+.journey-figure figcaption { margin-top: 12px; font-size: 0.9rem; color: var(--ink-soft); }
+@media (max-width: 900px) { .journey-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .journey-steps { grid-template-columns: 1fr; } }
+
+.achievement-figure { margin: 22px 0 6px; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.achievement-drawing { background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.achievement-drawing svg { width: 100%; height: auto; display: block; }
+.achievement-legend { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; counter-reset: part; }
+.achievement-legend li { counter-increment: part; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px 10px; align-items: baseline; }
+.achievement-legend li::before { content: counter(part); display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 0.8rem; font-weight: 700; }
+.achievement-legend strong { font-size: 0.98rem; color: var(--ink); }
+.achievement-legend span { grid-column: 2; font-size: 0.92rem; color: var(--ink-soft); }
+@media (max-width: 720px) { .achievement-figure { grid-template-columns: 1fr; } }
+
+.points-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.points-grid > * { margin: 0; }
+.points-grid h3 { font-size: 1.02rem; margin: 0 0 6px; max-width: var(--measure); text-wrap: balance; }
+.points-grid p { margin: 0; font-size: 0.95rem; color: var(--ink-soft); max-width: var(--measure); }
+@media (max-width: 720px) { .points-grid { grid-template-columns: 1fr; } }
+
+.faq-list { display: grid; gap: 12px; margin-top: 18px; }
+.faq-item { background: var(--parchment-raised); border: 2px solid var(--line); border-radius: 12px; }
+.faq-item summary { cursor: pointer; padding: 14px 18px; font-weight: 700; font-size: 1rem; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: "+"; font-size: 1.4rem; color: var(--gold-deep); font-weight: 400; line-height: 1; }
+.faq-item[open] summary::after { content: "–"; }
+.faq-item .faq-a { padding: 0 18px 16px; color: var(--ink-soft); font-size: 0.97rem; }
+.faq-item .faq-a p { margin: 0; }
+
+.closing-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; padding: 22px; background: var(--parchment-alt); border-radius: var(--radius); }
+.closing-row p { margin: 0; font-size: 1.02rem; font-weight: 600; }
+.closing-row .btn-primary { font-size: 1rem; padding: 12px 26px; }
+
+/* ---------------- Inner pages ---------------- */
+
+.doc-band { background: var(--parchment); color: var(--ink); padding: 48px 24px 72px; }
+.doc-inner { max-width: 800px; margin: 0 auto; }
+.doc-inner header { margin-bottom: 28px; }
+.doc-inner h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 10px; }
+.doc-inner .doc-lede { color: var(--ink-soft); font-size: 1.05rem; margin: 0; }
+.doc-updated { font-size: 0.85rem; color: var(--ink-soft); margin-top: 10px; }
+.doc-section { margin-top: 34px; }
+.doc-section h2 { font-family: var(--serif); font-size: 1.6rem; font-weight: 700; margin: 0 0 10px; }
+.doc-section h3 { font-size: 1.05rem; margin: 22px 0 6px; }
+.doc-section p, .doc-section li { color: var(--ink); font-size: 0.99rem; }
+.doc-section ul, .doc-section ol { padding-left: 22px; display: grid; gap: 8px; }
+.doc-section a { color: var(--gold-deep); font-weight: 600; }
+.doc-aside-link { margin-top: 40px; padding: 18px 22px; background: var(--parchment-alt); border-radius: var(--radius); font-size: 0.97rem; }
+
+/* Contact */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px; align-items: start; }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+.contact-form { display: grid; gap: 14px; background: var(--parchment-raised); border: 2px solid var(--line); border-radius: var(--radius); padding: 22px; }
+.contact-form label { font-weight: 700; font-size: 0.92rem; display: grid; gap: 6px; }
+.contact-form input, .contact-form textarea {
+  appearance: none; width: 100%; border: 2px solid var(--edge); border-radius: 10px;
+  background: var(--parchment); color: var(--ink); padding: 10px 12px; font: inherit; font-size: 0.95rem;
+}
+.contact-form input:hover, .contact-form textarea:hover { border-color: var(--edge-strong); }
+.contact-form input:focus-visible, .contact-form textarea:focus-visible { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.45); outline: none; }
+.contact-form textarea { min-height: 140px; resize: vertical; }
+.contact-form .form-error { color: var(--bad); font-weight: 600; font-size: 0.9rem; margin: 0; }
+.contact-form [role="status"] { min-height: 1.4em; font-size: 0.92rem; font-weight: 600; margin: 0; }
+.contact-form [role="status"].ok { color: var(--ok); }
+.contact-form [role="status"].fail { color: var(--bad); }
+.contact-aside h2 { font-family: var(--serif); font-size: 1.4rem; margin: 0 0 8px; }
+.contact-aside p { color: var(--ink-soft); font-size: 0.97rem; }
+
+/* Motion */
+@keyframes crest-appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.crest-appear { animation: crest-appear 0.2s ease-out; }
+
+/* ---------------- Hero (first screen) ---------------- */
+
+.hero-band { padding: 6px 24px 0; }
+.hero-head { max-width: 1160px; margin: 0 auto 12px; }
+.hero-head h1 {
+  font-family: var(--serif); font-weight: 700; color: var(--parchment);
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.15; margin: 0;
+  text-wrap: balance;
+}
+.hero-tool { max-width: 1160px; margin: 0 auto; }
+.hero-intro { max-width: 1160px; margin: 20px auto 0; display: grid; gap: 14px; }
+.hero-intro p { max-width: 68ch; color: #cfd6e6; margin: 0; font-size: 1.02rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.crest-rule { width: 64%; height: 2px; background: var(--gold); margin: 12px auto 0; border-radius: 1px; }
+@media (max-width: 720px) { .hero-band { padding: 2px 14px 0; } }
+
+/* Selects and text inputs inside "More options" follow the same family. */
+.ss-tool-more select {
+  appearance: none; width: 100%; min-height: 44px;
+  background: var(--parchment-raised); color: var(--ink);
+  border: 2px solid var(--edge); border-radius: 10px;
+  padding: 9px 34px 9px 12px; font: inherit; font-size: 0.95rem;
+  background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23655631' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+  transition: border-color var(--speed), box-shadow var(--speed);
+}
+.ss-tool-more select:hover { border-color: var(--edge-strong); }
+.ss-tool-more select:focus-visible { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.45); outline: none; }
+

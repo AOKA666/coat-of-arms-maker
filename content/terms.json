@@ -1,0 +1,54 @@
+{
+  "title": "Terms of Service – Coat of Arms Maker",
+  "description": "The rules for using Coat of Arms Maker: a free browser tool, your designs stay yours, and no heraldic authority is claimed.",
+  "h1": "Terms of Service",
+  "heroText": "These terms cover your use of Coat of Arms Maker, a free tool that draws a coat of arms in your browser. By using the site you accept them.",
+  "ctas": [
+    {
+      "label": "Design your coat of arms",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-service-is",
+      "title": "What the service is",
+      "body": "Coat of Arms Maker is an independent site run by its owner. The tool runs entirely in your browser: you choose the shield, ordinaries, charges and ornaments such as helmet and mantling and a motto scroll, and it renders the design as a live SVG. No account is needed and nothing is uploaded."
+    },
+    {
+      "id": "your-designs",
+      "title": "Your designs",
+      "body": "You own what you make. A coat of arms or family crest you draw here is yours to use, including the PNG, JPG and SVG files you export. We claim no rights over your design and keep no copy of it, because it never leaves your device."
+    },
+    {
+      "id": "not-official-heraldry",
+      "title": "Not official heraldry",
+      "body": "The tool checks colour combinations against the rule of tincture as a design aid, not as a ruling. It is not connected to any heraldic authority, college or registry, and a design made here grants no right to bear arms or to use the arms of any existing family, place or organisation."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Use the site for real design work. Do not use it to copy arms you have no right to, to infringe someone else's trademark, or to interfere with the site's operation."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "The tool is provided as is, without warranty. We are not liable for how you use the designs you make, or for losses arising from the site being unavailable. Nothing here limits liability that cannot be limited by law."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update this page as the tool changes. The date at the bottom shows the current version, and continued use of the site means you accept the terms as they stand."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Service – Coat of Arms Maker",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Coat of Arms Maker"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Coat of Arms Maker">
+  <path d="M8 10h48v22c0 14-10 20-24 24C18 52 8 46 8 32Z" fill="#16305e"/>
+  <path d="M32 10h24v22c0 14-10 20-24 24Z" fill="#d9a441"/>
+  <path d="M8 10h48v22c0 14-10 20-24 24C18 52 8 46 8 32Z" fill="none" stroke="#0d1d3a" stroke-width="3"/>
+  <path d="M22 30c4-8 10-10 16-8-2 4-1 7 2 9-5 1-7 4-6 8-4-2-8-2-12 1-2-4-2-7 0-10Z" fill="#f5f1e4"/>
+</svg>
