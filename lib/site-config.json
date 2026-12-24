@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Coat of Arms Maker – Design Your Coat of Arms Online",
-      "description": "Design a coat of arms in your browser with guided steps and rule-of-tincture checks, then download it as PNG, JPG or SVG. Free, no account needed.",
+      "title": "Coat of Arms Maker Online — Free Crest & Shield Designer",
+      "description": "Make a coat of arms in your browser: choose a shield, field divisions, heraldic charges and a motto, check the rule of tincture, then export PNG, JPG or SVG.",
       "index": true,
       "canonical": "/",
       "navLabel": "Coat of Arms Maker",
@@ -42,7 +42,7 @@
       ],
       "copyContractRef": "copy:0cd6ce27ec419c151e11952d7e6e05392aeb4431712ae6bea1c73d599bf1376b",
       "verdict": "not_applicable",
-      "lastModified": "2026-12-23"
+      "lastModified": "2026-12-24"
     },
     {
       "path": "/privacy/",
@@ -789,6 +789,7 @@
     }
   ],
   "footerNote": "Coat of Arms Maker is an independent site run by its owner. Designs made here are original drawings for personal and family use; official arms are granted only by heraldic authorities, and nothing here is official heraldry.",
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-YE52HNM9L7"
   }
