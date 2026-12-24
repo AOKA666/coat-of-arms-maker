@@ -4,12 +4,21 @@
 // naming the site (PNG tEXt chunks, SVG <metadata>), so a downloaded design
 // says where it was made.
 
-import { CHARGE_IDS, PARTITIONS, SHAPES, TINCTURE_IDS, type Design } from "./model";
+import {
+  CHARGE_IDS,
+  CREST_IDS,
+  MANTLING_IDS,
+  PARTITIONS,
+  SHAPES,
+  TINCTURE_IDS,
+  type Design,
+} from "./model";
 
 const SHIELD_IDS = SHAPES.map((s) => s.id);
 const PARTITION_IDS = PARTITIONS.map((x) => x.id);
 const SIZE_IDS = ["small", "medium", "large"] as const;
-const ORNAMENT_IDS = ["none", "crown", "laurel"] as const;
+const ORNAMENT_IDS = ["none", "crown", "laurel", "mural", "torse"] as const;
+const HELM_IDS = ["none", "steel", "gold", "crowned"] as const;
 
 /** Keep a query-string value only when it names a real option of this model —
  * a tampered share link must never put an invalid design into the studio. */
@@ -31,6 +40,12 @@ export function buildShareUrl(origin: string, design: Design, seed: string | nul
   }
   if (design.ornament !== "none") p.set("ornament", design.ornament);
   if (design.helm === "steel") p.set("helm", "1");
+  else if (design.helm !== "none") p.set("helm", design.helm);
+  if (design.mantling !== "field") p.set("mantling", design.mantling);
+  if (design.crest !== "none") {
+    p.set("crest", design.crest);
+    p.set("crestTincture", design.crestT);
+  }
   if (design.supporters === "lions") p.set("supporters", "1");
   if (design.motto.trim()) p.set("motto", design.motto.trim());
   if (seed) p.set("seed", seed);
@@ -58,6 +73,16 @@ export function designFromParams(search: string): Partial<Design> {
   const ornament = oneOf(ORNAMENT_IDS, p.get("ornament"));
   if (ornament) out.ornament = ornament;
   if (p.get("helm") === "1") out.helm = "steel";
+  else {
+    const helm = oneOf(HELM_IDS, p.get("helm"));
+    if (helm) out.helm = helm;
+  }
+  const mantling = oneOf(MANTLING_IDS, p.get("mantling"));
+  if (mantling) out.mantling = mantling;
+  const crest = oneOf(CREST_IDS, p.get("crest"));
+  if (crest) out.crest = crest;
+  const crestT = oneOf(TINCTURE_IDS, p.get("crestTincture"));
+  if (crestT) out.crestT = crestT;
   if (p.get("supporters") === "1") out.supporters = "lions";
   const motto = p.get("motto");
   if (motto !== null) out.motto = motto.slice(0, 40);

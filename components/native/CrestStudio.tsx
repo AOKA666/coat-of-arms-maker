@@ -8,8 +8,10 @@
 import { Fragment, createElement, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   CHARGE_IDS,
+  CREST_IDS,
   DEFAULT_DESIGN,
   GLOSSARY,
+  MANTLING_IDS,
   PARTITIONS,
   PRESETS,
   SHAPES,
@@ -24,8 +26,10 @@ import {
   usedTerms,
   type ChargeId,
   type ChargeSize,
+  type CrestId,
   type Design,
   type Helm,
+  type MantlingId,
   type Ornament,
   type Partition,
   type ShieldShape,
@@ -154,6 +158,26 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
     mullet: strings.chargeMullet,
     crescent: strings.chargeCrescent,
     tower: strings.chargeTower,
+    eagle: strings.chargeEagle,
+    stag: strings.chargeStag,
+    dragon: strings.chargeDragon,
+    anchor: strings.chargeAnchor,
+    sword: strings.chargeSword,
+  };
+
+  const crestLabels: Record<CrestId, string> = {
+    none: strings.crestNone,
+    lion: strings.crestLion,
+    eagle: strings.crestEagle,
+    mullet: strings.crestMullet,
+    cross: strings.crestCross,
+    crescent: strings.crestCrescent,
+  };
+
+  const mantlingLabels: Record<MantlingId, string> = {
+    field: strings.mantlingField,
+    counter: strings.mantlingCounter,
+    ...Object.fromEntries(TINCTURE_IDS.map((id) => [id, `${TINCTURES[id].name} (${TINCTURES[id].note})`])) as Record<TinctureId, string>,
   };
 
   const state = exporting ? "working" : "result";
@@ -264,6 +288,56 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
             </div>
           </div>
 
+          <fieldset className="crest-top-area">
+            <legend>{strings.topAreaTitle}</legend>
+            <p className="crest-field-note">{strings.topAreaLead}</p>
+            <div className="crest-field">
+              <label htmlFor="crest">{strings.fieldCrest}</label>
+              <select
+                id="crest"
+                data-tool-input="crest"
+                value={design.crest}
+                onChange={(e) => patch({ crest: e.target.value as CrestId })}
+              >
+                {CREST_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {crestLabels[id]}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="crest-field">
+              <label htmlFor="crest-tincture">{strings.fieldCrestTincture}</label>
+              <select
+                id="crest-tincture"
+                data-tool-input="crestT"
+                value={design.crestT}
+                onChange={(e) => patch({ crestT: e.target.value as TinctureId })}
+              >
+                {TINCTURE_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {TINCTURES[id].name} ({TINCTURES[id].note})
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div className="crest-field">
+              <label htmlFor="mantling">{strings.fieldMantling}</label>
+              <select
+                id="mantling"
+                data-tool-input="mantling"
+                value={design.mantling}
+                onChange={(e) => patch({ mantling: e.target.value as MantlingId })}
+              >
+                {MANTLING_IDS.map((id) => (
+                  <option key={id} value={id}>
+                    {mantlingLabels[id]}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </fieldset>
+
           <details className="ss-tool-more">
             <summary>{strings.moreOptions}</summary>
             <div className="more-grid">
@@ -291,6 +365,8 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
                   <option value="none">{strings.ornamentNone}</option>
                   <option value="crown">{strings.ornamentCrown}</option>
                   <option value="laurel">{strings.ornamentLaurel}</option>
+                  <option value="mural">{strings.ornamentMural}</option>
+                  <option value="torse">{strings.ornamentTorse}</option>
                 </select>
               </div>
               <div className="crest-field">
@@ -303,6 +379,8 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
                 >
                   <option value="none">{strings.helmNone}</option>
                   <option value="steel">{strings.helmSteel}</option>
+                  <option value="gold">{strings.helmGold}</option>
+                  <option value="crowned">{strings.helmCrowned}</option>
                 </select>
               </div>
               <div className="crest-field">
@@ -389,6 +467,30 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
               <button type="button" className="fix-btn" onClick={fixTincture}>{strings.fixIt}</button>
             ) : null}
           </p>
+          {/* Starter examples: the site's own renderer draws each one, so what
+              the visitor sees is exactly what the tool produces. Pressing one
+              loads that whole design into the fields above. */}
+          <section className="crest-presets" aria-label={strings.presetsTitle}>
+            <h3>{strings.presetsTitle}</h3>
+            <div className="preset-grid">
+              {PRESETS.map((preset) => (
+                <button
+                  type="button"
+                  key={preset.id}
+                  className={"preset-card" + (sameDesign(design, preset.design) ? " active" : "")}
+                  aria-label={formatMessage(strings.presetLoad, { name: preset.name })}
+                  onClick={() => loadPreset(preset)}
+                >
+                  <CrestSvgView tree={crestNodes(preset.design, { idPrefix: `preset-${preset.id}`, decorative: true })} />
+                  <span className="preset-name">{preset.name}</span>
+                  <p className="preset-blazon">{blazon(preset.design)}</p>
+                  {preset.design.motto ? (
+                    <p className="preset-motto">&#8220;{preset.design.motto.toUpperCase()}&#8221;</p>
+                  ) : null}
+                </button>
+              ))}
+            </div>
+          </section>
           <div className="crest-downloads capability-actions">
             <button
               type="button"

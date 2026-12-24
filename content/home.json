@@ -30,12 +30,16 @@
           "body": "Pick a shield shape, divide the field, and set the heraldic tinctures. A rule-of-tincture check flags any color-on-color or metal-on-metal pair before it reaches your finished image."
         },
         {
-          "title": "3. Add heraldic charges, ornaments and a motto",
-          "body": "Place a principal charge such as a lion or a tower, then add a helmet, mantling and crest, supporters for grander arms, and a motto scroll below the shield."
+          "title": "Set the helm, mantling and crest",
+          "body": "The helm above the shield carries the rank of the arms, the mantling behind it is drawn in the main colour, and the crest on top is the figure the family is known for."
         },
         {
           "title": "4. Export your finished image",
           "body": "Download the rendered design as a PNG for sharing, a JPG for documents, or an SVG that scales cleanly for print. The download needs no account."
+        },
+        {
+          "title": "Check the rule of tincture",
+          "body": "Colour on colour and metal on metal are hard to read at a distance, so the studio flags a clash before you download. Swap one tincture and the shield comes back clean."
         }
       ]
     },
@@ -91,7 +95,21 @@
     {
       "id": "blazon",
       "title": "You don't need to learn blazon",
-      "body": "Blazon is the formal language heralds use to describe a coat of arms in words, so any herald can redraw the shield exactly. It is precise but takes time to learn — [a grammar of blazonry kept by the Society for Creative Anachronism](https://heraldry.sca.org/armory/bruce.html) runs to many pages. This maker works the other way around: your guided choices build the design, and you can simply enjoy the result. If blazon does interest you, [DrawShield's heraldry resources](https://drawshield.net) are a good place to read more."
+      "body": "Blazon is the formal language heralds use to describe a coat of arms in words, so any herald can redraw the shield exactly. It is precise but takes time to learn.",
+      "items": [
+        {
+          "title": "It takes time to learn",
+          "body": "A grammar of blazonry kept by the [Society for Creative Anachronism](https://heraldry.sca.org/armory/bruce.html) runs to many pages."
+        },
+        {
+          "title": "This maker works the other way around",
+          "body": "Your guided choices build the design, and you can simply enjoy the result."
+        },
+        {
+          "title": "If blazon does interest you",
+          "body": "[DrawShield's heraldry resources](https://drawshield.net) are a good place to read more."
+        }
+      ]
     },
     {
       "id": "faq",
