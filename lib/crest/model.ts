@@ -485,7 +485,7 @@ const p = (over: Partial<Design>): Design => ({ ...DEFAULT_DESIGN, ...over });
 export const PRESETS: Preset[] = [
   { id: "founders", name: "The Founder's Arms", design: p({ partition: "perPale", field: "azure", counter: "or", charge: "lion", chargeT: "or", helm: "steel", motto: "FORTIS ET FIDELIS" }) },
   { id: "scholars", name: "The Scholar's Arms", design: p({ partition: "quarterly", field: "vert", counter: "or", charge: "none", ornament: "laurel" }) },
-  { id: "pilgrims", name: "The Pilgrim's Mark", design: p({ field: "or", charge: "crescent", chargeT: "sable" }) },
+  { id: "pilgrims", name: "The Pilgrim's Mark", design: p({ partition: "plain", field: "or", charge: "crescent", chargeT: "sable" }) },
   { id: "watchmans", name: "The Watchman's Arms", design: p({ shape: "french", partition: "perFess", field: "argent", counter: "gules", charge: "tower", chargeT: "or" }) },
   { id: "mariners", name: "The Mariner's Arms", design: p({ shape: "round", field: "azure", charge: "crescent", chargeT: "argent" }) },
   { id: "rangers", name: "The Ranger's Arms", design: p({ field: "vert", charge: "mullet", chargeT: "or" }) },

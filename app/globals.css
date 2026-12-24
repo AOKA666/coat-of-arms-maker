@@ -236,17 +236,20 @@ body {
 .crest-downloads .dl-hint { flex-basis: 100%; font-size: 0.82rem; color: var(--ink-soft); margin: 0; }
 /* The downloads are the tool's own action; they sit directly under the crest
    result and are never pushed off the first screen. */
-.crest-result .crest-downloads .btn { min-height: 44px; }
+.crest-result .crest-downloads .btn { min-height: 48px; flex: 1 1 180px; }
+.crest-result .crest-downloads .btn-primary { font-size: 1rem; }
 .share-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 8px; font-size: 0.88rem; color: var(--ink-soft); }
 
 @media (max-width: 720px) {
   .ss-tool { padding: 18px 16px 20px; }
   .crest-grid, .ss-tool-more .more-grid { grid-template-columns: 1fr; }
-  .crest-downloads { position: fixed; left: 0; right: 0; bottom: 0; z-index: 90;
+  /* The download bar stays inside the tool's own box, so on a phone no
+     button can ever reach past the tool's edge. */
+  .crest-downloads { position: sticky; left: 0; right: 0; bottom: 0; z-index: 90;
     background: var(--parchment); border-top: 2px solid var(--edge);
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); margin: 0;
     box-shadow: 0 -8px 24px rgba(6, 14, 30, 0.25); }
-  .crest-downloads .btn { flex: 1 1 auto; }
+  .crest-downloads .btn { flex: 1 1 160px; }
   .crest-downloads .dl-hint { flex-basis: auto; font-size: 0.75rem; }
   .page-body { padding-bottom: 96px; }
 }
@@ -260,8 +263,14 @@ body {
    wider measure, so a section title never breaks mid-phrase. */
 :root {
   --band: 1160px;
-  --measure: calc((var(--band) - 18px) / 2 - 44px);
-  --heading-measure: 760px;
+  /* One reading measure for the whole site: 62 characters a line, inside the
+     45-90 band the eye follows without losing the next line's start. Every
+     paragraph, lead and list item on every page uses it, so no two blocks
+     of running text sit at different widths. */
+  --measure: 700px;
+  /* One measure for headings, wider than the prose so a section title never
+     breaks mid-phrase. */
+  --heading-measure: 780px;
 }
 .content-band { background: var(--parchment); color: var(--ink); margin-top: 64px; padding: 56px 24px 64px; }
 .content-inner { max-width: 1160px; margin: 0 auto; }
@@ -270,6 +279,10 @@ body {
 .content-section h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.2rem); line-height: 1.2; margin: 0 0 14px; color: var(--ink); max-width: var(--heading-measure); text-wrap: balance; }
 .content-section .lede { font-size: 1.05rem; color: var(--ink-soft); max-width: var(--measure); margin: 0 0 22px; text-wrap: pretty; }
 .content-section p { max-width: var(--measure); text-wrap: pretty; }
+/* The same single measure for every page's running text, so the legal
+   pages, the contact page and the cookie policy read exactly as the home
+   page's prose does. */
+.content-band p, .content-band li { max-width: var(--measure); }
 .content-section h3 { max-width: var(--measure); text-wrap: balance; }
 .content-section a { color: var(--gold-deep); font-weight: 600; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
 .content-section a:hover { color: var(--edge-strong); }

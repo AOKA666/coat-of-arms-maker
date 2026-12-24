@@ -467,6 +467,30 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
               <button type="button" className="fix-btn" onClick={fixTincture}>{strings.fixIt}</button>
             ) : null}
           </p>
+          {/* Starter examples: the site's own renderer draws each one, so what
+              the visitor sees is exactly what the tool produces. Pressing one
+              loads that whole design into the fields above. */}
+          <section className="crest-presets" aria-label={strings.presetsTitle}>
+            <h3>{strings.presetsTitle}</h3>
+            <div className="preset-grid">
+              {PRESETS.map((preset) => (
+                <button
+                  type="button"
+                  key={preset.id}
+                  className={"preset-card" + (sameDesign(design, preset.design) ? " active" : "")}
+                  aria-label={formatMessage(strings.presetLoad, { name: preset.name })}
+                  onClick={() => loadPreset(preset)}
+                >
+                  <CrestSvgView tree={crestNodes(preset.design, { idPrefix: `preset-${preset.id}`, decorative: true })} />
+                  <span className="preset-name">{preset.name}</span>
+                  <p className="preset-blazon">{blazon(preset.design)}</p>
+                  {preset.design.motto ? (
+                    <p className="preset-motto">&#8220;{preset.design.motto.toUpperCase()}&#8221;</p>
+                  ) : null}
+                </button>
+              ))}
+            </div>
+          </section>
           <div className="crest-downloads capability-actions">
             <button
               type="button"

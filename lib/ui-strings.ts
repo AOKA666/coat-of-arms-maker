@@ -107,6 +107,7 @@ const primary = {
   glossaryTitle: "What the words mean",
   presetsTitle: "Start from a preset",
   presetLoad: "Load preset: {name}",
+  presetMotto: "Scroll",
   guidedSetup: "Guided setup",
   guidedExit: "Edit all fields",
   guidedNext: "Next question",
