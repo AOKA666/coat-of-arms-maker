@@ -34,6 +34,11 @@ export const recipeStyles: string = [
   ".content-band h2,.content-band h3,.content-band p,.doc-band h1,.doc-band h2,.doc-band p,.doc-band li{color:#1e2340;}",
   "h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}",
   ".ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);}",
+  // Ink on the surfaces that paint the parchment ground: the tool's own
+  // blocks (the "More options" group and its label) and the blazon card
+  // carry the parchment ink themselves, so a label or a heading on a
+  // parchment ground never inherits the page's light ink.
+  ".ss-tool,.ss-tool-more,.ss-tool-more .more-grid,.ss-tool-more .check-row label,.blazon-card,.blazon-card .blazon-head,.blazon-card .blazon-head strong,.blazon-card .blazon-text{color:#1e2340;}",
   ".ss-primary{background:var(--accent);color:var(--on-accent);}",
   ".ss-primary:hover{background:#c4902f;}",
   ".ss-primary:active{background:#b2812a;}",

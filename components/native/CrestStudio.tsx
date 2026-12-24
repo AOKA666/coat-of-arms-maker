@@ -336,6 +336,47 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
                 ))}
               </select>
             </div>
+            <div className="crest-field">
+              <label htmlFor="helm">{strings.optHelm}</label>
+              <select
+                id="helm"
+                data-tool-input="helm"
+                value={design.helm}
+                onChange={(e) => patch({ helm: e.target.value as Helm })}
+              >
+                <option value="none">{strings.helmNone}</option>
+                <option value="steel">{strings.helmSteel}</option>
+                <option value="gold">{strings.helmGold}</option>
+                <option value="crowned">{strings.helmCrowned}</option>
+              </select>
+            </div>
+            <div className="crest-field">
+              <label htmlFor="ornament">{strings.optOrnament}</label>
+              <select
+                id="ornament"
+                data-tool-input="ornament"
+                value={design.ornament}
+                onChange={(e) => patch({ ornament: e.target.value as Ornament })}
+              >
+                <option value="none">{strings.ornamentNone}</option>
+                <option value="crown">{strings.ornamentCrown}</option>
+                <option value="laurel">{strings.ornamentLaurel}</option>
+                <option value="mural">{strings.ornamentMural}</option>
+                <option value="torse">{strings.ornamentTorse}</option>
+              </select>
+            </div>
+            <div className="crest-field">
+              <label htmlFor="supporters">{strings.optSupporters}</label>
+              <select
+                id="supporters"
+                data-tool-input="supporters"
+                value={design.supporters}
+                onChange={(e) => patch({ supporters: e.target.value as Supporters })}
+              >
+                <option value="none">{strings.suppNone}</option>
+                <option value="lions">{strings.suppLions}</option>
+              </select>
+            </div>
           </fieldset>
 
           <details className="ss-tool-more">
@@ -352,47 +393,6 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
                   <option value="small">{strings.sizeSmall}</option>
                   <option value="medium">{strings.sizeMedium}</option>
                   <option value="large">{strings.sizeLarge}</option>
-                </select>
-              </div>
-              <div className="crest-field">
-                <label htmlFor="ornament">{strings.optOrnament}</label>
-                <select
-                  id="ornament"
-                  data-tool-input="ornament"
-                  value={design.ornament}
-                  onChange={(e) => patch({ ornament: e.target.value as Ornament })}
-                >
-                  <option value="none">{strings.ornamentNone}</option>
-                  <option value="crown">{strings.ornamentCrown}</option>
-                  <option value="laurel">{strings.ornamentLaurel}</option>
-                  <option value="mural">{strings.ornamentMural}</option>
-                  <option value="torse">{strings.ornamentTorse}</option>
-                </select>
-              </div>
-              <div className="crest-field">
-                <label htmlFor="helm">{strings.optHelm}</label>
-                <select
-                  id="helm"
-                  data-tool-input="helm"
-                  value={design.helm}
-                  onChange={(e) => patch({ helm: e.target.value as Helm })}
-                >
-                  <option value="none">{strings.helmNone}</option>
-                  <option value="steel">{strings.helmSteel}</option>
-                  <option value="gold">{strings.helmGold}</option>
-                  <option value="crowned">{strings.helmCrowned}</option>
-                </select>
-              </div>
-              <div className="crest-field">
-                <label htmlFor="supporters">{strings.optSupporters}</label>
-                <select
-                  id="supporters"
-                  data-tool-input="supporters"
-                  value={design.supporters}
-                  onChange={(e) => patch({ supporters: e.target.value as Supporters })}
-                >
-                  <option value="none">{strings.suppNone}</option>
-                  <option value="lions">{strings.suppLions}</option>
                 </select>
               </div>
               <div className="crest-field">
@@ -470,8 +470,11 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
           {/* Starter examples: the site's own renderer draws each one, so what
               the visitor sees is exactly what the tool produces. Pressing one
               loads that whole design into the fields above. */}
-          <section className="crest-presets" aria-label={strings.presetsTitle}>
-            <h3>{strings.presetsTitle}</h3>
+          {/* The 16 starter designs sit in a collapsed block: the page stays
+              short, and the visitor opens the list when they want one. */}
+          <details className="crest-presets-wrap">
+            <summary>{strings.presetsTitle}</summary>
+            <section className="crest-presets" aria-label={strings.presetsTitle}>
             <div className="preset-grid">
               {PRESETS.map((preset) => (
                 <button
@@ -490,7 +493,8 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
                 </button>
               ))}
             </div>
-          </section>
+            </section>
+          </details>
           <div className="crest-downloads capability-actions">
             <button
               type="button"

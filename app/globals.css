@@ -218,7 +218,27 @@ body {
 
 /* Presets */
 .crest-presets h3 { font-family: var(--serif); font-size: 1.25rem; margin: 2px 0 10px; }
-.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+
+/* The 16 starter designs sit behind one collapsed block, so the page stays
+   short. It looks like the tool's own "More options" group: same ground,
+   same edge, same chevron. */
+.crest-presets-wrap {
+  margin-top: 16px; border: 2px solid var(--line); border-radius: 12px;
+  background: var(--parchment-alt); color: var(--ink);
+}
+.crest-presets-wrap > summary {
+  cursor: pointer; padding: 11px 14px; font-weight: 700; font-size: 0.92rem; color: var(--ink);
+  list-style: none; display: flex; align-items: center; justify-content: space-between;
+}
+.crest-presets-wrap > summary::-webkit-details-marker { display: none; }
+.crest-presets-wrap > summary::after {
+  content: ""; width: 10px; height: 10px; border-right: 2px solid var(--edge-strong);
+  border-bottom: 2px solid var(--edge-strong); transform: rotate(45deg); transition: transform var(--speed);
+}
+.crest-presets-wrap[open] > summary::after { transform: rotate(225deg); }
+.crest-presets-wrap .crest-presets { padding: 0 14px 14px; }
+
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
 .preset-card {
   text-align: left; background: var(--parchment-raised); border: 2px solid var(--line); border-radius: 12px;
   padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink);
