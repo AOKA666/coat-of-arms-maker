@@ -4,12 +4,19 @@
 // look is this recipe and the styles its engineer writes. Rules that fetch,
 // execute or cover the page are not allowed in it.
 //
-// The ground is parchment — the reading ground of a book of arms. The deep
-// heraldic blue is the site's band colour (header, hero, footer), not the page
-// ground, so one ink serves the whole page:
-//   --background is the page ground, --surface the raised card,
-//   --text the ink on both (the token the platform kit's AccountArea and
-//   Paywall read), --ink-on-blue the ink on the blue bands.
+// Two grounds, two inks, one token pair that follows whichever ground paints
+// last. The page ground is the deep heraldic azure (the field carries the
+// brand); the reading ground is the parchment of the tool card and the
+// document bands:
+//   --background is the azure page ground, --surface the parchment card,
+//   --text the ink on the ground that paints, --text-muted its muted partner,
+//   --text-on-dark the light ink on the azure bands.
+//
+// The ink tokens are ground-aware: on the parchment scopes --text resolves to
+// the dark ink and --text-muted to a muted version of it, mixed with the
+// parchment it sits on. On the azure scopes the same tokens resolve to the
+// light ink and its muted partner, mixed with the azure. So a label, a hint or
+// a heading can never inherit an ink that was tuned for the other ground.
 export const recipeStyles: string = [
   ":root{",
   "--background:#16305e;",
@@ -30,15 +37,23 @@ export const recipeStyles: string = [
   "}",
   "body{background:var(--background);color:var(--text-on-dark);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;}",
   ".page-body{background:var(--background);color:var(--text-on-dark);}",
-  ".content-band,.doc-band{background:var(--surface);color:#1e2340;}",
-  ".content-band h2,.content-band h3,.content-band p,.doc-band h1,.doc-band h2,.doc-band p,.doc-band li{color:#1e2340;}",
+  // The reading ground: parchment. Here --text and --text-muted resolve to the
+  // dark inks, each mixed with the parchment it is painted on.
+  ".content-band,.doc-band,.ss-tool,.ss-tool-more,.blazon-card{--text:color-mix(in srgb,#1e2340 100%,var(--surface));--text-muted:color-mix(in srgb,#1e2340 72%,var(--surface));}",
+  ".content-band,.doc-band{background:var(--surface);color:var(--text);}",
+  ".content-band h2,.content-band h3,.content-band p,.doc-band h1,.doc-band h2,.doc-band p,.doc-band li{color:var(--text);}",
   "h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;letter-spacing:-0.01em;}",
   ".ss-tool{background:var(--surface);color:var(--text);border-radius:var(--radius);}",
   // Ink on the surfaces that paint the parchment ground: the tool's own
   // blocks (the "More options" group and its label) and the blazon card
   // carry the parchment ink themselves, so a label or a heading on a
   // parchment ground never inherits the page's light ink.
-  ".ss-tool,.ss-tool-more,.ss-tool-more .more-grid,.ss-tool-more .check-row label,.blazon-card,.blazon-card .blazon-head,.blazon-card .blazon-head strong,.blazon-card .blazon-text{color:#1e2340;}",
+  ".ss-tool,.ss-tool-more,.ss-tool-more .more-grid,.ss-tool-more .check-row label,.blazon-card,.blazon-card .blazon-head,.blazon-card .blazon-head strong,.blazon-card .blazon-text{color:var(--text);}",
+  // The azure ground: the page frame, the hero and the footer. Here the same
+  // ink tokens resolve to the light ink and its muted partner, mixed with the
+  // azure they are painted on, so hints, index labels and footer print stay
+  // legible on the field.
+  ".page-body,.ss-footer{--text:color-mix(in srgb,#f3efdd 100%,var(--background));--text-muted:color-mix(in srgb,#f3efdd 78%,var(--background));}",
   ".ss-primary{background:var(--accent);color:var(--on-accent);}",
   ".ss-primary:hover{background:#c4902f;}",
   ".ss-primary:active{background:#b2812a;}",
