@@ -12,34 +12,98 @@ export const TINCTURES: Record<TinctureId, Tincture> = {
   argent: { id: "argent", name: "Argent", css: "#f2efe6", kind: "metal", note: "silver or white" },
   gules: { id: "gules", name: "Gules", css: "#b6342c", kind: "colour", note: "red" },
   azure: { id: "azure", name: "Azure", css: "#2c56a4", kind: "colour", note: "blue" },
-  sable: { id: "sable", name: "Sable", css: "#23212a", kind: "colour", note: "black" },
-  vert: { id: "vert", name: "Vert", css: "#2f7d4f", kind: "colour", note: "green" },
-  purpure: { id: "purpure", name: "Purpure", css: "#7d4a9e", kind: "colour", note: "purple" },
+  sable: { id: "sable", name: "Sable", css: "#26262b", kind: "colour", note: "black" },
+  vert: { id: "vert", name: "Vert", css: "#2f6b46", kind: "colour", note: "green" },
+  purpure: { id: "purpure", name: "Purpure", css: "#6a3b7c", kind: "colour", note: "purple" },
 };
 
-/** Select order follows the approved comp: Or, Argent, Gules, Azure, Sable, Vert. */
 export const TINCTURE_IDS: TinctureId[] = ["or", "argent", "gules", "azure", "sable", "vert", "purpure"];
 
-export type Partition = "plain" | "perPale" | "perFess" | "quarterly";
-export const PARTITIONS: { id: Partition; label: string }[] = [
-  { id: "plain", label: "Plain" },
-  { id: "perPale", label: "Per pale" },
-  { id: "perFess", label: "Per fess" },
-  { id: "quarterly", label: "Quarterly" },
-];
+/* ---------------- Shield shapes ---------------- */
 
-export type ShieldShape = "heater" | "french" | "round" | "lozenge";
-export const SHAPES: { id: ShieldShape; label: string }[] = [
+export type ShieldShape = "heater" | "french" | "round" | "lozenge" | "spanish" | "banner";
+
+export interface ShapeOption { id: ShieldShape; label: string }
+
+export const SHAPES: ShapeOption[] = [
   { id: "heater", label: "Heater shield" },
   { id: "french", label: "French (square) shield" },
   { id: "round", label: "Round shield" },
   { id: "lozenge", label: "Lozenge shield" },
+  { id: "spanish", label: "Spanish shield" },
+  { id: "banner", label: "Banner (flag) shield" },
 ];
 
-export type ChargeId = "none" | "lion" | "cross" | "mullet" | "crescent" | "tower";
+/* ---------------- Partitions ---------------- */
+
+export type Partition = "plain" | "perPale" | "perFess" | "quarterly" | "perBend" | "perChevron" | "perSaltire" | "gyronny";
+
+export interface PartitionOption { id: Partition; label: string }
+
+export const PARTITIONS: PartitionOption[] = [
+  { id: "plain", label: "Plain" },
+  { id: "perPale", label: "Per pale" },
+  { id: "perFess", label: "Per fess" },
+  { id: "quarterly", label: "Quarterly" },
+  { id: "perBend", label: "Per bend" },
+  { id: "perChevron", label: "Per chevron" },
+  { id: "perSaltire", label: "Per saltire" },
+  { id: "gyronny", label: "Gyronny" },
+];
+
+/* ---------------- Charges ---------------- */
+
+export type ChargeId = "none" | "lion" | "cross" | "mullet" | "crescent" | "tower" | "eagle" | "stag" | "dragon" | "anchor" | "sword";
+
+export interface ChargeOption { id: ChargeId; label: string; blazon: string }
+
+export const CHARGES: Record<ChargeId, ChargeOption> = {
+  none: { id: "none", label: "None", blazon: "" },
+  lion: { id: "lion", label: "Lion rampant", blazon: "a lion rampant" },
+  cross: { id: "cross", label: "Cross", blazon: "a cross" },
+  mullet: { id: "mullet", label: "Star (mullet)", blazon: "a mullet" },
+  crescent: { id: "crescent", label: "Crescent", blazon: "a crescent" },
+  tower: { id: "tower", label: "Tower", blazon: "a tower" },
+  eagle: { id: "eagle", label: "Eagle displayed", blazon: "an eagle displayed" },
+  stag: { id: "stag", label: "Stag rampant", blazon: "a stag rampant" },
+  dragon: { id: "dragon", label: "Dragon rampant", blazon: "a dragon rampant" },
+  anchor: { id: "anchor", label: "Anchor", blazon: "an anchor" },
+  sword: { id: "sword", label: "Sword palewise", blazon: "a sword palewise" },
+};
+
+export const CHARGE_IDS: ChargeId[] = ["none", "lion", "cross", "mullet", "crescent", "tower", "eagle", "stag", "dragon", "anchor", "sword"];
+
+/* ---------------- Ornaments, helm, top area ---------------- */
+
+export type Ornament = "none" | "crown" | "laurel" | "mural" | "torse";
+
+export type Helm = "none" | "steel" | "gold" | "crowned";
+
+/** The crest that may stand above the helm. */
+export type CrestId = "none" | "lion" | "eagle" | "mullet" | "cross" | "crescent";
+
+export interface CrestOption { id: CrestId; label: string }
+
+export const CRESTS: CrestOption[] = [
+  { id: "none", label: "None" },
+  { id: "lion", label: "Lion rampant" },
+  { id: "eagle", label: "Eagle displayed" },
+  { id: "mullet", label: "Star (mullet)" },
+  { id: "cross", label: "Cross" },
+  { id: "crescent", label: "Crescent" },
+];
+
+export const CREST_IDS: CrestId[] = ["none", "lion", "eagle", "mullet", "cross", "crescent"];
+
+/** The mantling's colour: either of the shield's own tinctures, or one of its own. */
+export type MantlingId = "field" | "counter" | TinctureId;
+
+export const MANTLING_IDS: MantlingId[] = ["field", "counter", ...TINCTURE_IDS];
+
+/* ---------------- The design ---------------- */
+
 export type ChargeSize = "small" | "medium" | "large";
-export type Ornament = "none" | "crown" | "laurel";
-export type Helm = "none" | "steel";
+export const SIZE_SCALE: Record<ChargeSize, number> = { small: 0.78, medium: 1, large: 1.2 };
 export type Supporters = "none" | "lions";
 
 export interface Design {
@@ -52,27 +116,13 @@ export interface Design {
   size: ChargeSize;
   ornament: Ornament;
   helm: Helm;
+  mantling: MantlingId;
+  crest: CrestId;
+  crestT: TinctureId;
   supporters: Supporters;
   motto: string;
 }
 
-export interface Charge { id: ChargeId; label: string; blazon: string }
-
-export const CHARGES: Record<ChargeId, Charge> = {
-  none: { id: "none", label: "None", blazon: "" },
-  lion: { id: "lion", label: "Lion rampant", blazon: "a lion rampant" },
-  cross: { id: "cross", label: "Cross", blazon: "a cross" },
-  mullet: { id: "mullet", label: "Star (mullet)", blazon: "a mullet" },
-  crescent: { id: "crescent", label: "Crescent", blazon: "a crescent" },
-  tower: { id: "tower", label: "Tower", blazon: "a tower" },
-};
-
-export const CHARGE_IDS: ChargeId[] = ["none", "lion", "cross", "mullet", "crescent", "tower"];
-export const SIZE_SCALE: Record<ChargeSize, number> = { small: 0.78, medium: 1, large: 1.2 };
-
-/** The arms every visitor meets first: the studio's own founder's example —
- * a complete achievement (helm, mantling, motto) that passes the rule of
- * tincture, so the opening state is already a finished, downloadable design. */
 export const DEFAULT_DESIGN: Design = {
   shape: "heater",
   partition: "perPale",
@@ -83,17 +133,38 @@ export const DEFAULT_DESIGN: Design = {
   size: "medium",
   ornament: "none",
   helm: "steel",
+  mantling: "counter",
+  crest: "none",
+  crestT: "or",
   supporters: "none",
   motto: "FORTIS ET FIDELIS",
 };
 
+/** The two designs are the same when every field matches. */
 export function sameDesign(a: Design, b: Design): boolean {
   return (
-    a.shape === b.shape && a.partition === b.partition && a.field === b.field &&
-    a.counter === b.counter && a.charge === b.charge && a.chargeT === b.chargeT &&
-    a.size === b.size && a.ornament === b.ornament && a.helm === b.helm &&
-    a.supporters === b.supporters && a.motto === b.motto
+    a.shape === b.shape &&
+    a.partition === b.partition &&
+    a.field === b.field &&
+    a.counter === b.counter &&
+    a.charge === b.charge &&
+    a.chargeT === b.chargeT &&
+    a.size === b.size &&
+    a.ornament === b.ornament &&
+    a.helm === b.helm &&
+    a.mantling === b.mantling &&
+    a.crest === b.crest &&
+    a.crestT === b.crestT &&
+    a.supporters === b.supporters &&
+    a.motto === b.motto
   );
+}
+
+/** The tincture the mantling is drawn in. */
+export function mantlingTincture(d: Design): TinctureId {
+  if (d.mantling === "field") return d.field;
+  if (d.mantling === "counter") return d.counter;
+  return d.mantling;
 }
 
 /* ---------------- Blazon ---------------- */
@@ -105,6 +176,10 @@ const PARTITION_TERM: Record<Partition, { head: (f: string, c: string) => string
   perPale: { head: (f, c) => `Per pale ${f} and ${c}`, term: "Per pale" },
   perFess: { head: (f, c) => `Per fess ${f} and ${c}`, term: "Per fess" },
   quarterly: { head: (f, c) => `Quarterly ${f} and ${c}`, term: "Quarterly" },
+  perBend: { head: (f, c) => `Per bend ${f} and ${c}`, term: "Per bend" },
+  perChevron: { head: (f, c) => `Per chevron ${f} and ${c}`, term: "Per chevron" },
+  perSaltire: { head: (f, c) => `Per saltire ${f} and ${c}`, term: "Per saltire" },
+  gyronny: { head: (f, c) => `Gyronny ${f} and ${c}`, term: "Gyronny" },
 };
 
 /** The formal blazon of the shield, as one line. The motto is not part of the
@@ -116,10 +191,24 @@ export function blazon(d: Design): string {
   if (d.charge !== "none") parts.push(`${CHARGES[d.charge].blazon} ${TINCTURES[d.chargeT].name}`);
   if (d.ornament === "crown") parts.push("surmounted by an ancient crown");
   if (d.ornament === "laurel") parts.push("within a wreath of laurel");
+  if (d.ornament === "mural") parts.push("surmounted by a mural crown");
+  if (d.ornament === "torse") parts.push("encircled by a wreath of the colours");
   if (d.supporters === "lions") parts.push("supported by two lions Or");
   let s = parts.join(", ") + ".";
-  if (d.helm === "steel") s += " Above the shield a steel helm with mantling.";
+  const top = topAreaBlazon(d);
+  if (top) s += ` ${top}`;
   return s;
+}
+
+/** The sentence that describes what stands above the shield. */
+function topAreaBlazon(d: Design): string {
+  const bits: string[] = [];
+  if (d.helm === "steel") bits.push("Above the shield a steel helm with mantling");
+  else if (d.helm === "gold") bits.push("Above the shield a gold helm with mantling");
+  else if (d.helm === "crowned") bits.push("Above the shield a gold helm crowned and with mantling");
+  if (d.crest !== "none") bits.push(`issuing ${CREST_LABEL[d.crest]} ${TINCTURES[d.crestT].name}`);
+  if (!bits.length) return "";
+  return bits.join(", ") + ".";
 }
 
 /** The blazon split for display: heraldic terms carry their plain meaning. */
@@ -146,17 +235,45 @@ export function blazonSegments(d: Design): BlazonSegment[] {
   }
   if (d.ornament === "crown") push(", surmounted by an ancient crown", "crown");
   if (d.ornament === "laurel") push(", within a wreath of laurel", "laurel");
+  if (d.ornament === "mural") push(", surmounted by a mural crown", "mural crown");
+  if (d.ornament === "torse") push(", encircled by a wreath of the colours", "torse");
   if (d.supporters === "lions") push(", supported by two lions Or", "supporters");
   push(".");
-  if (d.helm === "steel") push(" Above the shield a steel helm with mantling.", "mantling");
+  if (d.helm !== "none") {
+    push(" Above the shield ");
+    if (d.helm === "steel") push("a steel helm with mantling", "mantling");
+    else if (d.helm === "gold") push("a gold helm with mantling", "mantling");
+    else push("a gold helm crowned and with mantling", "mantling");
+  }
+  if (d.crest !== "none") {
+    push(" issuing ");
+    push(CREST_LABEL[d.crest], CREST_LABEL[d.crest]);
+    push(" ");
+    push(TINCTURES[d.crestT].name, TINCTURES[d.crestT].name);
+  }
+  if (d.helm !== "none" || d.crest !== "none") push(".");
   return out;
 }
+
+/** The label a crest above the helm is written with in the blazon. */
+const CREST_LABEL: Record<CrestId, string> = {
+  none: "",
+  lion: "a lion rampant",
+  eagle: "an eagle displayed",
+  mullet: "a mullet",
+  cross: "a cross",
+  crescent: "a crescent",
+};
 
 /** Plain-English meanings for every heraldic term the blazon can use. */
 export const GLOSSARY: Record<string, string> = {
   "Per pale": "split down the middle into a left half and a right half",
   "Per fess": "split across the middle into a top half and a bottom half",
   Quarterly: "split into four quarters, alternating the two tinctures",
+  "Per bend": "split on a diagonal from the top left corner to the bottom right",
+  "Per chevron": "split by a chevron, a pointed band like an upside-down V",
+  "Per saltire": "split by a saltire, the diagonal cross of St Andrew",
+  Gyronny: "split into eight wedge-shaped sections around a central point",
   Or: "gold — one of the two heraldic metals",
   Argent: "silver or white — the other metal",
   Gules: "red",
@@ -169,8 +286,15 @@ export const GLOSSARY: Record<string, string> = {
   mullet: "a star of five straight points, once a mark of a third son",
   crescent: "a half-moon with the horns upward",
   tower: "a single solid tower with battlements, a mark of watchfulness",
+  "eagle displayed": "an eagle with both wings spread out flat",
+  "stag rampant": "a stag rearing up on its hind legs, antlers raised",
+  "dragon rampant": "a dragon rearing up on its hind legs, wings open",
+  anchor: "an anchor with its flukes and cable, a mark of hope at sea",
+  sword: "a sword standing on its point, blade upright",
   crown: "an ancient crown set above the shield",
   laurel: "two green laurel branches, an honour worn for achievement",
+  "mural crown": "a crown of tower battlements, worn by a city",
+  torse: "a twisted wreath of the two colours, worn on a helm",
   supporters: "figures standing on either side of the shield, holding it up",
   mantling: "the flowing cloth that hangs from the helm behind the shield",
 };
@@ -184,13 +308,22 @@ export function usedTerms(d: Design): string[] {
   if (d.partition !== "plain") terms.push(TINCTURES[d.counter].name);
   if (d.charge !== "none") {
     if (d.charge === "lion") terms.push("lion rampant");
+    else if (d.charge === "eagle") terms.push("eagle displayed");
+    else if (d.charge === "stag") terms.push("stag rampant");
+    else if (d.charge === "dragon") terms.push("dragon rampant");
     else terms.push(CHARGES[d.charge].label.toLowerCase());
     terms.push(TINCTURES[d.chargeT].name);
   }
   if (d.ornament === "crown") terms.push("crown");
   if (d.ornament === "laurel") terms.push("laurel");
+  if (d.ornament === "mural") terms.push("mural crown");
+  if (d.ornament === "torse") terms.push("torse");
   if (d.supporters === "lions") terms.push("supporters");
-  if (d.helm === "steel") terms.push("mantling");
+  if (d.helm !== "none") terms.push("mantling");
+  if (d.crest !== "none") {
+    terms.push(CREST_LABEL[d.crest]);
+    terms.push(TINCTURES[d.crestT].name);
+  }
   return terms.filter((t, i, a) => GLOSSARY[t] && a.indexOf(t) === i);
 }
 
@@ -211,6 +344,22 @@ function sectionBehindCharge(d: Design): TinctureId {
     if (cx < 150) return d.counter;
     return d.field;
   }
+  if (d.partition === "perBend") {
+    // The dividing line runs from the top left to the bottom right corner.
+    return cx < 150 - (cy - 60) * 0.7 ? d.field : d.counter;
+  }
+  if (d.partition === "perChevron") {
+    // The chevron's apex is at the top; the point of the field is the upper wedge.
+    return cy < 165 - Math.abs(cx - 150) * 0.8 ? d.field : d.counter;
+  }
+  if (d.partition === "perSaltire") {
+    // Two diagonal bands cross; the charge sits on the left arm of the saltire.
+    return Math.abs(cx - 150) < Math.abs(cy - 165) * 0.9 ? d.field : d.counter;
+  }
+  if (d.partition === "gyronny") {
+    // Eight wedges meet at the centre; the charge sits on the upper-left wedge.
+    return cy < 165 ? d.field : d.counter;
+  }
   return d.field;
 }
 
@@ -227,6 +376,10 @@ export function tinctureCheck(d: Design): TinctureVerdict {
     d.partition === "perPale" ? (150 - 1 < 150 ? d.counter : d.field)
     : d.partition === "perFess" ? d.field
     : d.partition === "quarterly" ? d.counter
+    : d.partition === "perBend" ? d.counter
+    : d.partition === "perChevron" ? d.counter
+    : d.partition === "perSaltire" ? d.counter
+    : d.partition === "gyronny" ? d.counter
     : d.field;
   const bothFine = opposite.find((id) => TINCTURES[id].kind !== TINCTURES[otherSection].kind);
   return { ok: false, reason: kindName, fix: { chargeT: bothFine ?? opposite[0] } };
@@ -274,11 +427,19 @@ export function designFromSeed(seed: string): Design {
   const rng = mulberry32(xmur3(seed)());
   const pick = <T,>(arr: T[]): T => arr[Math.floor(rng() * arr.length)];
   const pr = rng();
-  const partition: Partition = pr < 0.45 ? "plain" : pr < 0.65 ? "perPale" : pr < 0.85 ? "perFess" : "quarterly";
+  const partition: Partition =
+    pr < 0.34 ? "plain"
+    : pr < 0.48 ? "perPale"
+    : pr < 0.60 ? "perFess"
+    : pr < 0.70 ? "quarterly"
+    : pr < 0.79 ? "perBend"
+    : pr < 0.87 ? "perChevron"
+    : pr < 0.94 ? "perSaltire"
+    : "gyronny";
   const field = pick(TINCTURE_IDS);
   let counter = pick(TINCTURE_IDS);
   if (counter === field) counter = TINCTURE_IDS[(TINCTURE_IDS.indexOf(field) + 2) % TINCTURE_IDS.length];
-  const charge = rng() < 0.12 ? "none" : pick(["lion", "cross", "mullet", "crescent", "tower"] as ChargeId[]);
+  const charge = rng() < 0.12 ? "none" : pick(["lion", "cross", "mullet", "crescent", "tower", "eagle", "stag", "dragon", "anchor", "sword"] as ChargeId[]);
   let chargeT: TinctureId;
   if (charge === "none") {
     chargeT = field;
@@ -289,11 +450,29 @@ export function designFromSeed(seed: string): Design {
     chargeT = pick(TINCTURE_IDS);
   }
   const size: ChargeSize = rng() < 0.2 ? "small" : rng() < 0.85 ? "medium" : "large";
-  const ornament: Ornament = rng() < 0.3 ? pick(["crown", "laurel"] as Ornament[]) : "none";
-  const helm: Helm = rng() < 0.4 ? "steel" : "none";
+  const ornament: Ornament = rng() < 0.34 ? pick(["crown", "laurel", "mural", "torse"] as Ornament[]) : "none";
+  const helm: Helm = rng() < 0.24 ? "none" : rng() < 0.55 ? "steel" : rng() < 0.85 ? "gold" : "crowned";
+  const mantling: MantlingId = rng() < 0.4 ? "field" : rng() < 0.7 ? "counter" : pick(TINCTURE_IDS);
+  const crest: CrestId = rng() < 0.55 ? "none" : pick(["lion", "eagle", "mullet", "cross", "crescent"] as CrestId[]);
+  const crestT: TinctureId = pick(TINCTURE_IDS);
   const supporters: Supporters = rng() < 0.18 ? "lions" : "none";
   const motto = rng() < 0.6 ? pick(MOTTOS) : "";
-  return { shape: pick(SHAPES).id, partition, field, counter, charge, chargeT, size, ornament, helm, supporters, motto };
+  return {
+    shape: pick(SHAPES).id,
+    partition,
+    field,
+    counter,
+    charge,
+    chargeT,
+    size,
+    ornament,
+    helm,
+    mantling,
+    crest,
+    crestT,
+    supporters,
+    motto,
+  };
 }
 
 /* ---------------- Starter presets ---------------- */
@@ -302,7 +481,7 @@ export interface Preset { id: string; name: string; design: Design }
 
 const p = (over: Partial<Design>): Design => ({ ...DEFAULT_DESIGN, ...over });
 
-/** Ten starter arms, all drawn by this site's own renderer. */
+/** Starter arms, all drawn by this site's own renderer. */
 export const PRESETS: Preset[] = [
   { id: "founders", name: "The Founder's Arms", design: p({ partition: "perPale", field: "azure", counter: "or", charge: "lion", chargeT: "or", helm: "steel", motto: "FORTIS ET FIDELIS" }) },
   { id: "scholars", name: "The Scholar's Arms", design: p({ partition: "quarterly", field: "vert", counter: "or", charge: "none", ornament: "laurel" }) },
@@ -314,6 +493,12 @@ export const PRESETS: Preset[] = [
   { id: "harbors", name: "The Harbour Arms", design: p({ shape: "round", field: "sable", charge: "mullet", chargeT: "argent" }) },
   { id: "twinlions", name: "The Twin Lions", design: p({ partition: "perPale", field: "gules", counter: "vert", charge: "lion", chargeT: "or", helm: "steel", supporters: "lions", motto: "AUDACES FORTUNA IUVAT" }) },
   { id: "harvest", name: "The Harvest Arms", design: p({ shape: "lozenge", partition: "quarterly", field: "azure", counter: "argent", charge: "crescent", chargeT: "or" }) },
+  { id: "imperial", name: "The Imperial Eagle", design: p({ shape: "spanish", partition: "perSaltire", field: "or", counter: "gules", charge: "eagle", chargeT: "gules", ornament: "mural", helm: "crowned", mantling: "gules", crest: "eagle", crestT: "gules", motto: "SEMPER FIDELIS" }) },
+  { id: "highland", name: "The Highland Stag", design: p({ shape: "spanish", partition: "perBend", field: "vert", counter: "argent", charge: "stag", chargeT: "or", helm: "gold", mantling: "gules", crest: "eagle", crestT: "or", motto: "PER ASPERA AD ASTRA" }) },
+  { id: "seafarer", name: "The Seafarer's Arms", design: p({ shape: "banner", partition: "gyronny", field: "azure", counter: "argent", charge: "anchor", chargeT: "or", helm: "steel", mantling: "counter", crest: "mullet", crestT: "or", motto: "DEO DUCE" }) },
+  { id: "dragons", name: "The Dragon Banner", design: p({ shape: "banner", partition: "perChevron", field: "gules", counter: "sable", charge: "dragon", chargeT: "or", ornament: "torse", helm: "gold", mantling: "sable", crest: "cross", crestT: "argent" }) },
+  { id: "swordsman", name: "The Sword and Star", design: p({ shape: "heater", partition: "perChevron", field: "sable", counter: "argent", charge: "sword", chargeT: "or", ornament: "crown", helm: "crowned", mantling: "gules", crest: "crescent", crestT: "argent" }) },
+  { id: "falconer", name: "The Falconer's Arms", design: p({ shape: "round", partition: "perBend", field: "argent", counter: "azure", charge: "eagle", chargeT: "or", helm: "steel", mantling: "field", crest: "eagle", crestT: "or", motto: "FIDE ET AMORE" }) },
 ];
 
 export function crestAriaLabel(d: Design): string {
