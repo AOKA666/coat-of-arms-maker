@@ -224,7 +224,7 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
               <label htmlFor="tincture">{strings.fieldTincture}</label>
               <select
                 id="tincture"
-                data-tool-input="tincture"
+                data-tool-input="first_tincture"
                 value={design.field}
                 onChange={(e) => patch({ field: e.target.value as TinctureId })}
               >
