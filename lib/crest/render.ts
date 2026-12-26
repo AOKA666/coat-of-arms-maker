@@ -137,228 +137,62 @@ function sectionPieces(d: Design): FieldPiece[] {
 
 /* ---------------- Charges (drawn in a local box around 0,0) ---------------- */
 
-/** A lion rampant, drawn with an explicit mane outline, an open jaw with
- * teeth, four clawed paws and a tufted tail. Everything sits in the local box
- * x -70..70, y -70..70 so the charge keeps its share of the shield. */
-function lionNodes(): SvgNode[] {
-  const shadow = "rgba(30,35,64,0.18)";
-  const light = "rgba(255,255,255,0.22)";
-  const detail = (d: string, w = 2.2): SvgNode =>
-    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
-  const fill = (d: string): SvgNode => el("path", { d });
-
-  /* The tail: a tapering ribbon that leaves the rump, sweeps up behind the
-   * hindquarters and curls forward over the back, ending in a tuft. */
-  const tail: SvgNode[] = [
-    fill(
-      "M30,20 C44,16 54,2 52,-12 C51,-22 56,-30 64,-35 C56,-30 50,-23 49,-13 " +
-        "C47,1 39,12 28,14 Z",
-    ),
-    fill("M63,-35 C70,-40 78,-38 80,-31 C74,-34 68,-33 64,-30 Z"),
-    fill("M65,-36 C67,-45 74,-49 81,-48 C75,-43 72,-39 70,-32 Z"),
-    el("path", {
-      d: "M31,18 C43,13 51,1 49,-12 C48,-20 51,-27 56,-31 C52,-22 54,-8 51,2 C48,13 39,20 30,22 Z",
-      fill: shadow,
-      stroke: "none",
-    }),
-  ];
-
-  /* The mane: a serrated outline of locks radiating from the head. */
-  const mane =
-    "M-26,-34 C-33,-37 -37,-45 -33,-51 C-37,-56 -33,-64 -26,-65 C-27,-72 -18,-76 -12,-72 " +
-    "C-9,-79 1,-80 6,-75 C11,-80 20,-78 23,-72 C30,-74 36,-68 34,-61 C41,-58 41,-49 35,-45 " +
-    "C39,-38 35,-30 28,-28 C30,-21 24,-14 17,-14 C14,-7 5,-6 0,-11 C-6,-5 -15,-8 -17,-14 " +
-    "C-24,-12 -30,-19 -28,-25 C-33,-27 -32,-32 -26,-34 Z";
-  const head: SvgNode[] = [
-    fill(mane),
-    // the locks, read as three overlapping tiers
-    detail(
-      "M-22,-36 C-27,-43 -25,-50 -19,-53 C-14,-58 -6,-59 0,-56 C7,-57 14,-53 16,-47 " +
-        "C22,-46 26,-39 22,-33 C26,-27 23,-19 17,-17 C19,-11 13,-5 6,-6 C3,-2 -4,-2 -8,-7 " +
-        "C-13,-5 -19,-9 -18,-14 C-24,-15 -28,-21 -25,-26 C-29,-29 -27,-33 -22,-36 Z",
-      1.8,
-    ),
-    // the ear, pricked
-    fill("M-18,-52 C-22,-62 -14,-67 -8,-60 C-13,-58 -16,-55 -18,-52 Z"),
-    // the face
-    fill("M-19,-44 C-12,-50 -2,-50 4,-45 C10,-40 10,-31 4,-27 C-2,-23 -11,-25 -16,-31 C-20,-36 -22,-40 -19,-44 Z"),
-    // the muzzle
-    fill("M-20,-34 C-27,-33 -30,-27 -25,-23 C-21,-19 -14,-21 -11,-25 L-12,-34 Z"),
-    // the open jaw, dropped
-    fill("M-22,-24 C-29,-20 -27,-12 -20,-10 C-14,-9 -9,-14 -9,-20 L-11,-26 Z"),
-    // the eye and the brow
-    el("circle", { cx: "-8", cy: "-39", r: "2.2", fill: INK, stroke: "none" }),
-    detail("M-13,-43 C-9,-47 -3,-47 1,-44", 2),
-    // the teeth
-    detail("M-21,-24 L-19,-18 M-15,-25 L-13,-19 M-10,-25 L-9,-20", 2),
-    // the nostril
-    el("circle", { cx: "-23", cy: "-30", r: "1.5", fill: INK, stroke: "none" }),
-    el("path", { d: "M-18,-26 C-11,-22 -3,-23 3,-28 C0,-22 -7,-18 -15,-20 Z", fill: shadow, stroke: "none" }),
-  ];
-
-  /* The body: an S from the shoulders (upper left) through the waist to the
-   * haunch (lower right), so the lion twists as it rears. */
-  const body: SvgNode[] = [
-    // the torso
-    fill(
-      "M-18,-14 C-26,-6 -27,8 -21,19 C-15,31 0,37 15,35 C30,33 41,22 41,8 " +
-        "C41,-4 34,-13 23,-17 C12,-21 -2,-23 -11,-20 C-15,-19 -17,-17 -18,-14 Z",
-    ),
-    // the shoulder and the neck, rising into the mane
-    fill("M-14,-10 C-22,-16 -28,-26 -27,-38 L-12,-40 C-10,-29 -7,-19 -2,-13 Z"),
-    // the raised forelegs, two tapering limbs reaching up and to the dexter
-    fill("M-22,-4 C-30,-9 -37,-17 -42,-27 C-44,-32 -40,-37 -35,-34 C-29,-30 -24,-21 -18,-13 Z"),
-    fill("M-11,0 C-19,-6 -26,-14 -31,-24 C-33,-29 -29,-33 -24,-30 C-19,-26 -14,-18 -8,-10 Z"),
-    // the haunch: the great thigh muscle
-    fill("M16,8 C28,2 41,7 45,19 C49,30 43,41 32,43 C20,45 9,37 7,26 C6,18 10,11 16,8 Z"),
-    // the hind legs, planted
-    fill("M24,36 C20,43 17,50 15,57 C14,61 18,63 21,61 C23,53 27,46 31,41 Z"),
-    fill("M36,34 C35,42 34,50 34,57 C34,61 38,62 40,59 C41,51 41,43 40,36 Z"),
-    // the belly line, separating the near leg from the far one
-    detail("M6,26 C10,30 14,33 18,34", 1.8),
-  ];
-
-  /* A paw: the pad and the separated claws. */
-  const paw = (x: number, y: number, rot: number, s = 1): SvgNode[] => {
-    const a = (rot * Math.PI) / 180;
-    const out: SvgNode[] = [
-      el("ellipse", { cx: `${n(x)}`, cy: `${n(y)}`, rx: `${n(7 * s)}`, ry: `${n(5.6 * s)}`, transform: `rotate(${rot} ${n(x)} ${n(y)})` }),
-    ];
-    const toes = [-8, -2.6, 2.8, 7.6];
-    const d = toes
-      .map((t, i) => {
-        const len = (9.4 - Math.abs(i - 1.3) * 1.4) * s;
-        const tx = x + t * Math.cos(a);
-        const ty = y + t * Math.sin(a);
-        const nx = tx - Math.sin(a) * len;
-        const ny = ty + Math.cos(a) * len;
-        return `M${n(tx)},${n(ty)} L${n(nx)},${n(ny)}`;
-      })
-      .join(" ");
-    out.push(el("path", { d, fill: "none", "stroke-width": `${n(2.4 * s)}`, "stroke-linecap": "round" }));
-    return out;
-  };
-
-  return [
-    ...tail,
-    ...body,
-    ...head,
-    ...paw(-42, -31, -38),
-    ...paw(-31, -26, -38),
-    ...paw(16, 60, 0),
-    ...paw(35, 59, 0),
-    // the light on the chest
-    el("path", { d: "M-20,-2 C-24,8 -21,20 -13,27 C-16,17 -17,7 -16,-3 Z", fill: light, stroke: "none" }),
-    // the light on the thigh
-    el("path", { d: "M20,12 C28,9 37,12 40,21 C34,15 26,14 20,17 Z", fill: light, stroke: "none" }),
-    // the muscle of the thigh
-    detail("M17,14 C23,23 23,33 18,39", 1.8),
-  ];
+// Use fine engraved lines even when the animal is scaled down for a crest.
+function beast(fill: string, paths: SvgNode[]): SvgNode[] {
+  const pale = fill === TINCTURES.or.css || fill === TINCTURES.argent.css;
+  return [el("g", { stroke: pale ? INK : "#fff2cc", "stroke-width": "2.1", "stroke-linecap": "round" }, paths)];
 }
 
-/** An eagle displayed: two spread wings of layered flight feathers, a fan of
- * tail feathers, a hooked beak with a crest and grasping talons. */
-function eagleNodes(): SvgNode[] {
-  const shadow = "rgba(30,35,64,0.18)";
-  const light = "rgba(255,255,255,0.22)";
-  const detail = (d: string, w = 2.2): SvgNode =>
-    el("path", { d, fill: "none", "stroke-width": `${w}`, "stroke-linecap": "round", "stroke-linejoin": "round" });
+function contour(d: string): SvgNode {
+  return el("path", { d });
+}
 
-  /** One wing: a closed arm-and-feather silhouette with primaries and coverts. */
-  const wing = (side: number): SvgNode[] => {
-    const s = side;
-    const out: SvgNode[] = [];
-    // the upper edge of the wing, shoulder to wrist
-    const shoulder = `M${s * 6},-14 C${s * 20},-32 ${s * 40},-46 ${s * 58},-46`;
-    // the primaries, each a tapering feather with a notched tip
-    const primaries: Array<[number, number, number, number]> = [
-      [56, -44, 70, -22],
-      [48, -40, 64, -6],
-      [40, -34, 56, 8],
-      [31, -26, 45, 20],
-      [22, -17, 32, 29],
-    ];
-    // the lower edge of the wing, built back from the shortest primary
-    let lower = "";
-    for (let i = primaries.length - 1; i >= 0; i--) {
-      const [bx, by, tx, ty] = primaries[i];
-      const notch = `L${s * (tx - 6)},${ty - 3} L${s * tx},${ty}`;
-      lower += ` ${notch} C${s * (tx - 5)},${ty - 12} ${s * (bx + 3)},${by - 2} ${s * bx},${by}`;
-    }
-    out.push(
-      el("path", {
-        d: `${shoulder} ${lower} C${s * 14},-24 ${s * 8},-18 ${s * 6},-14 Z`,
-      }),
-    );
-    // the shafts of the primaries
-    for (const [bx, by, tx, ty] of primaries) {
-      out.push(
-        el("path", {
-          d: `M${s * bx},${by - 1} C${s * (bx + 3)},${by + 1} ${s * (tx - 4)},${ty - 7} ${s * (tx - 1)},${ty - 3}`,
-          fill: "none",
-          "stroke-width": "1.8",
-        }),
-      );
-    }
-    // the coverts: a row of overlapping scales along the arm
-    for (let i = 0; i < 5; i++) {
-      const x = s * (13 + i * 8);
-      const y = -16 - i * 2.6;
-      out.push(
-        el("path", {
-          d: `M${n(x)},${n(y)} C${n(x + s * 5)},${n(y - 4)} ${n(x + s * 9)},${n(y + 1)} ${n(x + s * 4)},${n(y + 5)} C${n(x + s * 1)},${n(y + 6)} ${n(x - s * 1)},${n(y + 2)} ${n(x)},${n(y)} Z`,
-        }),
-      );
-    }
-    // a shadow under the arm, so the wing has depth
-    out.push(
-      el("path", {
-        d: `M${s * 8},-12 C${s * 20},-28 ${s * 38},-40 ${s * 54},-42 C${s * 38},-34 ${s * 22},-22 ${s * 12},-10 Z`,
-        fill: shadow,
-        stroke: "none",
-      }),
-    );
-    return out;
-  };
+function engraving(d: string): SvgNode {
+  return el("path", { d, fill: "none", "stroke-width": "1.65" });
+}
 
-  return [
-    ...wing(-1),
-    ...wing(1),
-    // the body: a vertical pear shape, narrow at the shoulders
-    el("path", { d: "M0,-18 C10,-16 16,-4 16,10 C16,24 9,34 0,38 C-9,34 -16,24 -16,10 C-16,-4 -10,-16 0,-18 Z" }),
-    // the tail: a fan of five separate feathers, each notched at its tip
-    el("path", { d: "M-12,30 C-16,42 -17,52 -15,58 C-13,54 -12,50 -11,47 C-10,52 -9,55 -8,58 C-6,52 -5,47 -3,44 C-1,51 1,56 2,60 C4,55 5,49 6,44 C8,49 10,54 11,58 C13,53 14,48 14,45 C15,49 16,54 16,58 C18,52 17,41 13,30 Z" }),
-    // the shafts of the tail feathers
-    detail("M-6,32 C-7,42 -8,50 -9,56", 1.7),
-    detail("M-2,32 C-2,42 -1,50 1,56", 1.7),
-    detail("M2,32 C3,42 5,50 7,56", 1.7),
-    detail("M7,32 C9,41 11,49 12,55", 1.7),
-    // the notches between the feathers
-    detail("M-11,47 L-8,44 M-3,44 L0,41 M6,44 L9,41", 1.5),
-    // the legs, scaly shanks
-    detail("M-6,30 L-9,42", 4.4),
-    detail("M6,30 L9,42", 4.4),
-    detail("M-11,36 L-7,36 M-11,40 L-7,40", 1.8),
-    detail("M7,36 L11,36 M7,40 L11,40", 1.8),
-    // the talons: three toes of each foot curling round
-    detail("M-9,42 C-14,44 -17,48 -16,52 M-9,42 C-10,47 -9,51 -6,53 M-9,42 C-4,44 -3,48 -4,52", 2.4),
-    detail("M9,42 C4,44 1,48 2,52 M9,42 C8,47 9,51 12,53 M9,42 C14,44 15,48 14,52", 2.4),
-    // the head: small and round, with a crest of three feathers
-    el("path", { d: "M-8,-26 C-8,-34 -4,-40 2,-40 C8,-40 11,-34 11,-27 C11,-20 7,-16 1,-16 C-5,-16 -8,-20 -8,-26 Z" }),
-    // the crest
-    el("path", { d: "M-4,-38 C-7,-48 -1,-52 3,-49 C0,-45 -1,-42 0,-38 Z" }),
-    el("path", { d: "M3,-38 C6,-47 13,-49 15,-44 C11,-42 8,-39 7,-36 Z" }),
-    // the hooked beak
-    el("path", { d: "M9,-27 C18,-28 25,-25 24,-20 C23,-15 16,-13 10,-15 Z" }),
-    el("path", { d: "M24,-20 C24,-15 19,-11 13,-12 L12,-18 Z" }),
-    // the eye and its brow
-    el("circle", { cx: "3", cy: "-28", r: "2.1", fill: INK, stroke: "none" }),
-    detail("M0,-32 C4,-33 7,-32 9,-30", 2),
-    // a highlight down the breast
-    el("path", { d: "M-5,-8 C-8,4 -6,18 0,28 C-4,18 -11,4 -9,-8 Z", fill: light, stroke: "none" }),
-    // a shadow under the tail
-    el("path", { d: "M-12,30 C-8,38 8,38 12,30 C8,34 -8,34 -12,30 Z", fill: shadow, stroke: "none" }),
-  ];
+function lionNodes(fill: string): SvgNode[] {
+  return beast(fill, [
+    // Curled tail and flame-shaped brush.
+    contour("M24 19 C76 8 25 -30 48 -45 C59 -52 67 -39 58 -33 Q63 -44 53 -41 C37 -34 84 10 27 27Z"),
+    contour("M48 -44 Q26 -47 36 -66 Q37 -56 44 -57 L48 -73 Q48 -62 59 -60 L66 -65 Q65 -49 48 -44Z"),
+    // Far foreleg and lifted hind paw.
+    contour("M-7 -18 Q-29 -12 -48 -40 L-50 -52 Q-54 -59 -58 -52 L-57 -45 Q-68 -52 -69 -43 L-61 -38 Q-72 -37 -68 -30 L-54 -30 Q-42 -6 -18 1Z"),
+    contour("M20 17 Q8 43 -18 38 L-33 53 L-55 52 Q-56 45 -47 45 Q-52 39 -43 39 L-34 42 L-24 24 Q-21 18 -7 24 L0 9Z"),
+    // Arched back, waist and near haunch.
+    contour("M-21 -32 C-38 1 -4 11 5 24 Q0 40 24 47 L17 60 L4 59 Q-5 59 -3 65 Q-11 65 -9 71 H24 L40 43 L35 42 Q46 17 23 9 Q9 1 14 -25Z"),
+    engraving("M8 34 C-1 16 22 9 28 24 M17 28 Q20 38 33 42 M-3 65 L6 65 M1 70 Q0 66 9 66 M-47 45 H-39"),
+    // Extended forepaw.
+    contour("M-12 -17 Q-25 -8 -42 2 L-53 -4 Q-63 -6 -61 2 Q-71 0 -69 9 L-62 10 Q-69 16 -62 19 L-46 13 Q-21 16 -7 -1"),
+    engraving("M-61 2 L-55 6 M-62 10 L-55 9 M-42 8 Q-30 8 -22 1"),
+    // Swept mane, ear, muzzle and open jaw.
+    contour("M-26 -54 Q-20 -72 6 -65 L17 -70 L14 -60 Q29 -56 31 -42 L22 -46 Q30 -37 28 -25 L19 -31 Q26 -20 19 -9 L10 -20 Q10 -9 1 -5 L-3 -18 L-14 -10 L-12 -26 L-24 -20 L-20 -39Z"),
+    contour("M-20 -61 L-32 -55 L-34 -49 L-46 -47 L-42 -37 L-24 -39 Q-24 -31 -39 -32 L-34 -25 Q-17 -24 -10 -42 L-4 -52 Q7 -62 -6 -61 L-11 -57"),
+    engraving("M-32 -54 L-21 -51 L-28 -49Z M-45 -46 L-39 -44 L-43 -41 M-37 -37 L-35 -34 L-33 -38 M2 -55 Q13 -53 18 -43 M0 -47 Q13 -42 14 -31 M-5 -39 Q4 -34 3 -24"),
+    el("path", { d: "M-26 -36 Q-41 -39 -49 -32 Q-41 -34 -28 -33Z", fill: "#bc302d", "stroke-width": "1" }),
+  ]);
+}
+
+function eagleNodes(fill: string): SvgNode[] {
+  const wing = (side: number) => el("g", { transform: `scale(${side} 1)` }, [
+    // Primaries overlap from the outer wrist towards the breast.
+    ...[0, 1, 2, 3, 4].map(i => {
+      const x = 54 - i * 9, y = -40 + i * 7, tip = 7 + i * 6;
+      return contour(`M${x} ${y} Q${x+4} ${tip-13} ${x+15} ${tip} Q${x-6} ${tip-4} ${x-11} ${y+6}Z`);
+    }),
+    contour("M6 -13 Q21 -35 42 -42 Q60 -48 68 -65 Q69 -42 55 -32 L60 -30 Q55 -23 47 -24 Q47 -15 38 -17 Q37 -8 29 -10 Q27 0 20 -3 L11 11Z"),
+    engraving("M16 -15 Q32 -32 51 -36 M29 -10 L26 -17 M38 -17 L35 -24 M47 -24 L44 -30"),
+    contour("M8 9 Q23 14 25 30 L37 39 Q49 34 51 45 Q45 41 41 44 Q49 48 44 55 Q42 48 36 48 Q28 56 28 47 L31 43 L14 34 L16 31 L5 24Z"),
+    engraving("M17 31 L24 26 M24 36 L27 33"),
+  ]);
+  return beast(fill, [
+    contour("M-6 20 L-22 58 L-12 55 L-9 65 L0 60 L9 65 L12 55 L22 58 L6 20Z"),
+    engraving("M-3 31 L-12 55 M3 31 L12 55 M0 38 V60"),
+    wing(-1), wing(1),
+    contour("M-3 -41 Q-1 -25 -16 -18 Q-23 5 -11 21 L-10 16 L0 36 L10 16 L11 21 Q22 3 15 -18 L9 -31 L17 -28 L11 -43 L19 -41 Q12 -57 -10 -54 L-17 -49 L-11 -40Z"),
+    contour("M-13 -49 Q-29 -51 -26 -36 Q-21 -43 -9 -42Z"),
+    engraving("M-12 -49 L-2 -51 L-8 -46Z M-9 -35 L-4 -32 M-10 -19 L0 -11 L10 -19 M-12 -7 L-6 -2 L0 -6 L6 -2 L12 -7 M-8 5 L0 12 L8 5"),
+  ]);
 }
 
 /** A stag rampant: slender legs, a forked antler on each side, a long neck and
@@ -591,7 +425,11 @@ function swordNodes(): SvgNode[] {
 function chargeNode(d: Design): SvgNode | null {
   if (d.charge === "none") return null;
   const fill = TINCTURES[d.chargeT].css;
-  const s = SIZE_SCALE[d.size];
+  // Allow for the spread wings and raised paws at the sloping shield edges.
+  const animal = d.charge === "lion" || d.charge === "eagle";
+  const fit = d.shape === "lozenge" ? 0.65 : d.shape === "round" ? 0.84
+    : d.shape === "heater" || d.shape === "spanish" ? 0.92 : 1;
+  const s = SIZE_SCALE[d.size] * (animal ? fit : 1);
   const inner: SvgNode[] = (() => {
     switch (d.charge) {
       case "cross": {
@@ -623,9 +461,9 @@ function chargeNode(d: Design): SvgNode | null {
         ];
       }
       case "lion":
-        return lionNodes();
+        return lionNodes(fill);
       case "eagle":
-        return eagleNodes();
+        return eagleNodes(fill);
       case "stag":
         return stagNodes();
       case "dragon":
@@ -768,9 +606,9 @@ function crestNode(kind: CrestId, cx: number, baseY: number, fill: string): SvgN
   const inner: SvgNode[] = (() => {
     switch (kind) {
       case "lion":
-        return lionNodes();
+        return lionNodes(fill);
       case "eagle":
-        return eagleNodes();
+        return eagleNodes(fill);
       case "mullet": {
         const pts: string[] = [];
         for (let i = 0; i < 5; i++) {
@@ -815,18 +653,18 @@ function supportersParts(shieldBottom: number): SvgNode[] {
     el(
       "g",
       {
-        transform: `translate(${x},${ground - 40}) scale(${flip ? -scale : scale},${scale})`,
+        transform: `translate(${x},${ground - 47}) scale(${flip ? -scale : scale},${scale})`,
         fill: TINCTURES.or.css,
         stroke: INK,
         "stroke-width": n(3 / scale),
         "stroke-linejoin": "round",
       },
-      lionNodes(),
+      lionNodes(TINCTURES.or.css),
     );
   return [
-    el("line", { x1: "0", y1: `${ground}`, x2: "440", y2: `${ground}`, stroke: INK, "stroke-width": "2.5" }),
-    one(40, false),
-    one(260, true),
+    el("line", { x1: "-40", y1: `${ground}`, x2: "340", y2: `${ground}`, stroke: INK, "stroke-width": "2.5" }),
+    one(18, true),
+    one(282, false),
   ];
 }
 
@@ -868,7 +706,17 @@ export function crestNodes(d: Design, opts: CrestSvgOptions = {}): CrestTree {
   const p = opts.idPrefix ?? "crest";
   const shield = SHIELD[d.shape];
   const hasMotto = d.motto.trim().length > 0;
-  const height = 352 + (hasMotto ? 48 : 0);
+  // Stack each element above the preceding one, including negative SVG space.
+  const hasHelm = d.helm !== "none";
+  const helmOffset = shield.top - 54;
+  const helmTop = hasHelm ? helmOffset + (d.helm === "crowned" ? 0 : 22) : shield.top;
+  const crownY = helmTop - (d.ornament === "torse" ? 18 : 9);
+  const ornamentTop = d.ornament === "mural" ? crownY - 40
+    : d.ornament === "crown" ? crownY - 31
+    : d.ornament === "torse" ? crownY - 22 : helmTop;
+  const crestY = ornamentTop - 32;
+  const minY = Math.min(hasHelm ? helmOffset + 6 : shield.top, d.crest === "none" ? ornamentTop : crestY - 33) - 6;
+  const height = shield.bottom + (hasMotto ? 66 : 20) - minY;
   const wide = d.supporters === "lions";
   const minX = wide ? -70 : 0;
   const width = wide ? 440 : 300;
@@ -876,7 +724,7 @@ export function crestNodes(d: Design, opts: CrestSvgOptions = {}): CrestTree {
 
   const attrs: Record<string, string> = {
     xmlns: "http://www.w3.org/2000/svg",
-    viewBox: `${minX} 0 ${width} ${height}`,
+    viewBox: `${minX} ${minY} ${width} ${height}`,
     class: "ss-crest",
     role: opts.decorative ? "presentation" : "img",
   };
@@ -890,9 +738,9 @@ export function crestNodes(d: Design, opts: CrestSvgOptions = {}): CrestTree {
   children.push(el("defs", {}, [el("clipPath", { id: `${p}-shield` }, [el("path", { d: shield.path })])]));
 
   // The top area: mantling behind, then the helm, then the crest above it.
-  const hasHelm = d.helm !== "none";
+  const topTransform = { transform: `translate(0 ${helmOffset})` };
   const mantlingFill = TINCTURES[mantlingTincture(d)].css;
-  if (hasHelm) children.push(mantlingNode(mantlingFill));
+  if (hasHelm) children.push(el("g", topTransform, [mantlingNode(mantlingFill)]));
   if (wide) children.push(...supportersParts(shield.bottom));
 
   // The field
@@ -918,18 +766,17 @@ export function crestNodes(d: Design, opts: CrestSvgOptions = {}): CrestTree {
 
   // ornaments in front
   if (d.ornament === "laurel") children.push(laurelNode(shield.bottom));
-  const crownY = shield.top - 6;
-  if (d.ornament === "crown") children.push(crownNode(150, hasHelm ? 12 : crownY));
-  if (d.ornament === "mural") children.push(muralCrownNode(150, hasHelm ? 12 : crownY));
+  if (d.ornament === "crown") children.push(crownNode(150, crownY));
+  if (d.ornament === "mural") children.push(muralCrownNode(150, crownY));
 
   // the helm and the crest above it
   const helm = helmNode(d.helm, 150);
-  if (helm) children.push(helm);
+  if (helm) children.push(el("g", topTransform, [helm]));
   if (d.ornament === "torse") {
     // The torse sits between the helm and the crest.
-    children.push(torseNode(150, hasHelm ? 10 : crownY, mantlingFill));
+    children.push(torseNode(150, crownY, mantlingFill));
   }
-  const crest = crestNode(d.crest, 150, hasHelm ? -34 : crownY - 30, TINCTURES[d.crestT].css);
+  const crest = crestNode(d.crest, 150, crestY, TINCTURES[d.crestT].css);
   if (crest) children.push(crest);
 
   if (hasMotto) {

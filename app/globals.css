@@ -122,6 +122,19 @@ body {
 .crest-layout > .crest-panel { order: 2; }
 @media (max-width: 960px) { .crest-layout { grid-template-columns: 1fr; } }
 
+.crest-fields { min-width: 0; }
+.crest-top-area {
+  min-width: 0; margin: 18px 0 0; padding: 12px 14px 16px;
+  border: 2px solid var(--line); border-radius: 12px; background: var(--parchment-alt);
+}
+.crest-top-area legend { padding: 0 6px; font-weight: 700; }
+.crest-field-note { grid-column: 1 / -1; margin: 0; font-size: .9rem; }
+.ss-tool .crest-layout { --text: #1e2340; --text-muted: #42445a; --ink-soft: #42445a; color: var(--ink); }
+.crest-layout :is(select, input[type="text"], option) {
+  color-scheme: light; background-color: #fffdf6; color: #1e2340;
+}
+.crest-layout input::placeholder { color: #55566a; opacity: 1; }
+.crest-layout :is(legend, summary, label, .crest-field-note, .blazon-text, .blazon-head strong) { color: #1e2340; }
 .crest-fields-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
 .crest-fields-head h2 { font-family: var(--serif); font-size: 1.5rem; margin: 0; color: var(--ink); }
 .crest-fields-head .ss-count { font-size: 0.82rem; color: var(--ink-soft); }
@@ -191,12 +204,12 @@ body {
 @media (max-width: 960px) { .crest-stage svg.ss-crest { max-width: 260px; max-height: 240px; } }
 .crest-stage.violation .ss-crest { outline: 3px dashed var(--bad); outline-offset: 6px; border-radius: 8px; }
 .crest-badge {
-  position: absolute; top: 0; left: 0;
+  display: inline-block; margin-bottom: 6px;
   background: var(--parchment-alt); color: var(--ink-soft); border: 1.5px solid var(--line);
   font-size: 0.78rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   padding: 4px 10px; border-radius: var(--radius-pill);
 }
-.crest-stage.violation .violating { opacity: 0.45; }
+
 
 .blazon-card { background: var(--parchment-alt); color: var(--ink); border-radius: 12px; padding: 14px 16px; display: grid; gap: 8px; }
 .blazon-card .blazon-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -238,18 +251,17 @@ body {
 .crest-presets-wrap[open] > summary::after { transform: rotate(225deg); }
 .crest-presets-wrap .crest-presets { padding: 0 14px 14px; }
 
-.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+.preset-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; max-height: 236px; overflow-y: auto; padding: 4px; }
 .preset-card {
-  text-align: left; background: var(--parchment-raised); border: 2px solid var(--line); border-radius: 12px;
-  padding: 10px 12px; cursor: pointer; font: inherit; color: var(--ink);
+  background: var(--parchment-raised); border: 2px solid var(--line); border-radius: 12px;
+  cursor: pointer; font: inherit; color: var(--ink);
   transition: border-color var(--speed), transform var(--speed);
-  display: grid; grid-template-columns: 56px 1fr; gap: 4px 12px; align-items: center;
+  display: flex; flex-direction: column; gap: 4px; align-items: center; text-align: center; padding: 6px; overflow-wrap: anywhere;
 }
 .preset-card:hover { border-color: var(--gold-deep); transform: translateY(-2px); }
 .preset-card.active { border-color: var(--gold-deep); box-shadow: inset 0 0 0 1px var(--gold-deep); }
 .preset-card svg { width: 56px; height: 66px; }
-.preset-card .preset-name { font-weight: 700; font-size: 0.88rem; grid-column: 2; }
-.preset-card .preset-blazon { grid-column: 2; font-size: 0.76rem; color: var(--ink-soft); line-height: 1.35; margin: 0; }
+.preset-card .preset-name { font-weight: 700; font-size: .85rem; line-height: 1.25; }
 
 /* Downloads */
 .crest-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 4px; }

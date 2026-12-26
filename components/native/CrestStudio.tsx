@@ -288,7 +288,7 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
             </div>
           </div>
 
-          <fieldset className="crest-top-area">
+          <fieldset className="crest-top-area crest-grid">
             <legend>{strings.topAreaTitle}</legend>
             <p className="crest-field-note">{strings.topAreaLead}</p>
             <div className="crest-field">
@@ -475,21 +475,19 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
           <details className="crest-presets-wrap">
             <summary>{strings.presetsTitle}</summary>
             <section className="crest-presets" aria-label={strings.presetsTitle}>
-            <div className="preset-grid">
+            <div className="preset-grid" role="group" aria-label={strings.presetsTitle} tabIndex={0}>
               {PRESETS.map((preset) => (
                 <button
                   type="button"
                   key={preset.id}
                   className={"preset-card" + (sameDesign(design, preset.design) ? " active" : "")}
+                  aria-pressed={sameDesign(design, preset.design)}
+                  title={blazon(preset.design)}
                   aria-label={formatMessage(strings.presetLoad, { name: preset.name })}
                   onClick={() => loadPreset(preset)}
                 >
                   <CrestSvgView tree={crestNodes(preset.design, { idPrefix: `preset-${preset.id}`, decorative: true })} />
                   <span className="preset-name">{preset.name}</span>
-                  <p className="preset-blazon">{blazon(preset.design)}</p>
-                  {preset.design.motto ? (
-                    <p className="preset-motto">&#8220;{preset.design.motto.toUpperCase()}&#8221;</p>
-                  ) : null}
                 </button>
               ))}
             </div>
