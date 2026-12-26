@@ -4,11 +4,13 @@
 // look is this recipe and the styles its engineer writes. Rules that fetch,
 // execute or cover the page are not allowed in it.
 //
-// Two grounds, two inks, one token pair that follows whichever ground paints
-// last. The page ground is the deep heraldic azure (the field carries the
-// brand); the reading ground is the parchment of the tool card and the
-// document bands:
-//   --background is the azure page ground, --surface the parchment card,
+// One ground, one ink at the root: the page ground is the parchment of the
+// reading bands and the tool card (--background and --surface are the same
+// parchment), and --text / --text-muted are the dark inks that clear it. The
+// deep heraldic azure is the field the site's bands paint (--field), and every
+// section that paints it carries its own light ink, so no text ever inherits
+// an ink tuned for the other ground:
+//   --background / --surface are the parchment ground, --field the azure,
 //   --text the ink on the ground that paints, --text-muted its muted partner,
 //   --text-on-dark the light ink on the azure bands.
 //
@@ -19,7 +21,8 @@
 // a heading can never inherit an ink that was tuned for the other ground.
 export const recipeStyles: string = [
   ":root{",
-  "--background:#16305e;",
+  "--background:#f5f1e4;",
+  "--field:#16305e;",
   "--surface:#f5f1e4;",
   "--surface-alt:#fffdf6;",
   "--text:#1e2340;",
@@ -35,8 +38,8 @@ export const recipeStyles: string = [
   "--on-gold:#241703;",
   "--radius:14px;",
   "}",
-  "body{background:var(--background);color:var(--text-on-dark);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;}",
-  ".page-body{background:var(--background);color:var(--text-on-dark);}",
+  "body{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6;}",
+  ".page-body{background:var(--field);color:var(--text);}",
   // The reading ground: parchment. Here --text and --text-muted resolve to the
   // dark inks, each mixed with the parchment it is painted on.
   ".content-band,.doc-band,.ss-tool,.ss-tool-more,.blazon-card{--text:color-mix(in srgb,#1e2340 100%,var(--surface));--text-muted:color-mix(in srgb,#1e2340 72%,var(--surface));}",
@@ -49,11 +52,12 @@ export const recipeStyles: string = [
   // carry the parchment ink themselves, so a label or a heading on a
   // parchment ground never inherits the page's light ink.
   ".ss-tool,.ss-tool-more,.ss-tool-more .more-grid,.ss-tool-more .check-row label,.blazon-card,.blazon-card .blazon-head,.blazon-card .blazon-head strong,.blazon-card .blazon-text{color:var(--text);}",
-  // The azure ground: the page frame, the hero and the footer. Here the same
-  // ink tokens resolve to the light ink and its muted partner, mixed with the
-  // azure they are painted on, so hints, index labels and footer print stay
-  // legible on the field.
-  ".page-body,.ss-footer{--text:color-mix(in srgb,#f3efdd 100%,var(--background));--text-muted:color-mix(in srgb,#f3efdd 78%,var(--background));}",
+  // The azure ground: the page frame and the footer. Here the same ink tokens
+  // resolve to the light ink and its muted partner, mixed with the azure they
+  // are painted on, so hints, index labels and footer print stay legible on
+  // the field.
+  ".page-body,.ss-footer{--text:color-mix(in srgb,#f3efdd 100%,var(--field));--text-muted:color-mix(in srgb,#f3efdd 78%,var(--field));}",
+  ".ss-footer{background:var(--field);}",
   ".ss-primary{background:var(--accent);color:var(--on-accent);}",
   ".ss-primary:hover{background:#c4902f;}",
   ".ss-primary:active{background:#b2812a;}",
