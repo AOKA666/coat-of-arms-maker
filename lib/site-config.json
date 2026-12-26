@@ -790,7 +790,10 @@
   ],
   "footerNote": "Coat of Arms Maker is an independent site run by its owner. Designs made here are original drawings for personal and family use; official arms are granted only by heraldic authorities, and nothing here is official heraldry.",
   "attribution": false,
+  "contactEmail": "hello@coatofarmsmaker.online",
   "analyticsTags": {
-    "ga4": "G-YE52HNM9L7"
-  }
+    "ga4": "G-YE52HNM9L7",
+    "clarity": "zyuvrhsxzy"
+  },
+  "googleSiteVerification": "iqaIt7QICGH6yXEkmAcryGCulWMI4YfwUqO8Z90n19k"
 }
