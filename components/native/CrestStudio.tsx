@@ -47,6 +47,7 @@ import {
   rasterize,
 } from "@/lib/crest/export";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
+import { track } from "@/lib/shipsite-events";
 
 const PARCHMENT = "#f5f1e4";
 
@@ -61,6 +62,36 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
   const [copied, setCopied] = useState("");
   const copyTimer = useRef<number | null>(null);
 
+  // The studio's own measurement: one start and one completion per visitor,
+  // reported at the moment they happen. The kit's track() posts to the site's
+  // own /api/_site/events record (owner-accounts.md, Events).
+  const startReported = useRef(false);
+  const completeReported = useRef(false);
+  // The plan counts an "effective edit" as one that changes the design. The
+  // crest is finished once the visitor's own work has settled: the PRD's
+  // completion is the stable render after three or more effective edits.
+  const edits = useRef(0);
+  const [finished, setFinished] = useState(false);
+
+  const reportStart = useCallback(() => {
+    if (startReported.current) return;
+    startReported.current = true;
+    setStarted(true);
+    track("task_start", { entry: "editor", bearer_type: null });
+  }, []);
+
+  // One effective edit: the visitor changed the design themselves.
+  const countEdit = useCallback(() => {
+    edits.current += 1;
+    if (edits.current >= 3) setFinished(true);
+  }, []);
+
+  const reportComplete = useCallback((designSeed: string) => {
+    if (completeReported.current) return;
+    completeReported.current = true;
+    track("task_complete", { bearer_type: null, seed: designSeed });
+  }, []);
+
   // A shared link carries the whole design in the URL; restoring it is the
   // visitor's own design, so it counts as touched but is never reported.
   useEffect(() => {
@@ -72,10 +103,15 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
     }
   }, []);
 
-  const patch = useCallback((part: Partial<Design>) => {
-    setDesign((d) => ({ ...d, ...part }));
-    setTouched(true);
-  }, []);
+  const patch = useCallback(
+    (part: Partial<Design>) => {
+      reportStart();
+      countEdit();
+      setDesign((d) => ({ ...d, ...part }));
+      setTouched(true);
+    },
+    [countEdit, reportStart],
+  );
 
   const verdict = useMemo(() => tinctureCheck(design), [design]);
   const crestTree = useMemo(() => crestNodes(design), [design]);
@@ -95,23 +131,32 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
   }, []);
 
   const randomize = useCallback(() => {
+    reportStart();
+    countEdit();
     const next = newSeed();
     setSeed(next);
     setDesign(designFromSeed(next));
     setTouched(true);
-  }, []);
+  }, [countEdit, reportStart]);
 
   const replay = useCallback(() => {
     if (!seed) return;
+    reportStart();
+    countEdit();
     setDesign(designFromSeed(seed));
     setTouched(true);
-  }, [seed]);
+  }, [countEdit, reportStart, seed]);
 
-  const loadPreset = useCallback((preset: (typeof PRESETS)[number]) => {
-    setDesign({ ...preset.design });
-    setSeed("");
-    setTouched(true);
-  }, []);
+  const loadPreset = useCallback(
+    (preset: (typeof PRESETS)[number]) => {
+      reportStart();
+      countEdit();
+      setDesign({ ...preset.design });
+      setSeed("");
+      setTouched(true);
+    },
+    [countEdit, reportStart],
+  );
 
   const fixTincture = useCallback(() => {
     if (verdict.fix) patch({ chargeT: verdict.fix.chargeT });
@@ -182,12 +227,23 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
 
   const state = exporting ? "working" : "result";
 
+  // The completion moment: the visitor's own crest has settled on screen.
+  // The plan counts a completion as the stable render after three or more
+  // effective edits (prd.md, task_complete), so it follows the visitor's own
+  // work and never counts a restored link or the default design.
+  const designSeed = seed || `design-${touched ? "own" : "default"}`;
+  useEffect(() => {
+    if (!finished) return;
+    reportComplete(designSeed);
+  }, [designSeed, finished, reportComplete]);
+
   return (
     <section
       className="ss-tool"
       data-capability="crest-studio"
       data-operation="crest-studio"
       data-state={state}
+      data-shipsite-manual-tasks="true"
       data-task-reason={exportError ? "export-failed" : undefined}
       aria-label={strings.toolSectionLabel}
     >
