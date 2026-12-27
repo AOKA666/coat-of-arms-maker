@@ -312,6 +312,7 @@ export default function CrestStudio({ strings }: { strings: UiStrings }) {
                 id="crest-tincture"
                 data-tool-input="crestT"
                 value={design.crestT}
+                disabled={design.crest === "none"}
                 onChange={(e) => patch({ crestT: e.target.value as TinctureId })}
               >
                 {TINCTURE_IDS.map((id) => (

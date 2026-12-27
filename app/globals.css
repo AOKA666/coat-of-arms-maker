@@ -154,6 +154,13 @@ body {
 }
 .crest-grid select { background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23655631' stroke-width='2'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; }
 .crest-grid input[type="text"] { padding-right: 12px; }
+.crest-top-area select:disabled {
+  background-color: #e3e1da;
+  border-color: #948f81;
+  color: #55555c;
+  opacity: 1;
+  cursor: not-allowed;
+}
 .crest-grid select:hover, .crest-grid input[type="text"]:hover { border-color: var(--edge-strong); }
 .crest-grid select:focus-visible, .crest-grid input[type="text"]:focus-visible { border-color: var(--gold-deep); box-shadow: 0 0 0 3px rgba(217, 164, 65, 0.45); outline: none; }
 
