@@ -45,6 +45,33 @@
       "lastModified": "2026-12-24"
     },
     {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Coat of Arms Maker Site — Browser-Based Crest Designer",
+      "description": "Learn what the coat of arms maker site can do, who it is for, how to design and export heraldic artwork, and why no registration is needed.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "role": "article_guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/about/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-24"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Coat of Arms Maker",
@@ -160,6 +187,10 @@
     {
       "label": "Coat of Arms Maker",
       "href": "/"
+    },
+    {
+      "label": "About",
+      "href": "/about/"
     }
   ],
   "navGroups": [],
@@ -764,6 +795,10 @@
     {
       "title": "Help",
       "links": [
+        {
+          "label": "About",
+          "href": "/about/"
+        },
         {
           "label": "Contact",
           "href": "/contact/"

@@ -249,6 +249,9 @@ export default function HomePage({ route, content, config }: { route: Route; con
   return (
     <div className="page-body">
       <SiteHeader config={config} strings={strings} current={route.path} />
+      <nav className="home-about-link" aria-label="About this site">
+        <a href="/about/">About this coat of arms maker site</a>
+      </nav>
       <main id="main" className="page-main">
         <section className="hero-band" id="tool">
           <div className="hero-head">
