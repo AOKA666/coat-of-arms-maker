@@ -1,0 +1,122 @@
+{
+  "title": "About Coat of Arms Maker Site — Browser-Based Crest Designer",
+  "description": "Learn what the coat of arms maker site can do, who it is for, how to design and export heraldic artwork, and why no registration is needed.",
+  "h1": "About the Coat of Arms Maker Site",
+  "heroText": "Coat of Arms Maker is a free, browser-based design studio for creating original coat of arms. Choose a shield and its divisions, add heraldic charges and a motto, complete the achievement with a helm, crest and mantling, check your colors, then export the finished design without creating an account.",
+  "ctas": [
+    {
+      "label": "Open the coat of arms maker",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-the-site-is",
+      "title": "What the site is",
+      "body": "This coat of arms maker site turns guided visual choices into a complete heraldic design. The preview updates as you work, so you can see how each component affects the finished achievement. Every operation happens in your own browser: choices and exports are processed on your device, no registration is required, and the maker never asks you to upload a design.",
+      "items": [
+        {
+          "title": "A practical starting point",
+          "body": "Use the maker to explore the visual language of heraldry without learning a design program or memorizing heraldic terminology first. It is an original artwork tool, not a registry of official coats of arms."
+        },
+        {
+          "title": "A complete visual toolkit",
+          "body": "The studio combines the shield, field divisions, charges, surrounding ornaments, motto and color guidance in one drawing, making it easy to develop a coherent design rather than assembling separate images."
+        }
+      ]
+    },
+    {
+      "id": "what-you-can-design",
+      "title": "What you can design",
+      "body": "Start with the shape of the shield, then build the field and its ornaments before adding the symbols and finishing details that make the design yours.",
+      "items": [
+        {
+          "title": "Shield shapes and field divisions",
+          "body": "Choose from classic shield shapes, including a heater shield and the lozenge form traditionally associated with women's arms. Divide the field with heraldic patterns such as plain, per pale, per fess and quarterly so the background has a clear structure."
+        },
+        {
+          "title": "Heraldic charges",
+          "body": "Add a principal charge such as a lion, eagle, star, crescent, sword, cross or laurel. These recognizable symbols give the shield a central theme and can be paired with the field divisions around them."
+        },
+        {
+          "title": "Helm, crest and mantling",
+          "body": "Complete the achievement above the shield with a helm that reflects the chosen bearer, a crest to express the central idea and flowing mantling that frames the composition. These ornaments make the result look like a full coat of arms rather than an isolated shield."
+        },
+        {
+          "title": "Motto scroll",
+          "body": "Add a short personal or organizational motto beneath the shield. The maker places it in the familiar scroll treatment so the final design has both a visual identity and a concise guiding phrase."
+        }
+      ]
+    },
+    {
+      "id": "color-rule-check",
+      "title": "Color and rule-of-tincture checks",
+      "body": "Heraldry traditionally separates colors from metals so the design remains readable at a distance. The maker checks the selected tinctures against the rule of tincture and highlights a color-on-color or metal-on-metal clash. You can then adjust the palette and preview the clearer result before exporting.",
+      "items": [
+        {
+          "title": "A useful design guide, not a ruling",
+          "body": "The check helps you make sensible visual choices, but it does not certify an official coat of arms. The finished artwork remains your own original design."
+        }
+      ]
+    },
+    {
+      "id": "how-to-use-it",
+      "title": "How to use it",
+      "body": "Using the maker takes only a few guided steps. Start on the home page, choose who the arms represent, make your shield and color selections, refine the charges, ornaments and motto, and respond to any color warning. The live preview keeps the effect of each decision visible throughout the process.",
+      "steps": [
+        {
+          "title": "Choose the bearer",
+          "body": "Select a person, family, club, business, project or imaginary organization. Your choice sets the context for the rest of the design."
+        },
+        {
+          "title": "Build the shield",
+          "body": "Pick a shield shape, choose a field division, select heraldic colors and place a clear principal charge."
+        },
+        {
+          "title": "Finish the achievement",
+          "body": "Add the helm, crest, mantling and any supporters or ornaments that suit the design, then enter a motto if you want one."
+        },
+        {
+          "title": "Review and export",
+          "body": "Review the complete preview, resolve any color warning, and download the format that suits your next use."
+        }
+      ]
+    },
+    {
+      "id": "export-formats",
+      "title": "PNG, JPG and SVG exports",
+      "body": "When the design is ready, the coat of arms maker exports it directly in three useful formats. PNG works well for transparent or high-quality sharing, JPG provides a compact raster image for documents and everyday use, and SVG keeps the artwork vector-based so it can scale cleanly for print or further editing. There is no account or paid step before the download."
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who it is for",
+      "body": "The maker is suitable for family-history projects, reunions, weddings, clubs, small organizations, creative exercises and anyone who wants to explore heraldry as a hobby. It is especially helpful when you need an original visual for invitations, gifts, presentations or a personal project.",
+      "items": [
+        {
+          "title": "Family and personal projects",
+          "body": "Develop a distinct crest for a family, reunion or celebration without needing to commission a professional artist for the first draft."
+        },
+        {
+          "title": "Groups and creative projects",
+          "body": "Explore a consistent identity for a club, society, event, game world or fictional realm while keeping control of every design choice."
+        },
+        {
+          "title": "Print and digital makers",
+          "body": "Download a PNG or JPG for immediate use, or choose SVG when a designer needs a scalable file for print production or further editing."
+        }
+      ]
+    },
+    {
+      "id": "privacy-and-accounts",
+      "title": "Browser-based and account-free",
+      "body": "No registration, sign-in or subscription is needed. The maker renders and exports your work in the browser, so your design is not uploaded to a server. Export the file you want before leaving the page, and see the [privacy policy](/privacy/) or [contact page](/contact/) if you have a question about the service."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "name": "About the Coat of Arms Maker Site",
+    "description": "What the coat of arms maker site can do, who it is for, how to design and export original heraldic artwork in PNG, JPG or SVG, entirely in the browser without registration."
+  }
+}
