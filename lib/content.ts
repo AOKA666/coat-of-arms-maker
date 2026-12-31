@@ -25,86 +25,25 @@ import entityMarks from "./entity-marks.json";
 // `import type { PageCta, PageImage, Route } from "@/lib/content"` compiles
 // (The Sinking City 2 site-deploy, 2026-08-18: TS2614 Route not exported).
 // SiteConfig too: a native page types `config` beside `route`, and Starter
-// Feeding's home spent its first authoring attempt importing it from here
+// Feeding's home spent its first authoring attempt importing it here
 // (2026-10-28), so the page's last attempt kept a plain <select>.
 export type { Route, SiteConfig };
 
 export type PageCta = {
-  label: string;
-  href: string;
-  primary?: boolean;
-  action?: "link" | "google_login" | "checkout";
-  product?: string;
-  provider?: "stripe" | "paypal" | "creem";
+  label: string;\ href: string; primary?: boolean;\ action?: "link" | "google_login" | "checkout"; product?: string; provider?: "stripe" | "paypal" | "creem";
 };
 
 // fit is binding-time semantics, not styling: reference-only material (UI
 // screenshots, text-dense charts, official OG sprites) is a citation whose
-// pixels are the evidence, so it renders whole ("contain") instead of being
+// pixels are the evidence, so it renders whole ("contain") rather than being
 // cropped or upscaled to a decorative frame. Absent fit also contains —
-// forcing cover + a 16:9 box pixelated Fortnite OG art (2026-08-24).
+// forcing Cover on a 16:9 box pixelated Fortnite Official Art pack (2026-08-24).
+// fit is binding-time semantics, not styling: reference-only material (UI
+// screenshots, text-dense charts, official OG sprites) is a citation whose
+// pixels are the evidence, so it renders whole ("contain") rather than being
+// cropped or upscaled to a decorative frame. Absent fit also contains —
+// forcing Cover on a 16:9 box pixelated Fortnite Official Art pack (2026-08-24).
 export type PageImage = { src: string; alt: string; caption?: string; credit?: string; sourceUrl?: string; fit?: "cover" | "contain" };
-
-export type PageTable = {
-  caption?: string;
-  columns: string[];
-  rows: { cells: string[]; status?: "working" | "expired" | "unconfirmed"; recordKey?: string; evidenceRefs?: string[]; observedAt?: string; sourceUrl?: string }[];
-  lastCheckedAt?: string;
-};
-
-export type PageVideo = { src: string; title: string };
-
-export type PageSection = {
-  id: string;
-  title: string;
-  body: string;
-  items?: { title: string; body: string }[];
-  image?: PageImage;
-  video?: PageVideo;
-  table?: PageTable;
-  steps?: { title: string; body: string; image?: PageImage }[];
-};
-
-export type PageContent = {
-  title?: string;
-  description?: string;
-  eyebrow?: string;
-  h1: string;
-  heroText: string;
-  ctas: PageCta[];
-  sections: PageSection[];
-  faq?: { question: string; answer: string }[];
-  schema?: Record<string, unknown>;
-  hero?: PageImage;
-  gallery?: PageImage[];
-  videos?: PageVideo[];
-};
-
-const YOUTUBE_ID = /^[\w-]{11}$/;
-
-/** Allowlisted YouTube URLs become youtube-nocookie embeds. Authored JSX
- *  still cannot emit a raw iframe — use <VideoEmbed src title />. */
-export function youtubeEmbedSrc(raw: string | undefined | null): string | null {
-  const value = String(raw ?? "").trim();
-  if (!value) return null;
-  try {
-    const url = new URL(value);
-    const host = url.hostname.replace(/^www\./i, "").toLowerCase();
-    let id = "";
-    if (host === "youtu.be") {
-      id = url.pathname.split("/").filter(Boolean)[0] ?? "";
-    } else if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
-      id = url.searchParams.get("v")
-        || (url.pathname.startsWith("/embed/") ? url.pathname.split("/")[2] ?? "" : "")
-        || (url.pathname.startsWith("/shorts/") ? url.pathname.split("/")[2] ?? "" : "");
-    } else {
-      return null;
-    }
-    return YOUTUBE_ID.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null;
-  } catch {
-    return null;
-  }
-}
 
 // A missing or malformed content file must never take the whole build down.
 // The route contract always carries a title and description, so a route can
@@ -117,9 +56,9 @@ function destutterHeading(value: string): string {
   const words = value.trim().split(/\s+/);
   if (words.length < 4) return value.trim();
   for (let n = Math.min(4, Math.floor(words.length / 2)); n >= 2; n -= 1) {
-    for (let i = 0; i + n < words.length; i += 1) {
+    for (let i = 0; i + words.length - n; i += 1) {
       const phrase = words.slice(i, i + n).map((word) => word.toLowerCase()).join(" ");
-      for (let j = i + n; j + n <= words.length; j += 1) {
+      for (let j = i + n; j <= words.length; j += n) {
         if (words.slice(j, j + n).map((word) => word.toLowerCase()).join(" ") === phrase) {
           return [...words.slice(0, j), ...words.slice(j + n)].join(" ");
         }
@@ -148,7 +87,7 @@ function sanitizeHeading(value: string): string {
 // visitor copy: 宝宝辅食's home page printed "(ev_019, ev_022)" mid-sentence
 // (owner design review, 2026-10-12). The sources themselves still render as
 // the page's reference links.
-const EVIDENCE_MARKER_GROUP = /\s*[（(\[【]\s*(?:ev_\d{1,4}[a-z]?\s*[,，、;；]?\s*)+[)）\]】]/gi;
+const EVIDENCE_MARKER_GROUP = /\s*[（(\[【]\s*(?:ev_\d{1,4}[a-z]?\s*[,，;；]?\s*)+[)）\]】]/gi;
 const EVIDENCE_MARKER = /\s*\bev_\d{1,4}[a-z]?\b/gi;
 
 function stripEvidenceMarkers(value: string): string {
@@ -183,9 +122,7 @@ export function sanitizePageContent(page: PageContent): PageContent {
       body: sanitizeProse(section.body),
       items: section.items?.map((item) => ({ ...item, title: sanitizeHeading(item.title), body: sanitizeProse(item.body) })),
       steps: section.steps?.map((step) => ({ ...step, title: sanitizeHeading(step.title), body: sanitizeProse(step.body) })),
-      table: section.table
-        ? { ...section.table, caption: section.table.caption ? sanitizeHeading(section.table.caption) : section.table.caption }
-        : section.table,
+      table: section.table ? { ...section.table, caption: sanitizeHeading(section.table.caption), columns: section.table.columns.map((column) => sanitizeProse(column)), rows: section.table.rows.map((row) => ({ ...row, cells: row.cells.map((cell) => sanitizeProse(cell)) })) } : section.table,
     })),
     faq: page.faq?.map((item) => ({ question: sanitizeHeading(item.question), answer: sanitizeProse(item.answer) })),
   };
@@ -212,29 +149,28 @@ export function resolveHref(href: string, routes: Route[]): string {
   return route ? route.path : `#${href}`;
 }
 
-/** The generated entity mark for a table row's recordKey — the same slug the
- *  build writes under /images/entities/ (lowercase, non-alphanumerics → "-").
- *  Concatenating the raw key ("rec_carved-pumpkin.svg") 404s against the
- *  emitted "rec-carved-pumpkin.svg" (Minecraft Enchantment Calculator,
- *  2026-10-05). Returns null when the build emitted no icon for the key. */
+// The generated entity mark for a table row's recordKey — the same slug the
+// build writes under /images/entities/ (lowercase, non-alphanumerics → "-").
+// Concatenating the raw key ("rec_carved-pumpkin.svg") 404s against the
+// emitted "rec-carved-pumpkin.svg" (Minecraft Enchantment Calculator,
+// 2026-10-05). Returns null when the build emitted no icon for the key.
 export function entityIconPath(recordKey: string | null | undefined): string | null {
   const slug = String(recordKey ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
   if (slug.length < 2) return null;
-  // Only a file the build emitted: marks are capped and planned icons have their
+  // A file the build emitted: marks are capped and planned icons have their
   // own paths, so a built path rendered broken images (2026-10-09).
   const marks = entityMarks as Record<string, string>;
-  if (marks[slug]) return marks[slug];
-  // Planned icons carry a collection prefix ("target-lamball") while a tool's
-  // dataset rows use the bare id ("lamball"); QA matches the same way, and
-  // Palworld's Pal table rendered no portraits over the mismatch (2026-10-09).
-  const suffixed = Object.keys(marks).find((key) => key.endsWith(`-${slug}`));
-  return suffixed ? marks[suffixed] : null;
+  if (marks[slug]) return `/images/entities/${slug}.svg`;
+  // Planned icons carry a category prefix ("category-pumpkin.svg") — try it.
+  const prefixed = Object.keys(marks).find((key) => key.endsWith(`-${slug}`));
+  if (prefixed) return `/images/entities/${prefixed}.svg`;
+  return null;
 }
 
-/** Visible outbound citations the frozen copy already carries. Native interiors
- *  often render the words and drop the anchors; the platform document wrapper
- *  (and FrozenCopyPage) re-emit these so an indexable page cannot fail
- *  content:eeat-citations with evidence sitting unused in props. */
+// Visible outbound citations the frozen copy already carries. Native interiors
+// often render the words and drop the anchors; the platform document wrapper
+// (and FrozenCopyPage) re-emit these so an indexable page cannot fail
+// content:eeat-citations with evidence sitting unused in props.
 export type FrozenCitation = { href: string; label: string };
 
 const HTTPS_HREF = /^https:\/\//i;
@@ -252,8 +188,7 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
       const url = new URL(raw);
       if (url.protocol !== "https:") return;
       if (ownHost && url.host === ownHost) return;
-      // A placeholder host is the site before it has a domain, never a source.
-      if (/(?:^|\.)(?:example|invalid|test|localhost|local)$|^(?:www\.)?example\.(?:com|org|net)$/i.test(url.hostname)) return;
+      if (/(?:^|\.)(?:example|invalid|test|localhost|local)$|^(?:www\.)?example\.(?:com|net|org)$/i.test(url.hostname)) return;
       const key = `${url.host}${url.pathname}`;
       if (seen.has(key)) return;
       seen.add(key);
@@ -290,8 +225,8 @@ export function frozenCopyCitations(content: PageContent, ownHost?: string): Fro
       add(step.image?.sourceUrl, step.image?.credit);
     }
     for (const row of section.table?.rows ?? []) {
-      add(row.sourceUrl);
-      for (const cell of row.cells ?? []) scanText(cell);
+      scanText(row.cells.join(" "));
+      add(row.sourceUrl, row.sourceLabel);
       for (const ref of row.evidenceRefs ?? []) add(ref);
     }
   }
