@@ -392,6 +392,17 @@ body {
 .faq-item .faq-a { padding: 0 18px 16px; color: var(--ink-soft); font-size: 0.97rem; }
 .faq-item .faq-a p { margin: 0; }
 
+.faq-tool-links { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: center; padding: 18px; background: var(--parchment-alt); border: 2px solid var(--line); border-radius: var(--radius); }
+.faq-tool-links a { color: var(--gold-deep); font-weight: 700; text-underline-offset: 3px; }
+.faq-tool-links a:hover { color: var(--edge-strong); }
+
+.faq-page-inner { max-width: 900px; }
+.faq-page-hero { margin-bottom: 34px; }
+.faq-page-hero .doc-lede { max-width: var(--measure); margin-bottom: 20px; }
+.faq-page-questions .faq-list { margin-top: 0; }
+.faq-page-closing { margin-top: 38px; padding: 22px; background: var(--parchment-alt); border-radius: var(--radius); }
+.faq-page-closing p { margin: 0 0 14px; font-size: 1.02rem; font-weight: 600; }
+
 .closing-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 28px; padding: 22px; background: var(--parchment-alt); border-radius: var(--radius); }
 .closing-row p { margin: 0; font-size: 1.02rem; font-weight: 600; }
 .closing-row .btn-primary { font-size: 1rem; padding: 12px 26px; }
