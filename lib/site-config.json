@@ -72,6 +72,33 @@
       "lastModified": "2026-12-24"
     },
     {
+      "path": "/faq/",
+      "contentKey": "faq",
+      "title": "FAQ — Coat of Arms Maker Questions Answered",
+      "description": "Answers about designing a family crest, choosing heraldic tinctures, applying the rule of tincture, exporting your arms and using a coat of arms maker in your browser.",
+      "index": true,
+      "canonical": "/faq/",
+      "navLabel": "FAQ",
+      "role": "article_guide",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/faq/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-31"
+    },
+    {
       "path": "/privacy/",
       "contentKey": "privacy",
       "title": "Privacy Policy – Coat of Arms Maker",
@@ -191,6 +218,10 @@
     {
       "label": "About",
       "href": "/about/"
+    },
+    {
+      "label": "FAQ",
+      "href": "/faq/"
     }
   ],
   "navGroups": [],
@@ -798,6 +829,10 @@
         {
           "label": "About",
           "href": "/about/"
+        },
+        {
+          "label": "FAQ",
+          "href": "/faq/"
         },
         {
           "label": "Contact",
