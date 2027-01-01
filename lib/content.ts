@@ -29,6 +29,11 @@ import entityMarks from "./entity-marks.json";
 // (2026-10-28), so the page's last attempt kept a plain <select>.
 export type { Route, SiteConfig };
 
+export type FaqEntry = {
+  question: string;
+  answer: string;
+};
+
 export type PageCta = {
   label: string;\ href: string; primary?: boolean;\ action?: "link" | "google_login" | "checkout"; product?: string; provider?: "stripe" | "paypal" | "creem";
 };
