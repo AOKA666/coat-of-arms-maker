@@ -3,6 +3,7 @@ import type { PageContent } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { faqEntries } from "@/lib/faq-content";
+import { faqJsonLd } from "@/lib/json-ld-graph";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -23,8 +24,15 @@ function inlineLinks(text: string) {
 export default function FaqPage({ route, content, config }: PageProps) {
   const strings = uiStringsFor(config.language ?? "en");
   const entries = content.faq?.length ? content.faq : faqEntries;
+  const canonicalUrl = "https://coatofarmsmaker.online/faq/";
+  const faqSchema = faqJsonLd(entries, canonicalUrl);
 
   return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+      />
     <div className="page-body">
       <SiteHeader config={config} strings={strings} current={route.path} />
       <main id="main" className="page-main">
