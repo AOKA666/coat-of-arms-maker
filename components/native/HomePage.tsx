@@ -228,7 +228,8 @@ function ContentSection({ section, content }: { section: PageSection; content: P
       ) : null}
       {section.id === "heraldic-tinctures" ? <TinctureTiles /> : null}
       {section.id === "faq" && content.faq?.length ? (
-        <div className="faq-list home-faq-list" data-faq-section="home">
+        <section className="faq-list home-faq-list" id="faq" aria-labelledby="faq-heading" data-faq-section="home">
+          <h2 id="faq-heading" className="sr-only">Frequently asked questions</h2>
           {content.faq.map((f) => (
             <details className="faq-item" key={f.question}>
               <summary>{f.question}</summary>
@@ -241,7 +242,7 @@ function ContentSection({ section, content }: { section: PageSection; content: P
             <a href="/">coat of arms maker</a>
             <a href="/about/">about this coat of arms maker site</a>
           </div>
-        </div>
+        </section>
       ) : null}
     </section>
   );
