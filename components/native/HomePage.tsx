@@ -230,7 +230,7 @@ function ContentSection({ section, content }: { section: PageSection; content: P
       {section.id === "heraldic-tinctures" ? <TinctureTiles /> : null}
       {section.id === "faq" && faqEntries.length ? (
         <section className="faq-list home-faq-list" id="faq" aria-labelledby="faq-heading" data-faq-section="home">
-          <h2 id="faq-heading" className="sr-only">Frequently asked questions</h2>
+          <h2 id="faq-heading">Frequently asked questions</h2>
           {faqEntries.map((f) => (
             <details className="faq-item" key={f.question}>
               <summary>{f.question}</summary>
