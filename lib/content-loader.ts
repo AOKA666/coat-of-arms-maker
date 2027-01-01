@@ -14,6 +14,7 @@ import path from "path";
 import type { Route } from "./site-config";
 import { normalizeRoutePath } from "./site-config";
 import { contentFromRoute, sanitizePageContent, type PageContent } from "./content";
+import { faqEntries } from "./faq-content";
 
 export async function loadPageContent(key: string, route?: Route): Promise<PageContent> {
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
@@ -22,10 +23,16 @@ export async function loadPageContent(key: string, route?: Route): Promise<PageC
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
       const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") return sanitizePageContent(parsed);
+      if (parsed && typeof parsed.h1 === "string") {
+        const content = sanitizePageContent(parsed);
+        if (!content.faq && candidate === "faq") content.faq = faqEntries;
+        return content;
+      }
     } catch {
       continue;
     }
   }
-  return contentFromRoute(route);
+  const fallback = contentFromRoute(route);
+  if (route?.contentKey === "faq") fallback.faq = faqEntries;
+  return fallback;
 }
