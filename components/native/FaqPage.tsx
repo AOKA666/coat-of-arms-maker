@@ -22,7 +22,6 @@ function inlineLinks(text: string) {
 
 export default function FaqPage({ route, content, config }: PageProps) {
   const strings = uiStringsFor(config.language ?? "en");
-  const cta = content.ctas.find((entry) => entry.primary) ?? content.ctas[0];
   const entries = content.faq?.length ? content.faq : faqEntries;
 
   return (
@@ -56,7 +55,6 @@ export default function FaqPage({ route, content, config }: PageProps) {
             <div className="faq-page-closing">
               <p>Ready to turn your own shield, field and charge into a finished design?</p>
               <a className="btn btn-primary" href="/">coat of arms maker</a>
-              {cta && cta.href !== "/" ? <span> {cta.label}</span> : null}
             </div>
           </div>
         </section>
