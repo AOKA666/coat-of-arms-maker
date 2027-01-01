@@ -114,7 +114,41 @@
     {
       "id": "faq",
       "title": "Questions people ask",
-      "body": "The questions visitors ask most, answered briefly just below. For a fuller introduction to this coat of arms maker site, including its features and suitable uses, read the [About page](/about/). For anything else, write to us through the contact page or [ask about your coat of arms](/contact).
+      "body": "The questions visitors ask most, answered briefly below. For a fuller introduction to this coat of arms maker site, including its features and suitable uses, read the [About page](/about/). For anything else, write to us through the contact page or [ask about your coat of arms](/contact).",
+      "items": [
+        {
+          "title": "What is a coat of arms maker?",
+          "body": "A coat of arms maker is a browser-based studio for creating original heraldic artwork. You can choose a shield shape and optional field division, select heraldic tinctures, add a charge and motto, then export the finished design."
+        },
+        {
+          "title": "Can I use it as a family crest maker?",
+          "body": "Yes. This family crest maker runs in your browser with no registration. You can choose an optional shield shape and division, select colors and metals, and export PNG, JPG, or SVG artwork."
+        },
+        {
+          "title": "What are heraldic tinctures?",
+          "body": "Heraldic tinctures are the seven traditional colors and metals used on a shield: Or and Argent are metals, while Gules, Azure, Vert, Sable, and Purpure are colors."
+        },
+        {
+          "title": "What does the rule of tincture check mean?",
+          "body": "The rule of tincture warns when a metal is placed on metal, such as gold on gold; a color on a color is likewise flagged. The check helps you maintain contrast before export."
+        },
+        {
+          "title": "How do I make a coat of arms?",
+          "body": "Choose a shield shape and optional division, pick the field and counter tinctures, add a principal charge and motto, review the live preview, and export the result."
+        },
+        {
+          "title": "Can I use my coat of arms commercially?",
+          "body": "You may use the original artwork you create, but the tool does not grant rights or certify trademark clearance. Review the [terms of use](/terms/) before a specific commercial use."
+        },
+        {
+          "title": "Does the maker require registration?",
+          "body": "No account or registration is required. The design and export work run in your browser, so no design file is uploaded."
+        },
+        {
+          "title": "Which image formats and sizes can I export?",
+          "body": "Export PNG at 1200 px or 2400 px, JPG at 1200 px, or SVG as scalable vector artwork."
+        }
+      ]
     }
   ],
   "faq": [
