@@ -18,35 +18,35 @@
       "items": [
         {
           "title": "What is a coat of arms maker?",
-          "body": "A coat of arms maker is a visual design studio for creating original heraldic artwork. Choose a shield shape and field division, select heraldic tinctures, place a charge, add a motto and the surrounding helm, crest and mantling, then export the finished achievement."
+          "body": "A coat of arms maker is a browser-based visual design studio for creating original heraldic artwork. Choose a shield shape and an optional field partition, select heraldic tinctures, place a charge, and add a motto with helm, crest and mantling. The studio renders and exports in your browser, so no account is required."
         },
         {
           "title": "Can I use it as a family crest maker?",
-          "body": "Yes. Use the browser-based family crest maker for a family reunion, wedding, genealogy project, gift or club identity. You can choose among shield shapes, divide the field, select colors and metals, and add a central charge and motto. The result is original artwork, not an official grant of arms or a record of ancestral entitlement."
+          "body": "Yes. Use this family crest maker for a reunion, wedding, genealogy project, gift or club identity. You can choose a shield shape and an optional division such as plain, per pale, per fess or quarterly; add a charge, motto, helm, crest and mantling; then export the original artwork as PNG, JPG or SVG. It does not verify inheritance or grant official arms."
         },
         {
           "title": "What are heraldic tinctures?",
-          "body": "Heraldic tinctures are the field and figure colors used on a shield. The traditional set is seven tinctures: two metals, Or (gold) and Argent (silver), and five colors, Gules (red), Azure (blue), Vert (green), Sable (black) and Purpure (purple). You choose the tinctures for the field, divisions and charges in the designer."
+          "body": "Heraldic tinctures are the colors and metals used for the field, divisions and charges on a shield. The traditional seven are Or (gold) and Argent (silver), which are metals, plus Gules (red), Azure (blue), Vert (green), Sable (black) and Purpure (purple), which are colors."
         },
         {
           "title": "What does the rule of tincture check mean?",
-          "body": "The rule of tincture is a traditional readability rule: put a color on a metal and a metal on a color, while avoiding color on color and metal on metal. The maker's check highlights a clash such as gold on gold or silver on silver and lets you change a tincture before export. It is a design guide, not official heraldic certification."
+          "body": "The rule of tincture is a traditional contrast guide: place a color on a metal and a metal on a color. The studio warns when a metal is placed on metal, such as gold on gold or silver on silver; a color-on-color pairing is likewise flagged. Review the warning and change a tincture before export to improve contrast, although the check is guidance rather than official certification."
         },
         {
           "title": "How do I make a coat of arms?",
-          "body": "To make a coat of arms, first choose a shield shape such as heater, French, round, lozenge, Spanish or banner. Next select a plain field or a division such as per pale, per fess or quarterly, choose the two tinctures, and add a principal charge. Refine the size and crest, helm and mantling, enter a short motto, review the live preview, resolve any tincture warning, and export the result."
+          "body": "First choose a shield shape, such as heater, French, round, lozenge, Spanish or banner. Then choose a plain field or a partition such as per pale, per fess or quarterly, select the field and counter tinctures, and add a principal charge. Refine the crest, helm and mantling, enter a short motto, inspect the live preview, resolve any tincture warning and export the result."
         },
         {
           "title": "Can I use my coat of arms commercially?",
-          "body": "You can use the artwork you create commercially, but the tool does not grant licensing rights or guarantee that a design is clear for a particular business, trademark or legal purpose. The maker does not claim ownership of your original artwork. Do not present the design as an official grant from a heraldic authority, and follow the [terms of use](/terms/). If you need help with a specific use, ask through the [contact page](/contact/)."
+          "body": "You may use the original artwork you create commercially, but the maker does not grant licensing rights, clear trademarks or provide legal advice about a particular use. Check the [terms of use](/terms/) before relying on the design for a business, product or campaign, and do not present it as an official grant of arms."
         },
         {
           "title": "Does the maker require registration, and where are my designs stored?",
-          "body": "No registration or account is required. The studio renders and exports entirely in your browser, so design files are not uploaded to a server. Your work remains in the current page while you work; export it before leaving, because an unsaved design may be lost. See the [privacy policy](/privacy/) for details."
+          "body": "No registration or account is required. Rendering and export happen entirely in your browser, so design files are not uploaded to a server. Your work remains in the current page while you work; export it before leaving because an unsaved design may be lost. See the [privacy policy](/privacy/) for details."
         },
         {
           "title": "Which image formats and sizes can I export?",
-          "body": "You can export PNG, JPG and SVG. PNG export is available at 1200 px or 2400 px, and can use a transparent background; JPG export is rendered at 1200 px for documents and everyday sharing. SVG is vector artwork that stays sharp when scaled for print or further editing. The download needs no account."
+          "body": "You can export PNG, JPG and SVG. PNG is available at 1200 px or 2400 px and can use a transparent background; JPG is rendered at 1200 px for documents and everyday sharing. SVG is vector artwork that stays sharp when scaled for print or further editing. The download needs no account."
         }
       ]
     }
