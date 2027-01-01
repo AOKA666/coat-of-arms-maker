@@ -42,12 +42,7 @@ export default function FaqPage({ route, content, config }: PageProps) {
               <div className="faq-list">
                 {content.faq?.map((faq) => (
                   <details className="faq-item" key={faq.question}>
-                    <summary>{faq.question}</summary>
-                    <div className="faq-a">
-                      <p>{inlineLinks(faq.answer)}</p>
-                    </div>
-                  </details>
-                ))}
+                    <summary>{faq.question}</summary>\n                    <div className="faq-a">\n                      <p>{inlineLinks(faq.answer)}</p>\n                    </div>\n                  </details>\n                ))}
               </div>
             </section>
 
