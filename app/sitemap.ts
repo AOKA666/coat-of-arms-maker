@@ -11,6 +11,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route.path === "/" ? "weekly" : "monthly",
     priority: route.path === "/" ? 1 : 0.7,
   }));
+  // Ensure the FAQ route is discoverable even when route metadata is supplied
+  // by a downstream configuration.
+  const faqUrl = absoluteSiteUrl("/faq/");
+  const withFaq = primary.some((entry) => entry.url === faqUrl)
+    ? primary
+    : [...primary, {
+        url: faqUrl,
+        changeFrequency: "monthly",
+        priority: 0.7,
+      }];
+
   // Locale pages ship in the same sitemap under their public /{code}/ paths;
   // a site without locales contributes nothing here.
   const locales: MetadataRoute.Sitemap = (siteConfig.locales ?? []).flatMap((locale) =>
@@ -20,5 +31,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: normalizeRoutePath(route.path) === "/" ? "weekly" as const : "monthly" as const,
       priority: normalizeRoutePath(route.path) === "/" ? 0.8 : 0.6,
     })));
-  return [...primary, ...locales];
+  return [...withFaq, ...locales];
 }
