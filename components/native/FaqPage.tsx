@@ -2,6 +2,7 @@ import type { Route, SiteConfig } from "@/lib/site-config";
 import type { PageContent } from "@/lib/content";
 import { SiteHeader, SiteFooter } from "@/components/site/SiteChrome";
 import { uiStringsFor } from "@/lib/ui-strings";
+import { faqEntries } from "@/lib/faq-content";
 
 type PageProps = { route: Route; content: PageContent; config: SiteConfig };
 
@@ -22,6 +23,7 @@ function inlineLinks(text: string) {
 export default function FaqPage({ route, content, config }: PageProps) {
   const strings = uiStringsFor(config.language ?? "en");
   const cta = content.ctas.find((entry) => entry.primary) ?? content.ctas[0];
+  const entries = content.faq?.length ? content.faq : faqEntries;
 
   return (
     <div className="page-body">
@@ -40,9 +42,14 @@ export default function FaqPage({ route, content, config }: PageProps) {
             <section className="doc-section faq-page-questions" aria-labelledby="faq-page-title">
               <h2 id="faq-page-title">Frequently asked questions</h2>
               <div className="faq-list">
-                {content.faq?.map((faq) => (
+                {entries.map((faq) => (
                   <details className="faq-item" key={faq.question}>
-                    <summary>{faq.question}</summary>\n                    <div className="faq-a">\n                      <p>{inlineLinks(faq.answer)}</p>\n                    </div>\n                  </details>\n                ))}
+                    <summary>{faq.question}</summary>
+                    <div className="faq-a">
+                      <p>{inlineLinks(faq.answer)}</p>
+                    </div>
+                  </details>
+                ))}
               </div>
             </section>
 
