@@ -16,14 +16,20 @@ import { normalizeRoutePath } from "./site-config";
 import { contentFromRoute, sanitizePageContent, type PageContent } from "./content";
 import { faqEntries } from "./faq-content";
 
+function isPageContent(value: unknown): value is PageContent {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<PageContent>;
+  return typeof candidate.h1 === "string";
+}
+
 export async function loadPageContent(key: string, route?: Route): Promise<PageContent> {
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
   for (const candidate of candidates) {
     if (!candidate) continue;
     try {
       const raw = await fs.readFile(path.join(process.cwd(), "content", `${candidate}.json`), "utf-8");
-      const parsed = JSON.parse(raw) as PageContent;
-      if (parsed && typeof parsed.h1 === "string") {
+      const parsed: unknown = JSON.parse(raw);
+      if (isPageContent(parsed)) {
         const content = sanitizePageContent(parsed);
         if (!content.faq && candidate === "faq") content.faq = faqEntries;
         return content;
