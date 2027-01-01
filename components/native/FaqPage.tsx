@@ -53,7 +53,7 @@ export default function FaqPage({ route, content, config }: PageProps) {
 
             <div className="faq-page-closing">
               <p>Ready to turn your own shield, field and charge into a finished design?</p>
-              <a className="btn btn-primary" href="/">open the coat of arms maker</a>
+              <a className="btn btn-primary" href="/">coat of arms maker</a>
               {cta && cta.href !== "/" ? <span> {cta.label}</span> : null}
             </div>
           </div>
