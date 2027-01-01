@@ -11,8 +11,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: route.path === "/" ? "weekly" : "monthly",
     priority: route.path === "/" ? 1 : 0.7,
   }));
-  // Ensure the FAQ route is discoverable even when route metadata is supplied
-  // by a downstream configuration.
+  // Keep the public FAQ route in the sitemap even when downstream route
+  // metadata does not include it.
   const faqUrl = absoluteSiteUrl("/faq/");
   const withFaq = primary.some((entry) => entry.url === faqUrl)
     ? primary
