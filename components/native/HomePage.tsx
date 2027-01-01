@@ -231,19 +231,7 @@ function ContentSection({ section, content }: { section: PageSection; content: P
         <section className="faq-list home-faq-list" id="faq" aria-labelledby="faq-heading" data-faq-section="home">
           <h2 id="faq-heading" className="sr-only">Frequently asked questions</h2>
           {content.faq.map((f) => (
-            <details className="faq-item" key={f.question}>
-              <summary>{f.question}</summary>
-              <div className="faq-a">
-                <p>{inlineLinks(f.answer)}</p>
-              </div>
-            </details>
-          ))}
-          <div className="faq-tool-links">
-            <a href="/">coat of arms maker</a>
-            <a href="/about/">about this coat of arms maker site</a>
-          </div>
-        </section>
-      ) : null}
+            <details className="faq-item" key={f.question}>\n              <summary>{f.question}</summary>\n              <div className="faq-a">\n                <p>{inlineLinks(f.answer)}</p>\n              </div>\n            </details>\n          ))}\n          <div className="faq-tool-links">\n            <a href="/">coat of arms maker</a>\n            <a href="/about/">about this coat of arms maker site</a>\n          </div>\n        </section>\n      ) : null}
     </section>
   );
 }
