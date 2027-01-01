@@ -16,6 +16,22 @@
 
 type JsonLdNode = Record<string, unknown>;
 
+export function faqJsonLd(entries: readonly { question: string; answer: string }[], canonicalUrl: string): JsonLdNode {
+  return {
+    "@type": "FAQPage",
+    "@id": `${canonicalUrl}#faq`,
+    url: canonicalUrl,
+    mainEntity: entries.map((entry) => ({
+      "@type": "Question",
+      name: entry.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: entry.answer,
+      },
+    })),
+  };
+}
+
 /** Types a page describes once: a second one is the same entity said twice. */
 const ONE_PER_PAGE = new Set(["Organization", "WebSite", "BreadcrumbList", "FAQPage"]);
 
