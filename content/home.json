@@ -119,28 +119,36 @@
   ],
   "faq": [
     {
-      "question": "Is this coat of arms maker really free?",
-      "answer": "Yes. Every step, including the final download, is free and needs no account. The tool runs in your browser, so there is no usage quota to watch and nothing to sign up for."
+      "question": "What is a coat of arms maker?",
+      "answer": "A coat of arms maker is a visual design studio for creating original heraldic artwork. Choose a shield shape and field division, select heraldic tinctures, place a charge, add a motto and the surrounding helm, crest and mantling, then export the finished achievement."
     },
     {
-      "question": "Can I use it to make a family crest?",
-      "answer": "Yes. Many visitors design arms for a family reunion, a wedding or a genealogy project. What you make here is your own original design — it is not research into whether your ancestors were granted arms."
+      "question": "Can I use it as a family crest maker?",
+      "answer": "Yes. Use the browser-based family crest maker for a family reunion, wedding, genealogy project, gift or club identity. You can choose among shield shapes, divide the field, select colors and metals, and add a central charge and motto. The result is original artwork, not an official grant of arms or a record of ancestral entitlement."
     },
     {
-      "question": "Is my design an official coat of arms?",
-      "answer": "No. Arms designed here are original artwork for personal and creative use. In many countries the granting of arms is restricted to an official heraldic authority, a point [DrawShield also makes plainly](https://drawshield.net). Nothing here implies registration or heraldic recognition."
+      "question": "What are heraldic tinctures?",
+      "answer": "Heraldic tinctures are the field and figure colors used on a shield. The traditional set is seven tinctures: two metals, Or (gold) and Argent (silver), and five colors, Gules (red), Azure (blue), Vert (green), Sable (black) and Purpure (purple). You choose the tinctures for the field, divisions and charges in the designer."
     },
     {
-      "question": "What formats can I download?",
-      "answer": "PNG and JPG for everyday sharing and documents, and SVG when you need a vector file that stays sharp at any size, for printing or further editing in design software."
+      "question": "What does the rule of tincture check mean?",
+      "answer": "The rule of tincture is a traditional readability rule: put a color on a metal and a metal on a color, while avoiding color on color and metal on metal. The maker's check highlights a clash such as gold on gold or silver on silver and lets you change a tincture before export. It is a design guide, not official heraldic certification."
     },
     {
-      "question": "Where are my designs stored?",
-      "answer": "Your design lives in your own browser while you work on it. Nothing is uploaded to a server. If you leave the page without saving, your work is gone, so export a file when you are happy with it. The [privacy policy](/privacy/) explains this in full."
+      "question": "How do I make a coat of arms?",
+      "answer": "To make a coat of arms, first choose a shield shape such as heater, French, round, lozenge, Spanish or banner. Next select a plain field or a division such as per pale, per fess or quarterly, choose the two tinctures, and add a principal charge. Refine the size and crest, helm and mantling, enter a short motto, review the live preview, resolve any tincture warning, and export the result."
     },
     {
-      "question": "Can I use my design commercially?",
-      "answer": "The design is yours to use. Two limits apply: don't present it as an official grant from a heraldic authority, and follow the ground rules in the [terms of use](/terms/)."
+      "question": "Can I use my coat of arms commercially?",
+      "answer": "You can use the artwork you create commercially, but the tool does not grant licensing rights or guarantee that a design is clear for a particular business, trademark or legal purpose. The maker does not claim ownership of your original artwork. Do not present the design as an official grant from a heraldic authority, and follow the [terms of use](/terms/). If you need help with a specific use, ask through the [contact page](/contact/)."
+    },
+    {
+      "question": "Does the maker require registration, and where are my designs stored?",
+      "answer": "No registration or account is required. The studio renders and exports entirely in your browser, so design files are not uploaded to a server. Your work remains in the current page while you work; export it before leaving, because an unsaved design may be lost. See the [privacy policy](/privacy/) for details."
+    },
+    {
+      "question": "Which image formats and sizes can I export?",
+      "answer": "You can export PNG, JPG and SVG. PNG export is available at 1200 px or 2400 px, and can use a transparent background; JPG export is rendered at 1200 px for documents and everyday sharing. SVG is vector artwork that stays sharp when scaled for print or further editing. The download needs no account."
     }
   ],
   "schema": {
@@ -165,50 +173,66 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Is this coat of arms maker really free?",
+            "name": "What is a coat of arms maker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every step, including the final download, is free and needs no account. The tool runs in your browser, so there is no usage quota to watch and nothing to sign up for."
+              "text": "A coat of arms maker is a visual design studio for creating original heraldic artwork. Choose a shield shape and field division, select heraldic tinctures, place a charge, add a motto and the surrounding helm, crest and mantling, then export the finished achievement."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use it to make a family crest?",
+            "name": "Can I use it as a family crest maker?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Many visitors design arms for a family reunion, a wedding or a genealogy project. What you make here is your own original design — it is not research into whether your ancestors were granted arms."
+              "text": "Yes. Use the browser-based family crest maker for a family reunion, wedding, genealogy project, gift or club identity. You can choose among shield shapes, divide the field, select colors and metals, and add a central charge and motto. The result is original artwork, not an official grant of arms or a record of ancestral entitlement."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my design an official coat of arms?",
+            "name": "What are heraldic tinctures?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Arms designed here are original artwork for personal and creative use. In many countries the granting of arms is restricted to an official heraldic authority. Nothing here implies registration or heraldic recognition."
+              "text": "Heraldic tinctures are the field and figure colors used on a shield. The traditional set is seven tinctures: two metals, Or (gold) and Argent (silver), and five colors, Gules (red), Azure (blue), Vert (green), Sable (black) and Purpure (purple). You choose the tinctures for the field, divisions and charges in the designer."
             }
           },
           {
             "@type": "Question",
-            "name": "What formats can I download?",
+            "name": "What does the rule of tincture check mean?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "PNG and JPG for everyday sharing and documents, and SVG when you need a vector file that stays sharp at any size."
+              "text": "The rule of tincture is a traditional readability rule: put a color on a metal and a metal on a color, while avoiding color on color and metal on metal. The maker's check highlights a clash such as gold on gold or silver on silver and lets you change a tincture before export. It is a design guide, not official heraldic certification."
             }
           },
           {
             "@type": "Question",
-            "name": "Where are my designs stored?",
+            "name": "How do I make a coat of arms?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your design lives in your own browser while you work on it. Nothing is uploaded to a server. If you leave the page without saving, your work is gone."
+              "text": "To make a coat of arms, first choose a shield shape such as heater, French, round, lozenge, Spanish or banner. Next select a plain field or a division such as per pale, per fess or quarterly, choose the two tinctures, and add a principal charge. Refine the size and crest, helm and mantling, enter a short motto, review the live preview, resolve any tincture warning, and export the result."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I use my design commercially?",
+            "name": "Can I use my coat of arms commercially?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The design is yours to use. Two limits apply: don't present it as an official grant from a heraldic authority, and follow the ground rules in the terms of use."
+              "text": "You can use the artwork you create commercially, but the tool does not grant licensing rights or guarantee that a design is clear for a particular business, trademark or legal purpose. The maker does not claim ownership of your original artwork. Do not present the design as an official grant from a heraldic authority, and follow the terms of use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the maker require registration, and where are my designs stored?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No registration or account is required. The studio renders and exports entirely in your browser, so design files are not uploaded to a server. Your work remains in the current page while you work; export it before leaving, because an unsaved design may be lost."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Which image formats and sizes can I export?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "You can export PNG, JPG and SVG. PNG export is available at 1200 px or 2400 px, and can use a transparent background; JPG export is rendered at 1200 px for documents and everyday sharing. SVG is vector artwork that stays sharp when scaled for print or further editing. The download needs no account."
             }
           }
         ]
