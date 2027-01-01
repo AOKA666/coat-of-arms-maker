@@ -6,11 +6,11 @@ export type FaqEntry = {
 export const faqEntries: FaqEntry[] = [
   {
     question: "What is a coat of arms maker?",
-    answer: "A coat of arms maker is a visual design studio for creating original heraldic artwork. Choose a shield shape and field division, select heraldic tinctures, place a charge, add a motto and the surrounding helm, crest and mantling, then export the finished achievement.",
+    answer: "This coat of arms maker is a browser-based design studio for creating original heraldic artwork. You choose a shield shape and field division, select heraldic tinctures, place a charge, add a motto and the surrounding helm, crest and mantling, then export the finished achievement. Read more about the [about this coat of arms maker site](/about/).",
   },
   {
     question: "Can I use it as a family crest maker?",
-    answer: "Yes. Use the browser-based family crest maker for a family reunion, wedding, genealogy project, gift or club identity. You can choose among shield shapes, divide the field, select colors and metals, and add a central charge and motto. The result is original artwork, not an official grant of arms or a record of ancestral entitlement.",
+    answer: "Yes. Use this browser-based family crest maker for a family reunion, wedding, genealogy project, gift or club identity. You can choose among shield shapes, divide the field, select colors and metals, and add a central charge and motto. The result is original artwork, not an official grant of arms or a record of ancestral entitlement.",
   },
   {
     question: "What are heraldic tinctures?",
