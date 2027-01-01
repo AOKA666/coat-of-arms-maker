@@ -4,7 +4,7 @@ import { absoluteSiteUrl, localePublicPath, normalizeRoutePath, siteConfig } fro
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const primary: MetadataRoute.Sitemap = siteConfig.routes.filter((route) => route.index !== false).map((route) => ({
+  const primary: MetadataRoute.Sitemap = siteConfig.routes.map((route) => ({
     url: absoluteSiteUrl(route.path === "/" ? "/" : route.path),
     // The page's own last content change (written when its words are), never the build time.
     ...(route.lastModified ? { lastModified: route.lastModified } : {}),
