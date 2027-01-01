@@ -42,6 +42,11 @@ export function SiteHeader({ config, strings, current, currentPath }: SiteChrome
   // name) is the brand link: it carries the aria-current instead of printing
   // the wordmark twice.
   const links = config.nav.filter((l) => !(l.href === "/" && l.label === config.brandName));
+  const chromeLinks = [
+    ...links,
+    ...(links.some((l) => l.href === "/faq/") ? [] : [{ label: "FAQ", href: "/faq/" }]),
+    ...(links.some((l) => l.href === "/about/") ? [] : [{ label: "About", href: "/about/" }]),
+  ];
   return (
     <header className="site-header">
       <a className="ss-skip-link" href="#main">{strings.skipToContent}</a>
@@ -52,7 +57,7 @@ export function SiteHeader({ config, strings, current, currentPath }: SiteChrome
         <span className="brand-name">{config.brandName}</span>
       </a>
       <nav className="site-nav" aria-label={strings.navLabel}>
-        {links.map((l) => (
+        {chromeLinks.map((l) => (
           <a key={l.href} href={l.href} aria-current={l.href === active ? "page" : undefined}>
             {l.label}
           </a>
@@ -67,11 +72,24 @@ export function SiteHeader({ config, strings, current, currentPath }: SiteChrome
 }
 
 export function SiteFooter({ config, strings }: SiteChromeProps) {
+  const footerLinks = (config.footerGroups ?? []).flatMap((group) => group.links);
+  const chromeFooterGroups = [
+    ...(config.footerGroups ?? []),
+    ...(["/faq/", "/about/"].filter((href) => !footerLinks.some((l) => l.href === href)).length
+      ? [{
+          title: "Explore",
+          links: ["/faq/", "/about/"].filter((href) => !footerLinks.some((l) => l.href === href)).map((href) => ({
+            label: href === "/faq/" ? "FAQ" : "About",
+            href,
+          })),
+        }]
+      : []),
+  ];
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
         <div className="footer-groups">
-          {(config.footerGroups ?? []).map((group) => (
+          {chromeFooterGroups.map((group) => (
             <div className="footer-group" key={group.title}>
               <h3>{group.title}</h3>
               <ul>
